@@ -10,4 +10,17 @@ assert.match(
   new RegExp('Uygulama sürümü ' + version.replace(/\./g, '\\.') + '\\]'),
   "README'deki sürüm package.json ile aynı değil."
 );
+// Doğrulama kaydı (GH-030): otomatik bölüm package.json sürümüne ait olmalı.
+if (!process.env.AA_DOGRULAMA_YAZIYOR) {
+  const ver = fs.readFileSync('docs/VERIFICATION.md', 'utf8').match(/## Otomatik doğrulama: (\S+)/);
+  assert(
+    ver,
+    'docs/VERIFICATION.md otomatik doğrulama bölümü yok: node scripts/verification-report.mjs çalıştır.'
+  );
+  assert.equal(
+    ver[1],
+    version,
+    'docs/VERIFICATION.md başka bir sürümün doğrulamasını gösteriyor: node scripts/verification-report.mjs çalıştır.'
+  );
+}
 console.log('Version check passed: ' + version);

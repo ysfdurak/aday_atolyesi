@@ -79,3 +79,13 @@ Vitrin bir tanıtım ortamıdır: şifresiz giriş, yalnız örnek dosya ve gece
 - Kalıcı kayıtlar, gerçek hesaplar ve kişisel veri saklanacağı için **kendi sunucunda (VPS)** çalıştırmak daha uygundur: kim, hangi veriye erişir, yedek nerede durur kontrol sende olur.
 - Kimlik doğrulayan bir giriş eklenmelidir (ör. Cloudflare Access ya da kendi giriş sistemin). Başlık adları `AUTH_USER_ID_HEADER` ve `AUTH_EMAIL_HEADER` ile değiştirilebilir (`server/identity.mjs`).
 - KVKK kapsamında aydınlatma metni ve saklama süresi belirlenmelidir.
+
+## Sürüm çıkarmadan önce (doğrulama kaydı)
+
+Sürüm numarasını (`package.json`, `web/app.js` `AA_VERSION`, README) yükselttikten sonra:
+
+```bash
+node scripts/verification-report.mjs
+```
+
+Betik testleri, lint'i ve Office paket kontrolünü çalıştırır; sonucu sürüm ve commit'le [VERIFICATION.md](VERIFICATION.md)'nin otomatik bölümüne yazar. `tests/check-version.cjs` bu bölümün sürümü `package.json`'la aynı değilse CI'ı kırar (denetim GH-030: eski doğrulama kaydı yeni sürüm test edilmiş izlenimi vermesin).

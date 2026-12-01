@@ -1,6 +1,22 @@
-# 0.20.0 doğrulama kaydı
+# Doğrulama kaydı
 
-9 Kasım 2026 · Revizyon dalında yeniden çalıştırıldı.
+<!-- otomatik:başla (scripts/verification-report.mjs üretir; elle düzenleme) -->
+## Otomatik doğrulama: 0.23.4
+
+Sürüm **0.23.4** · commit `8e6b9ae` · 1 Aralık 2026 · Node 22.23.5
+
+| Kontrol | Sonuç |
+| --- | --- |
+| Node kontrol paketi (`npm test`) | ✅ 38 kontrol betiği geçti |
+| Lint (`npm run lint -- --max-warnings=0`) | ✅ 0 hata, 0 uyarı |
+| Office paketleri (`python3 tests/check-office-packs.py`) | ✅ geçti |
+
+Elle yapılan kontroller (tarayıcı, Cloudflare provası, gerçek cihaz) aşağıda, yapıldıkları sürümle etiketlidir.
+<!-- otomatik:bitir -->
+
+## Elle yapılan kontroller (0.20.0)
+
+9 Kasım 2026 · 0.20.0 revizyon dalında yapıldı. Aşağıdaki tarayıcı, Cloudflare ve görsel kontroller 0.20.0'a aittir; 0.20.0 → 0.23.4 arasındaki değişiklikler için otomatik bölüm ve [CHANGELOG](../CHANGELOG.md) geçerlidir.
 
 | Kontrol | Sonuç |
 | --- | --- |

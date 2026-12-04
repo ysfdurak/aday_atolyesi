@@ -29,6 +29,14 @@ Eski `ysfdurak.github.io/aday_atolyesi` adresi canlı demoya yönlenir.
 
 Uygulama Türk adaylar için yazıldığından arayüz ve içerik Türkçe kalır. İngilizce okuyan ziyaretçi için adresin sonuna `?lang=en` eklenir: [aday.ysfdurak.com/?lang=en](https://aday.ysfdurak.com/?lang=en). Her ekranın ne işe yaradığını anlatan bir rehber paneli açılır, menü ve başlıkların altında küçük İngilizce karşılıklar görünür, **Koru Distribution** vakası (belgeler, Word/Excel dosyaları ve referans çözüm) tamamen İngilizce açılır. `?lang=tr` turu kapatır. Ayrıntı: [docs/INGILIZCE-TUR.md](docs/INGILIZCE-TUR.md).
 
+## Mülakat soruları sayfaları (aramadan gelenler için)
+
+[aday.ysfdurak.com/mulakat-sorulari/](https://aday.ysfdurak.com/mulakat-sorulari/): 20 pozisyonun her biri için statik sayfa (değerlendirilen yetkinlikler, sorulabilecek sorular, güçlü cevabın özellikleri, sık yapılan hata, 6 senaryo sorusu ve güçlü/zayıf yaklaşım), bir dizin ve İngilizce mülakat soruları sayfası. Neden: Google Trends'te "mülakat soruları" sürekli ve yüksek aranıyor; uygulama JavaScript ile açıldığı için aramada görünmüyordu.
+
+- Sayfalar içerikten üretilir: `node tools/build-mulakat-sayfalari.cjs` (kaynak: `content/positions.json`, yetkinlik ve senaryo bankaları). Yeni soru uydurulmaz; İngilizce sayfanın 12 sorusu betiğin içindedir.
+- Aynı betik `web/sitemap.xml` ve `web/robots.txt` dosyalarını yazar. `tests/check-mulakat-sayfalari.cjs` içerik değişip sayfalar üretilmediyse `npm test`i durdurur.
+- Ölçüm: `olcum.js` bu sayfaları `web-mulakat`, `web-mulakat-rol`, `web-mulakat-ingilizce` adıyla sayar. Uygulamanın kenar menüsünde "Mülakat soruları" bağlantısı var.
+
 ## Yerel demo
 
 Node.js 22.13 veya üstü (önerilen: 24) kurulu bir bilgisayarda proje klasörünü aç ve çalıştır:

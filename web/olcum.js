@@ -9,7 +9,16 @@
   // Atölye modülleri (/modules/zihin|mizac|rol/) ayrı sayfadır: ekran adına modül adı önek olarak eklenir
   // (ör. "zihin", "zihin-exam", "mizac"); yoksa modül içindeki "home" ana uygulamanın "home"u ile karışırdı.
   var modul = (location.pathname.match(/\/modules\/([a-z]+)\//) || [])[1] || '';
+  // Aramadan gelen statik sayfalar (mulakat-sorulari/) uygulamanın ekranı değil: sayfa türüyle sayılır.
+  var statik = /^\/mulakat-sorulari\/ingilizce\//.test(location.pathname)
+    ? 'web-mulakat-ingilizce'
+    : /^\/mulakat-sorulari\/[^/]+\//.test(location.pathname)
+      ? 'web-mulakat-rol'
+      : /^\/mulakat-sorulari\/?$/.test(location.pathname)
+        ? 'web-mulakat'
+        : '';
   var ekranAdi = function () {
+    if (statik) return statik;
     var parca = (location.hash.slice(1) || 'home').split('/')[0].replace(/[^a-z0-9-]/gi, '') || 'home';
     if (!modul) return parca;
     if (parca === 'home') parca = (new URLSearchParams(location.search).get('view') || '').replace(/[^a-z0-9-]/gi, '');

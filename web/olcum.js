@@ -1,13 +1,19 @@
 // Anonim kullanım ölçümü ve geri bildirim (ortak servis: olcum.ysfdurak.com; kaynak: ysfdurak.com → sunucu/olcum).
 // Yalnız resmî demo adresinde yüklenir: kendi sunucusuna ya da şirket içine kurulan kopyalar dışarıya hiç istek atmaz.
-// Gönderilenler: ekran adı (# sonrasının ilk parçası: home, plan, cases…), aktif süre, cihaz türü, dil.
+// Gönderilenler: ekran adı (# sonrasının ilk parçası: home, plan, cases…; modül sayfalarında zihin, zihin-exam, mizac…), aktif süre, cihaz türü, dil.
 // Vaka cevapları, CV, dosyalar, ad, e-posta ve IP gönderilmez; çerez yok; DNT/GPC'ye uyar.
 // Geri bildirim, kenar menüsündeki ve sayfa altındaki "Geri bildirim ver" bağlantısından açılır;
 // servis yüklenmezse bağlantı görünmez (html[data-olcum] yoksa CSS gizler).
 (function () {
   if (location.hostname !== 'aday.ysfdurak.com') return;
+  // Atölye modülleri (/modules/zihin|mizac|rol/) ayrı sayfadır: ekran adına modül adı önek olarak eklenir
+  // (ör. "zihin", "zihin-exam", "mizac"); yoksa modül içindeki "home" ana uygulamanın "home"u ile karışırdı.
+  var modul = (location.pathname.match(/\/modules\/([a-z]+)\//) || [])[1] || '';
   var ekranAdi = function () {
-    return (location.hash.slice(1) || 'home').split('/')[0].replace(/[^a-z0-9-]/gi, '') || 'home';
+    var parca = (location.hash.slice(1) || 'home').split('/')[0].replace(/[^a-z0-9-]/gi, '') || 'home';
+    if (!modul) return parca;
+    if (parca === 'home') parca = (new URLSearchParams(location.search).get('view') || '').replace(/[^a-z0-9-]/gi, '');
+    return parca ? modul + '-' + parca : modul;
   };
   var kuyruk = (window.olcumKuyruk = window.olcumKuyruk || []);
   var son = '';

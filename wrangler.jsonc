@@ -25,7 +25,7 @@
   // Gece sıfırlama (cron) önizlemelerde yoktur; önizleme verisi kısa ömürlüdür.
   "previews": {
     "vars": { "AA_VITRIN": "1" },
-    "d1_databases": [{ "binding": "DB", "database_name": "aday-atolyesi-onizleme-db" }],
+    "d1_databases": [{ "binding": "DB", "database_name": "aday-atolyesi-onizleme-db", "database_id": "43a256b5-b9b4-4deb-8f1b-9a43d986ee84" }],
     "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "aday-atolyesi-onizleme" }]
   }
 }

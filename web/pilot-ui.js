@@ -183,7 +183,7 @@ ${canReview ? '</details>' : ''}${
     const sampleLink = document.getElementById('pilot-sample-link');
     if (sampleLink) sampleLink.href = '/vitrin-ornek?case=' + encodeURIComponent(c.id);
     document.getElementById('pilot-outputs').innerHTML =
-      `<p><a href="#cases/${e(c.id)}">Vaka dosyasını incele ↗</a> · <a href="${e(c.wordFile)}">Word indir</a> · <a href="${e(c.excelFile)}">Excel indir</a></p><h3>Senden beklenen çıktılar</h3><ol>${c.outputs.map(o => `<li>${e(o)}</li>`).join('')}</ol>`;
+      `<p><a href="#cases/${e(c.id)}">Vaka dosyasını incele ↗</a> · <a href="${e(c.wordFile)}">Word dosyasını indir</a> · <a href="${e(c.excelFile)}">Excel dosyasını indir</a></p><h3>Senden beklenen çıktılar</h3><ol>${c.outputs.map(o => `<li>${e(o)}</li>`).join('')}</ol>`;
     document.getElementById('pilot-parent').innerHTML =
       '<option value="">Yeni çalışma</option>' +
       rows

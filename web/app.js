@@ -85,7 +85,7 @@ function shell(body) {
   ).join(
     ''
   )}</nav><div class="bottom"><a class="guide-link ${route === 'guide' ? 'active' : ''}" href="#guide">? Nasıl çalışır?</a><a class="guide-link" href="/mulakat-sorulari/">Mülakat soruları</a><a class="guide-link feedback-link" href="#" data-geri-bildirim>✎ Geri bildirim ver</a><span class="tag">Sürüm ${AA_VERSION}</span></div></aside><main class="main" id="main-content" tabindex="-1"><div class="top"><span>${p ? esc(Positions.get(Positions.load(localStorage)?.positionId)?.name || p.title) : 'Kendi başlangıç noktanı bul.'}</span><span class="tag">${esc(PilotProgress.label())}</span></div>${window.AA_STATIC ? '<div class="static-banner" role="note"><b>Statik demo:</b> hesap, dosya teslimi ve İK değerlendirmesi bu sürümde kapalı. Çalışmaların bu tarayıcıda saklanır. <a href="#pilot">Ayrıntılar</a></div>' : ''}${subnav()}${body}<footer>Hazırlık amaçlıdır; işe alınma olasılığı hesaplanmaz. <a href="#guide">Verilerin nerede saklanır?</a><span class="feedback-link"> · <a href="#" data-geri-bildirim>Geri bildirim ver</a> · <a href="https://ysfdurak.com/tr/gizlilik/" rel="noopener">Gizlilik</a></span></footer></main></div><nav class="mobile-dock" aria-label="Hızlı gezinme">${[
-    ['home', 'Çalışmam'],
+    ['home', 'Alanım'],
     ['plan', 'Plan'],
     ['modules', 'Atölyeler'],
     ['cases', 'Vakalar'],

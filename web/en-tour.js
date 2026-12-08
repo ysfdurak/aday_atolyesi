@@ -68,7 +68,7 @@
     'Hesabım ve teslimler': 'My account and submissions',
     'Hedef ve kayıtlar': 'Goal and records',
     // Mobil alt menü
-    Çalışmam: 'My work',
+    Alanım: 'Workspace',
     Plan: 'Plan',
     Vakalar: 'Cases',
     Mülakat: 'Interview',

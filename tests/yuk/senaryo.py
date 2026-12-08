@@ -16,8 +16,8 @@ def basla(sayfa, adres, rol):
     sayfa.wait_for_selector("main h1, main h2")
 
 
-# Telefonda alt sekmeler kısa adlıdır (Çalışmam, Plan, Vakalar, Mülakat); kalanlar "Diğer ☰" çekmecesindedir.
-KISA = {"Çalışma alanım": "Çalışmam", "Hazırlık planım": "Plan", "Vaka Atölyesi": "Vakalar", "Mülakat hazırlığı": "Mülakat"}
+# Telefonda alt sekmeler kısa adlıdır (Alanım, Plan, Vakalar, Mülakat); kalanlar "Diğer ☰" çekmecesindedir.
+KISA = {"Çalışma alanım": "Alanım", "Hazırlık planım": "Plan", "Vaka Atölyesi": "Vakalar", "Mülakat hazırlığı": "Mülakat"}
 
 
 def menu(sayfa, ad):

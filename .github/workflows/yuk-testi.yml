@@ -1,0 +1,63 @@
+name: Yük testi ve ajan
+# Aralık 2026 kararı: 1000 eşzamanlı ziyaretçi (k6, tools/yuk-testi/senaryo.js) ve kullanıcı gibi gezen ortak ajan
+# (ysfdurak.com/sablonlar/kurum-paketi/yuk/ajan.py, tests/yuk/senaryo.py). Uygulama yerel Workers çalışma zamanında
+# (wrangler dev, yerel D1 + R2, vitrin ayarlarıyla) koşar; canlı demoya dokunulmaz.
+# Pazartesi 05:53 TR = 02:53 UTC; elle: Actions → Yük testi ve ajan → Run workflow.
+on:
+  schedule:
+    - cron: '53 2 * * 1'
+  workflow_dispatch:
+    inputs:
+      kisi:
+        description: Eşzamanlı kullanıcı
+        default: '1000'
+
+permissions:
+  contents: read
+
+jobs:
+  yuk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run build
+      - name: Uygulamayı başlat
+        run: |
+          (npm start > /tmp/sunucu.log 2>&1 &)
+          for i in $(seq 60); do curl -sf -o /dev/null http://127.0.0.1:8787/signin-with-chatgpt && exit 0; sleep 2; done
+          cat /tmp/sunucu.log; exit 1
+      - name: k6 kur
+        run: |
+          curl -sSL https://github.com/grafana/k6/releases/download/v1.4.2/k6-v1.4.2-linux-amd64.tar.gz | tar xz
+          sudo mv k6-v1.4.2-linux-amd64/k6 /usr/local/bin/k6
+      - name: Yük testi
+        # Eşik aşılırsa iş kırmızı olur ama ajan yine çalışır; sonuç dosyası artefakt olarak kalır.
+        continue-on-error: true
+        run: mkdir -p sonuc && k6 run -q -e HEDEF=http://127.0.0.1:8787 -e KISI=${{ inputs.kisi || '1000' }} -e ARTIS=60s -e SURE=120s --summary-export sonuc/k6.json tools/yuk-testi/senaryo.js | tee sonuc/k6.txt
+      - name: Ortak ajan
+        run: |
+          # Yük testinin açtığı alanlar günlük sınırı doldurur: ajan temiz veritabanıyla başlar
+          pkill -f "wrangler.js dev" || true; sleep 3; rm -rf .wrangler/state
+          (npm start > /tmp/sunucu.log 2>&1 &)
+          for i in $(seq 60); do curl -sf -o /dev/null http://127.0.0.1:8787/signin-with-chatgpt && break; sleep 2; done
+          git clone -q --depth 1 https://github.com/ysfdurak/ysfdurak.com /tmp/ysf
+          pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+          npm install --no-save --prefix /tmp/axe axe-core@4 >/dev/null
+          AXE_JS=/tmp/axe/node_modules/axe-core/axe.min.js python /tmp/ysf/sablonlar/kurum-paketi/yuk/ajan.py \
+            --adres http://127.0.0.1:8787/ --senaryo tests/yuk/senaryo.py --cikti sonuc/ajan --sure 1500 \
+            --personalar gezgin,form,telefon,baglanti,kotu_niyet,erisim
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yuk-ve-ajan
+          path: sonuc/
+          retention-days: 30

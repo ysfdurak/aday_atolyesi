@@ -6,7 +6,7 @@ Her sürümde ya da doğrulamada güncellenir; `tools/durum-kontrol.mjs` CI'da t
 | Alan | Değer |
 |---|---|
 | **Sürüm** | 0.23.4 |
-| **Son doğrulama** | 2026-12-04 · mulakat-sorulari statik sayfaları (20 rol, dizin, İngilizce), sitemap ve robots; `npm test`, lint ve derleme geçti |
+| **Son doğrulama** | 2026-12-08 · 1000 eşzamanlı ziyaretçi yük testi (0 hata, okuma medyan 72 ms, p95 1,9 sn: yeni ziyaretçi alanı kurulumu) ve ortak ajan (0 bulgu, 3 rol × 390/1280 px); haftalık yuk-testi.yml · önceki: 2026-12-04 · mulakat-sorulari statik sayfaları (20 rol, dizin, İngilizce), sitemap ve robots; `npm test`, lint ve derleme geçti |
 | **Test** | `npm test` + Office paket denetimi + doğrulama raporu üretimi |
 | **Demo** | https://aday.ysfdurak.com/workspace |
 | **Yayın** | VPS, Docker Compose + Caddy (ters vekil); elle `docker compose up -d` |

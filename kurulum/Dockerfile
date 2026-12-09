@@ -21,6 +21,10 @@ LABEL org.opencontainers.image.title="Aday Atölyesi" \
       org.opencontainers.image.source="https://github.com/ysfdurak/aday_atolyesi" \
       org.opencontainers.image.licenses="LicenseRef-PolyForm-Shield-1.0.0" \
       org.opencontainers.image.documentation="https://github.com/ysfdurak/aday_atolyesi/blob/main/kurulum/KURULUM.md"
+# ca-certificates: workerd'nin "internet" servisi açılışta sistem kök sertifikalarını yükler; yoksa çalışma zamanı başlamaz.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
 WORKDIR /uygulama
 COPY --from=derleme /kaynak/node_modules ./node_modules
 COPY --from=derleme /kaynak/dist ./dist

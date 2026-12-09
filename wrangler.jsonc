@@ -23,6 +23,23 @@
   // PR önizlemeleri (Workers Builds → npx wrangler preview). Önizleme canlı ayarları devralmaz; canlı
   // veritabanına ve kovaya dokunmasın diye kendi veritabanı ve kovası vardır (ilk önizlemede oluşturulur).
   // Gece sıfırlama (cron) önizlemelerde yoktur; önizleme verisi kısa ömürlüdür.
+  // Kurum kurulumu (kurulum/KURULUM.md): kurumun kendi Cloudflare hesabında, Cloudflare Access arkasında.
+  // Derleme: CLOUDFLARE_ENV=kurum npm run build. Vitrin, örnek veri ve gece sıfırlaması kapalı; kimlik Access'in
+  // doğruladığı e-posta başlığından okunur (server/identity.mjs). workers.dev adresi kapalı: Access'i atlayan yol olmasın.
+  "env": {
+    "kurum": {
+      "name": "aday-atolyesi-kurum",
+      "workers_dev": false,
+      "vars": {
+        "AA_VITRIN": "0",
+        "AUTH_USER_ID_HEADER": "cf-access-authenticated-user-email",
+        "AUTH_EMAIL_HEADER": "cf-access-authenticated-user-email"
+      },
+      "d1_databases": [{ "binding": "DB", "database_name": "aday-atolyesi-kurum-db", "migrations_dir": "drizzle" }],
+      "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "aday-atolyesi-kurum-dosyalar" }],
+      "triggers": { "crons": [] }
+    }
+  },
   "previews": {
     "vars": { "AA_VITRIN": "1" },
     "d1_databases": [{ "binding": "DB", "database_name": "aday-atolyesi-onizleme-db", "database_id": "43a256b5-b9b4-4deb-8f1b-9a43d986ee84" }],

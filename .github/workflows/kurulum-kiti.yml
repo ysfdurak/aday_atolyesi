@@ -1,0 +1,35 @@
+# Kurum kurulum kiti: Actions → "Kurulum kiti" → Run workflow. Kurum ortamıyla derlemenin geçtiğini denetler,
+# Release'e kaynak + SHA256SUMS koyar. Belge: kurulum/KURULUM.md (Cloudflare + Access yolu).
+name: Kurulum kiti
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  kit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - name: Kurum derlemesi
+        run: |
+          npm ci --no-audit --no-fund
+          CLOUDFLARE_ENV=kurum npm run build
+          node -e "const w=require('./dist/server/wrangler.json');if(w.vars.AA_VITRIN!=='0'||w.workers_dev!==false||(w.triggers?.crons||[]).length)throw Error('kurum ayarı değil')"
+      - name: Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          S=$(grep -m1 -oE '\*\*Sürüm\*\* \| *[0-9]+\.[0-9]+\.[0-9]+' DURUM.md | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          if gh release view "v$S" >/dev/null 2>&1; then echo "::error::v$S zaten yayımlanmış"; exit 1; fi
+          C="$RUNNER_TEMP/c"; mkdir -p "$C"
+          git archive --format=zip --prefix="aday_atolyesi-$S/" -o "$C/aday_atolyesi-$S-kaynak.zip" HEAD
+          (cd "$C" && sha256sum * > SHA256SUMS.txt)
+          printf 'Kurum kurulumu: kurumun Cloudflare hesabında, Cloudflare Access arkasında. Adımlar: [kurulum/KURULUM.md](https://github.com/%s/blob/v%s/kurulum/KURULUM.md)\n\nBu sürümün kurum ortamıyla derlemesi CI'"'"'da denetlendi (vitrin kapalı, workers.dev kapalı, gece sıfırlaması yok).\n' "$GITHUB_REPOSITORY" "$S" > notlar.md
+          gh release create "v$S" "$C"/* --title "Aday Atölyesi $S" --notes-file notlar.md --target "$GITHUB_SHA"

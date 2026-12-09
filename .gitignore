@@ -16,3 +16,6 @@ dist/
 *.sqlite-shm
 *.sqlite-wal
 sonuc/
+
+# Kurulum kiti: örnek ayar dosyası depoda durur, gerçek .env ve yerel veri durmaz
+!/kurulum/.env.ornek

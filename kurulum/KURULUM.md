@@ -79,8 +79,8 @@ Konteyner yalnız `127.0.0.1`'e bağlanır.
 
 ```bash
 mkdir aday && cd aday
-# Release'ten compose.yml, .env.ornek ve Caddyfile.ornek'i indirin (ya da depodaki kurulum/ klasöründen alın)
-cp .env.ornek .env
+# Release'ten compose.yml, env.ornek ve Caddyfile.ornek'i indirin (ya da depodaki kurulum/ klasöründen alın)
+cp env.ornek .env                 # depodaki kurulum/ klasöründen aldıysanız: cp .env.ornek .env
 openssl rand -base64 32          # çıkan değeri .env'de AUTH_PROXY_SECRET'e yazın
 nano .env                        # PILOT_OWNER_EMAIL: ilk yöneticinin e-postası
 docker compose up -d

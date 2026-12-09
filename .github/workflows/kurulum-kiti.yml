@@ -45,7 +45,8 @@ jobs:
           C="$RUNNER_TEMP/c"; mkdir -p "$C"
           git archive --format=zip --prefix="aday_atolyesi-$S/" -o "$C/aday_atolyesi-$S-kaynak.zip" HEAD
           docker save "$IMAJ:$S" | gzip -9 > "$C/aday_atolyesi-$S-docker-imaji.tar.gz"
-          cp kurulum/compose.yml kurulum/.env.ornek kurulum/Caddyfile.ornek "$C/"
+          cp kurulum/compose.yml kurulum/Caddyfile.ornek "$C/"
+          cp kurulum/.env.ornek "$C/env.ornek"   # nokta ile başlayan dosya "$C"/* ile yüklenmez
           (cd "$C" && sha256sum * > SHA256SUMS.txt)
           printf 'Kurum kurulumu iki yolla: (A) kurumun Cloudflare hesabında Access arkasında, (B) kendi sunucusunda Docker ile, kurumun ters vekili arkasında. Adımlar: [kurulum/KURULUM.md](https://github.com/%s/blob/v%s/kurulum/KURULUM.md)\n\nDocker: `docker pull %s:%s` · İnternetsiz: `aday_atolyesi-%s-docker-imaji.tar.gz` → `docker load -i …`\n\nBu sürümün kurum derlemesi ve Docker imajı CI'"'"'da denetlendi (vitrin kapalı, ağsız ve salt okunur duman testi).\n' "$GITHUB_REPOSITORY" "$S" "$IMAJ" "$S" "$S" > notlar.md
           gh release create "v$S" "$C"/* --title "Aday Atölyesi $S" --notes-file notlar.md --target "$GITHUB_SHA"

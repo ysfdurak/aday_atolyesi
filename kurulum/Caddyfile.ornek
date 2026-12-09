@@ -1,0 +1,32 @@
+# Aday Atölyesi önünde kimliği doğrulayan HTTPS ters vekil örneği (Caddy + oauth2-proxy).
+# oauth2-proxy kurumun kimlik sağlayıcısına (Entra ID, Google Workspace, Keycloak) bağlanır ve doğrulanan
+# e-postayı X-Auth-Request-Email başlığıyla döndürür. Caddy bunu Aday'ın beklediği başlığa yazar.
+# Alan adlarını ve sırrı kendinizinkiyle değiştirin; sır kurulum/.env'deki AUTH_PROXY_SECRET ile aynı olmalı.
+aday.sirketiniz.com.tr {
+	# Çalışma zamanının iç yolları dışarıdan hiç açılmaz.
+	@ic path /cdn-cgi/*
+	respond @ic 404
+
+	# oauth2-proxy'nin kendi yolları (giriş, dönüş)
+	handle /oauth2/* {
+		reverse_proxy 127.0.0.1:4180
+	}
+
+	handle {
+		forward_auth 127.0.0.1:4180 {
+			uri /oauth2/auth
+			copy_headers X-Auth-Request-Email
+		}
+		# İstemcinin kendi gönderdiği kimlik ve sır başlıkları silinir; yalnız vekilin yazdığı değerler gider.
+		request_header -X-Aday-Eposta
+		request_header -X-Aday-Vekil-Anahtari
+		reverse_proxy 127.0.0.1:8788 {
+			header_up X-Aday-Eposta {http.request.header.X-Auth-Request-Email}
+			header_up X-Aday-Vekil-Anahtari "BURAYA-AUTH_PROXY_SECRET"
+		}
+	}
+	request_body {
+		max_size 25MB
+	}
+	encode zstd gzip
+}

@@ -1,5 +1,9 @@
 # Sürüm geçmişi
 
+## 0.24.0 · 9 Aralık 2026
+
+- **Kurum kurulumu Yol B (kendi sunucusunda Docker):** Cloudflare hesabı olmadan kurulum. İmaj aynı kodu Cloudflare'in açık kaynak çalışma zamanı workerd ile çalıştırır; veritabanı ve dosyalar sunucudaki `/veri` biriminde durur (`kurulum/Dockerfile`, `baslat.sh`, `compose.yml`, `.env.ornek`, `Caddyfile.ornek`). Kimliği kurumun ters vekili doğrular; vekil atlanırsa sahte başlıkla giriş olmasın diye `AUTH_PROXY_SECRET` sırrı zorunlu (`server/identity.mjs`, `tests/check-identity-proxy.mjs`). İmaj CI'da ağsız ve salt okunur duman testinden geçer (`kurulum/duman-testi.sh`); "Kurulum kiti" iş akışı imajı ghcr.io'ya ve internetsiz arşiv olarak Release'e koyar. Belge: `kurulum/KURULUM.md` → 7. bölüm.
+
 ## 0.23.4 · 25 Kasım 2026
 
 - **Arama motoru (canonical):** Sayfanın standart adresi `workspace.html` yerine `https://aday.ysfdurak.com/workspace` oldu (`og:url` de). Cloudflare `.html` uzantılı adresi uzantısız adrese yönlendirdiği için eski canonical, Google'ı yönlendiren bir adrese gönderiyordu; Search Console'da sayfa "alternatif sayfa / yönlendirmeli" olarak dizin dışında kalıyordu.

@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  packages: write
 jobs:
   kit:
     runs-on: ubuntu-24.04
@@ -22,6 +23,19 @@ jobs:
           npm ci --no-audit --no-fund
           CLOUDFLARE_ENV=kurum npm run build
           node -e "const w=require('./dist/server/wrangler.json');if(w.vars.AA_VITRIN!=='0'||w.workers_dev!==false||(w.triggers?.crons||[]).length)throw Error('kurum ayarı değil')"
+      - name: Docker imajı ve duman testi (Yol B)
+        run: |
+          S=$(grep -m1 -oE '\*\*Sürüm\*\* \| *[0-9]+\.[0-9]+\.[0-9]+' DURUM.md | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          echo "S=$S" >> "$GITHUB_ENV"
+          IMAJ=ghcr.io/${GITHUB_REPOSITORY,,}
+          echo "IMAJ=$IMAJ" >> "$GITHUB_ENV"
+          docker build -f kurulum/Dockerfile -t "$IMAJ:$S" -t "$IMAJ:latest" .
+          bash kurulum/duman-testi.sh "$IMAJ:$S"
+      - name: İmajı ghcr.io'ya gönder
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "$IMAJ:$S"
+          docker push "$IMAJ:latest"
       - name: Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -30,6 +44,8 @@ jobs:
           if gh release view "v$S" >/dev/null 2>&1; then echo "::error::v$S zaten yayımlanmış"; exit 1; fi
           C="$RUNNER_TEMP/c"; mkdir -p "$C"
           git archive --format=zip --prefix="aday_atolyesi-$S/" -o "$C/aday_atolyesi-$S-kaynak.zip" HEAD
+          docker save "$IMAJ:$S" | gzip -9 > "$C/aday_atolyesi-$S-docker-imaji.tar.gz"
+          cp kurulum/compose.yml kurulum/.env.ornek kurulum/Caddyfile.ornek "$C/"
           (cd "$C" && sha256sum * > SHA256SUMS.txt)
-          printf 'Kurum kurulumu: kurumun Cloudflare hesabında, Cloudflare Access arkasında. Adımlar: [kurulum/KURULUM.md](https://github.com/%s/blob/v%s/kurulum/KURULUM.md)\n\nBu sürümün kurum ortamıyla derlemesi CI'"'"'da denetlendi (vitrin kapalı, workers.dev kapalı, gece sıfırlaması yok).\n' "$GITHUB_REPOSITORY" "$S" > notlar.md
+          printf 'Kurum kurulumu iki yolla: (A) kurumun Cloudflare hesabında Access arkasında, (B) kendi sunucusunda Docker ile, kurumun ters vekili arkasında. Adımlar: [kurulum/KURULUM.md](https://github.com/%s/blob/v%s/kurulum/KURULUM.md)\n\nDocker: `docker pull %s:%s` · İnternetsiz: `aday_atolyesi-%s-docker-imaji.tar.gz` → `docker load -i …`\n\nBu sürümün kurum derlemesi ve Docker imajı CI'"'"'da denetlendi (vitrin kapalı, ağsız ve salt okunur duman testi).\n' "$GITHUB_REPOSITORY" "$S" "$IMAJ" "$S" "$S" > notlar.md
           gh release create "v$S" "$C"/* --title "Aday Atölyesi $S" --notes-file notlar.md --target "$GITHUB_SHA"

@@ -23,3 +23,15 @@ jobs:
       - run: npm test
       - run: python tests/check-office-packs.py
       - run: npm run build
+  docker:
+    # Kurulum kiti Yol B: imaj kaynak koddan derlenir ve AĞSIZ, salt okunur başlatılarak denenir (kurulum/duman-testi.sh).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: İmajı derle
+        run: docker build -f kurulum/Dockerfile -t aday:deneme .
+      - name: Duman testi (ağsız, salt okunur, vekil sırrı, roller, yeniden başlatma)
+        run: bash kurulum/duman-testi.sh aday:deneme

@@ -15,8 +15,22 @@ export function identityHeaders(env = {}) {
   };
 }
 
+// Kendi sunucusunda (Docker, kurulum/KURULUM.md → Yol B) kimliği kurumun ters vekili (Caddy + SSO, oauth2-proxy, IIS)
+// doğrular ve başlığa yazar. AUTH_PROXY_SECRET tanımlıysa başlıklar yalnız bu sırrı taşıyan isteklerde geçerlidir:
+// vekil atlanıp konteynere doğrudan ulaşılsa bile sahte "e-posta" başlığıyla giriş yapılamaz.
+export const PROXY_SECRET_HEADER = 'x-aday-vekil-anahtari';
+
+function sameSecret(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let fark = 0;
+  for (let i = 0; i < a.length; i++) fark |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return fark === 0;
+}
+
 /** Doğrulanmış kullanıcıyı döndürür; giriş yoksa null. */
 export function readIdentity(request, env) {
+  const secret = env?.AUTH_PROXY_SECRET?.trim();
+  if (secret && !sameSecret(request.headers.get(PROXY_SECRET_HEADER) || '', secret)) return null;
   const names = identityHeaders(env);
   const id = request.headers.get(names.id),
     email = request.headers.get(names.email);

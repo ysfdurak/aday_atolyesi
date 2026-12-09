@@ -1,0 +1,38 @@
+# Aday Atölyesi · kendi sunucusunda Docker Compose ile (kurulum/KURULUM.md → Yol B).
+#   cp .env.ornek .env   # PILOT_OWNER_EMAIL ve AUTH_PROXY_SECRET'i doldurun
+#   docker compose up -d
+# Uygulama yalnız bu makinenin içinden (127.0.0.1) erişilir; dışarıya kimliği doğrulayan ters vekil açar (Caddyfile.ornek).
+# Kaynak koddan derlemek isterseniz "image" yerine "build" satırlarını açın.
+services:
+  aday:
+    image: ghcr.io/ysfdurak/aday_atolyesi:${ADAY_SURUM:-latest}
+    # build:
+    #   context: ..
+    #   dockerfile: kurulum/Dockerfile
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    ports:
+      - "127.0.0.1:${ADAY_PORT:-8788}:8787"
+    volumes:
+      - aday-veri:/veri
+    # Sertleştirme: dosya sistemi salt okunur (yazılabilir yerler yalnız veri birimi ve geçici klasörler),
+    # yetki yükseltme kapalı, Linux yetkileri düşürülmüş, bellek ve süreç sınırlı.
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /home/node:uid=1000,gid=1000
+      - /uygulama/dist/server/.wrangler:uid=1000,gid=1000
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 768m
+    pids_limit: 200
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  aday-veri:

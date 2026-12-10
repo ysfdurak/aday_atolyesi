@@ -5,7 +5,7 @@ name: Yük testi ve ajan
 # Pazartesi 05:53 TR = 02:53 UTC; elle: Actions → Yük testi ve ajan → Run workflow.
 on:
   schedule:
-    - cron: '53 2 * * 1'
+    - cron: '53 2 * * 1'   # Pazartesi 05:53 TR
   workflow_dispatch:
     inputs:
       kisi:

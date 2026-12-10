@@ -27,6 +27,10 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    environment:
+      # Node yığın tavanı kap sınırının ~%65'i: geri kalanı SQLite, tamponlar ve kodun kendisi kullanır.
+      # Tavan yazılmazsa Node sınırı sunucu belleğine göre seçer, belleği geç toplar ve kap sınıra vurur (10 Aralık 2026).
+      NODE_OPTIONS: --max-old-space-size=499
     mem_limit: 768m
     pids_limit: 200
     logging:

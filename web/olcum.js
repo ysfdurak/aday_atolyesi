@@ -5,7 +5,16 @@
 // Geri bildirim, kenar menüsündeki ve sayfa altındaki "Geri bildirim ver" bağlantısından açılır;
 // servis yüklenmezse bağlantı görünmez (html[data-olcum] yoksa CSS gizler).
 (function () {
-  if (location.hostname !== 'aday.ysfdurak.com') return;
+  if (location.hostname !== 'aday.ysfdurak.com') {
+    // Resmî demo dışında (kurum kurulumu, yerel kopya) ortak ölçüm yüklenmez; yerine ağ isteği göndermeyen
+    // "Geri bildirim ver" köşe düğmesi gelir (ysfdurak.com/sablonlar/geri-bildirim). Ayarı sayfadaki
+    // <meta name="geri-bildirim">: kurum data-adres ile kendi adresine yönlendirir, data-kapali ile kapatır.
+    var g = document.createElement('script');
+    g.src = '/geri-bildirim.js';
+    g.defer = true;
+    document.head.appendChild(g);
+    return;
+  }
   // Atölye modülleri (/modules/zihin|mizac|rol/) ayrı sayfadır: ekran adına modül adı önek olarak eklenir
   // (ör. "zihin", "zihin-exam", "mizac"); yoksa modül içindeki "home" ana uygulamanın "home"u ile karışırdı.
   var modul = (location.pathname.match(/\/modules\/([a-z]+)\//) || [])[1] || '';

@@ -36,7 +36,7 @@
     "eslint": "10.16.0",
     "eslint-config-next": "16.5.1",
     "json-rpc-2.0": "1.8.1",
-    "miniflare": "4.20260730.0",
+    "miniflare": "5.20261208.1",
     "prettier": "^3.10.2",
     "raw-body": "4.0.0",
     "react-server-dom-webpack": "19.3.1",

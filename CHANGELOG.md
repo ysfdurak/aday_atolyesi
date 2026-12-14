@@ -1,5 +1,9 @@
 # Sürüm geçmişi
 
+## 0.24.1 · 14 Aralık 2026
+
+- **Sağlık ucu `/healthz`:** kimlik istemeden `{"ok":true}` döner; veritabanına yalnız `SELECT 1` gönderir, yanıt yoksa 503 ve `{"ok":false}`. Hiçbir kullanıcı ya da sürüm bilgisi taşımaz (`server/saglik.mjs`, `tests/check-saglik.mjs`). Docker sağlık denetimi `/api/pilot`'un 401 dönmesi yerine bu uca bakar; duman testi de bu ucu dener. Yol A'da kurumun izleme aracı için Access'te yalnız bu yol *public path override* ile açılabilir (`kurulum/KURULUM.md` → 3. bölüm).
+
 ## 0.24.0 · 9 Aralık 2026
 
 - **Kurum kurulumu Yol B (kendi sunucusunda Docker):** Cloudflare hesabı olmadan kurulum. İmaj aynı kodu Cloudflare'in açık kaynak çalışma zamanı workerd ile çalıştırır; veritabanı ve dosyalar sunucudaki `/veri` biriminde durur (`kurulum/Dockerfile`, `baslat.sh`, `compose.yml`, `.env.ornek`, `Caddyfile.ornek`). Kimliği kurumun ters vekili doğrular; vekil atlanırsa sahte başlıkla giriş olmasın diye `AUTH_PROXY_SECRET` sırrı zorunlu (`server/identity.mjs`, `tests/check-identity-proxy.mjs`). İmaj CI'da ağsız ve salt okunur duman testinden geçer (`kurulum/duman-testi.sh`); "Kurulum kiti" iş akışı imajı ghcr.io'ya ve internetsiz arşiv olarak Release'e koyar. Belge: `kurulum/KURULUM.md` → 7. bölüm.

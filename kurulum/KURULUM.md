@@ -35,6 +35,12 @@ uygulama kimliği yalnız bu başlıktan okur (`server/identity.mjs`, `wrangler.
 **Önemli:** kurum ortamında `workers.dev` adresi kapalıdır (`workers_dev: false`); uygulamaya Access'i atlayan bir yol kalmaz.
 Özel alan adını yalnız Access arkasında yayımlayın.
 
+**İzleme (isteğe bağlı):** Kurumun izleme aracı uygulamayı Access'e takılmadan ölçmek isterse yalnız `/healthz` yolunu
+açın: aynı Access uygulamasında **Public path overrides** → `/healthz` (Cloudflare, Aralık 2026; ayrı Bypass uygulaması
+gerekmez). Bu uç kimlik istemez, yalnız `{"ok":true}` (veritabanı yanıt vermiyorsa 503 ve `{"ok":false}`) döner;
+kullanıcı, aday ya da sürüm bilgisi taşımaz. Başka hiçbir yolu açmayın: "Access'i atlayan yol yok" sözü bu tek uçla
+sınırlıdır. Yol B'de Docker sağlık denetimi de bu uca bakar.
+
 ## 4. Derleme ve yayın
 
 ```bash
@@ -120,7 +126,9 @@ Runs in your organisation's own Cloudflare account (Workers + D1 + R2) behind **
 users and passes their e-mail in `Cf-Access-Authenticated-User-Email`; the app reads identity only from that header.
 The `kurum` environment turns off the public demo, sample data and nightly reset and disables the workers.dev address
 so Access cannot be bypassed. Steps: create the Access app, `CLOUDFLARE_ENV=kurum npm run build`, apply D1 migrations,
-`wrangler deploy`, set `PILOT_OWNER_EMAIL` (first admin). Nothing is sent out. Licence: PolyForm Shield 1.0.0.
+`wrangler deploy`, set `PILOT_OWNER_EMAIL` (first admin). For external monitoring, optionally make only `/healthz`
+public with an Access *public path override*; it returns just `{"ok":true}` (503 when the database is down) and no
+user data. Nothing is sent out. Licence: PolyForm Shield 1.0.0.
 
 **Path B (own server, Docker):** the image runs the same code on workerd (Cloudflare's open-source Workers runtime) with
 D1 and R2 stored as SQLite and files in the `/veri` volume. Your reverse proxy (Caddy/nginx/IIS with SSO, oauth2-proxy)

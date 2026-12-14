@@ -37,7 +37,18 @@
       },
       "d1_databases": [{ "binding": "DB", "database_name": "aday-atolyesi-kurum-db", "migrations_dir": "drizzle" }],
       "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "aday-atolyesi-kurum-dosyalar" }],
-      "triggers": { "crons": [] }
+      "triggers": { "crons": [] },
+      // Kurum hesabında dal önizlemesi açılırsa kökteki vitrin önizlemesini (AA_VITRIN "1") devralmasın:
+      // vitrin kapalı, kimlik yine Access başlığından, ayrı veritabanı ve kova.
+      "previews": {
+        "vars": {
+          "AA_VITRIN": "0",
+          "AUTH_USER_ID_HEADER": "cf-access-authenticated-user-email",
+          "AUTH_EMAIL_HEADER": "cf-access-authenticated-user-email"
+        },
+        "d1_databases": [{ "binding": "DB", "database_name": "aday-atolyesi-kurum-onizleme-db", "migrations_dir": "drizzle" }],
+        "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "aday-atolyesi-kurum-onizleme" }]
+      }
     }
   },
   "previews": {

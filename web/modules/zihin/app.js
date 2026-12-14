@@ -279,6 +279,9 @@ function start(mode = 'learn', cat = 'all', type = null, level = 2, profile = nu
     } else questions.push(makeQ(ca, chosenType, qlevel, seen, variant));
   }
   if (profile?.buildOnly) return [1, 2, 3].flatMap(n => shuffle(questions.filter(q => q.level === n)));
+  // Başlangıç, bitiş ve giriş aynı andan hesaplanır: iki ayrı Date.now() arasında milisaniye dönünce sınav süresi
+  // 2400001 ms çıkıyordu (14 Aralık 2026 CI'da aralıklı kırmızı).
+  const now = Date.now();
   session = {
     engineVersion: 2,
     mode,
@@ -304,9 +307,9 @@ function start(mode = 'learn', cat = 'all', type = null, level = 2, profile = nu
     hints: [],
     hintSteps: {},
     revealed: [],
-    started: Date.now(),
-    deadline: mode === 'learn' ? null : Date.now() + (mode === 'speed' ? 90 : profile.minutes * 60) * 1000,
-    entered: Date.now(),
+    started: now,
+    deadline: mode === 'learn' ? null : now + (mode === 'speed' ? 90 : profile.minutes * 60) * 1000,
+    entered: now,
     level,
     cat,
     type,

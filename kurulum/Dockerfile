@@ -38,7 +38,7 @@ USER node
 ENV NODE_ENV=production VERI_DIZINI=/veri PORT=8787 AYAR_DOSYASI=/tmp/aday-ayar.env UYGULAMA_DIZINI=/uygulama
 VOLUME ["/veri"]
 EXPOSE 8787
-# Sağlık: kimliksiz /api/pilot 401 döner (Worker ve veritabanı ayakta demektir).
+# Sağlık: /healthz veritabanına SELECT 1 gönderir, ayaktaysa 200 {"ok":true} döner (server/saglik.mjs).
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:8787/api/pilot').then(r=>process.exit(r.status===401?0:1)).catch(()=>process.exit(1))"
+  CMD node -e "fetch('http://127.0.0.1:8787/healthz').then(r=>process.exit(r.status===200?0:1)).catch(()=>process.exit(1))"
 ENTRYPOINT ["/uygulama/kurulum/baslat.sh"]

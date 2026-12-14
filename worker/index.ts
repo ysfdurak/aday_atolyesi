@@ -12,6 +12,7 @@ import {
   guardUpload,
   sampleFile,
 } from '../server/vitrin.mjs';
+import { handleSaglik } from '../server/saglik.mjs';
 
 type Env = Cloudflare.Env & { AA_VITRIN?: string; DB: D1Database; BUCKET: R2Bucket };
 
@@ -101,6 +102,8 @@ async function uygulama(
   ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>
 ) {
   const { pathname } = new URL(request.url);
+  // Sağlık ucu kimlik ve vitrin akışına girmez (server/saglik.mjs).
+  if (pathname === '/healthz') return handleSaglik(request, env);
   if (!import.meta.env.DEV && !APP_PATHS.has(pathname) && !pathname.startsWith('/_next/')) return notFound();
   if (isVitrin(env)) {
     const next = await vitrin(request, env);

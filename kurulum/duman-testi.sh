@@ -43,7 +43,8 @@ icinde "
 const u='http://127.0.0.1:8787/api/pilot', S='$SIR';
 const H=(e,s=true)=>({'x-aday-eposta':e,...(s?{'x-aday-vekil-anahtari':S}:{})});
 (async()=>{
-  let r=await fetch(u,{headers:H('yonetici@kurum.test',false)}); if(r.status!==401) throw Error('sırsız kimlik kabul edildi: '+r.status);
+  let r=await fetch('http://127.0.0.1:8787/healthz'); const sg=await r.json(); if(r.status!==200||sg.ok!==true||Object.keys(sg).length!==1) throw Error('sağlık ucu: '+r.status+' '+JSON.stringify(sg));
+  r=await fetch(u,{headers:H('yonetici@kurum.test',false)}); if(r.status!==401) throw Error('sırsız kimlik kabul edildi: '+r.status);
   r=await fetch(u,{headers:{...H('yonetici@kurum.test',false),'x-aday-vekil-anahtari':'yanlis-sir-yanlis-sir-yanlis'}}); if(r.status!==401) throw Error('yanlış sır kabul edildi');
   let b=await (await fetch(u,{headers:H('yonetici@kurum.test')})).json(); if(b.user?.role!=='admin') throw Error('ilk yönetici admin değil: '+JSON.stringify(b.user));
   if(b.vitrin!==false) throw Error('vitrin açık');

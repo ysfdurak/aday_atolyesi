@@ -55,7 +55,7 @@ jobs:
           AXE_JS=/tmp/axe/node_modules/axe-core/axe.min.js python /tmp/ysf/sablonlar/kurum-paketi/yuk/ajan.py \
             --adres http://127.0.0.1:8787/ --senaryo tests/yuk/senaryo.py --cikti sonuc/ajan --sure 1500 \
             --personalar gezgin,form,telefon,baglanti,kotu_niyet,erisim
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: yuk-ve-ajan

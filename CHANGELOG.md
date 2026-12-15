@@ -1,5 +1,9 @@
 # Sürüm geçmişi
 
+## 0.24.2 · 15 Aralık 2026
+
+- **Güvenlik: Next.js 16.5.1 → 16.5.2** (`next`, `eslint-config-next`): 15 Aralık 2026 güvenlik yaması. Next.js ön duyurusunda sekiz yüksek, bir orta ve bir düşük önemli açık bildirilmişti ([ön duyuru](https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026)). Uygulama kodunda değişiklik gerekmedi. Kendi sunucusunda Docker ile kuranlar imajı yeniden derlemeli ya da yeni imajı çekmeli.
+
 ## 0.24.1 · 14 Aralık 2026
 
 - **Sağlık ucu `/healthz`:** kimlik istemeden `{"ok":true}` döner; veritabanına yalnız `SELECT 1` gönderir, yanıt yoksa 503 ve `{"ok":false}`. Hiçbir kullanıcı ya da sürüm bilgisi taşımaz (`server/saglik.mjs`, `tests/check-saglik.mjs`). Docker sağlık denetimi `/api/pilot`'un 401 dönmesi yerine bu uca bakar; duman testi de bu ucu dener. Yol A'da kurumun izleme aracı için Access'te yalnız bu yol *public path override* ile açılabilir (`kurulum/KURULUM.md` → 3. bölüm).

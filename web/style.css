@@ -2241,3 +2241,31 @@ html[data-olcum] .feedback-link {
 .account-found {
   margin-bottom: 20px;
 }
+
+/* Telefonda üç sütunlu tablo kart olur; son sütun ekran dışında kalmaz */
+@media (max-width: 650px) {
+  .stack-table thead {
+    display: none;
+  }
+  .stack-table,
+  .stack-table tbody,
+  .stack-table tr,
+  .stack-table td {
+    display: block;
+    min-width: 0;
+    width: auto;
+  }
+  .stack-table tr {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .stack-table td {
+    border: 0;
+    padding: 3px 0;
+    overflow-wrap: anywhere;
+  }
+  .stack-table td::before {
+    content: attr(data-label) ': ';
+    font-weight: 700;
+  }
+}

@@ -137,6 +137,27 @@
     for (const row of latest.values()) {
       const c = catalog.find(c => c.id === row.case_id && c.version === row.version);
       if (!c || !row.feedback?.items) continue;
+      // Önce en düşük ölçütler: değerlendirici düzey verdiyse çıktı sırası değil düzey belirler.
+      (row.feedback.criteria || []).forEach((x, i) => {
+        if (!Number.isInteger(x?.level) || x.level > 1 || !text(x.name)) return;
+        result.push({
+          id: 'file:' + userId + ':' + row.id + ':olcut-' + i,
+          kind: 'file',
+          title: x.name,
+          origin: 'Son dosya teslimindeki en düşük ölçütlerden',
+          context: c.title + ' · ' + row.name,
+          evidenceLabel: 'Değerlendiricinin seçtiği düzey',
+          evidence: ['0 · Henüz yok', '1 · Kısmen'][x.level],
+          explanation: text(x.note) ? x.note : 'Değerlendirici bu ölçüte ayrıca not yazmadı.',
+          action: 'Teslimini bu ölçütle yeniden oku; eksik kalan bölümü yaz ve revizyon olarak gönder.',
+          check:
+            c.rubric?.find(r => r.name === x.name)?.evidence ||
+            'Yaptığın değişikliği sayfa, bölüm veya hücre referansıyla göster.',
+          href: '#pilot/' + c.id,
+          scope: 'Düzeyi değerlendirici seçti. Düzeyler toplanıp puana çevrilmez.',
+          rank: x.level - 10,
+        });
+      });
       row.feedback.items.forEach((x, i) => {
         if (!text(x.next) || !text(x.observation) || !text(x.evidence)) return;
         result.push({

@@ -99,6 +99,13 @@
       ? [...ds].sort((a, b) => a.correct / a.total - b.correct / b.total)[0].id
       : roles[p?.role]?.focus || 'num';
   }
+  // Hiç yanıtlanmadan bitirilen deneme başlangıç denemesi sayılmaz (eski kayıtlarda yanıt sayısı yoktur).
+  const examTaken = s => (s.z.sessions || []).some(x => x.mode === 'exam' && x.answered !== 0);
+  /** Bir kez yapılan iş önceki bir günde işaretlendiyse bugünün planına yeniden girmez. Eski kayıtlarda değer true'dur. */
+  const doneBefore = (state, prefix, date) =>
+    Object.entries(state.checks || {}).some(
+      ([id, v]) => id.startsWith(prefix) && v && v !== date && (v === true ? id !== prefix + date : v < date)
+    );
   function tasks(state, s, date = today()) {
     const p = state.profile;
     if (!p) return [];
@@ -106,7 +113,7 @@
       lead = roles[p.role].lead || p.people,
       cat = focus(s, p),
       tasks = [];
-    if (!(s.z.sessions || []).some(x => x.mode === 'exam') && p.minutes < 40 && !state.checks.orientation)
+    if (!examTaken(s) && p.minutes < 40 && (!state.checks.orientation || state.checks.orientation === date))
       tasks.push({
         id: 'orientation',
         title: 'Sınav yönergesini ve örnekleri incele',
@@ -115,7 +122,7 @@
         minutes: 10,
         done: false,
       });
-    else if (!(s.z.sessions || []).some(x => x.mode === 'exam') && p.minutes >= 40)
+    else if (!examTaken(s) && p.minutes >= 40 && !doneBefore(state, 'baseline', date))
       tasks.push({
         id: 'baseline',
         title: 'Başlangıç denemeni çöz',
@@ -128,14 +135,14 @@
       tasks.push({
         id: 'practice-' + date,
         title: names[cat] + ' çalış',
-        detail: s.report
+        detail: s.report?.domains?.some(d => d.answered >= 3)
           ? 'Son denemede yeterli yanıt bulunan alanlar arasındaki daha düşük doğru/toplam oranına göre.'
           : 'Hedef rolüne göre başlangıç önerisi; henüz bir zayıflık tespiti değil.',
         href: '/modules/zihin/index.html#train/' + cat,
         minutes: 15,
         done: (s.z.answers || []).filter(a => a.cat === cat && today(new Date(a.at)) === date).length >= 6,
       });
-    if (!s.m.complete)
+    if (!s.m.complete && !doneBefore(state, 'preferences', date))
       tasks.push({
         id: 'preferences',
         title: 'Çalışma tercihlerini keşfet',
@@ -154,7 +161,7 @@
         minutes: 15,
         done: state.examples.some(e => e.date === date && e.situation && e.action && e.result),
       });
-    if (lead)
+    if (lead && !doneBefore(state, 'role-', date))
       tasks.push({
         id: 'role-' + date,
         title: 'Liderlik kararlarını çalış',
@@ -574,6 +581,8 @@
     snapshot,
     focus,
     tasks,
+    examTaken,
+    doneBefore,
     validProfile,
     keys,
     validateBackup,

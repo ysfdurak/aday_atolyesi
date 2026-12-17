@@ -47,7 +47,7 @@
   }
   function feedback(r) {
     if (!r.feedback) return '<span class="tag">Geri bildirim bekleniyor</span>';
-    return `<details><summary>Geri bildirimi incele · ${e(r.reviewed.slice(0, 10))}</summary>${root.ReviewUI.feedback(r.feedback)}</details>`;
+    return `<details><summary>Geri bildirimi incele · ${e(AA.day(r.reviewed))}</summary>${root.ReviewUI.feedback(r.feedback)}</details>`;
   }
   // Değerlendirici ve yönetici aday metinleri yerine kendi işlerine uygun bir başlık görür.
   function heroFor(role) {
@@ -107,7 +107,7 @@ ${canReview ? '</details>' : ''}${
         ? list
             .map(
               r =>
-                `<article class="pilot-delivery" data-queue-text="${e((r.name + ' ' + r.email + ' ' + (me.cases.find(c => c.id === r.case_id)?.title || r.case_id)).toLocaleLowerCase('tr-TR'))}" data-reviewed="${r.feedback ? 'yes' : 'no'}"><h3>${e(me.cases.find(c => c.id === r.case_id)?.title || r.case_id)}</h3><p>${e(r.email)} · ${e(r.created.slice(0, 16).replace('T', ' '))} UTC · ${e(r.version)}${r.parent_id ? ' · Revizyon' : ''} ${canReview ? root.ReviewUI.waitLabel(r) : ''}</p><p>Teslim kodu: <code>${e(r.id)}</code></p><button type="button" data-preview="${e(r.id)}">Ekranda aç</button><a class="btn" href="/api/pilot?op=file&id=${encodeURIComponent(r.id)}">${e(r.name)} · İndir</a>${`<a class="btn" href="#file-work/${e(r.id)}">${r.user_id === me.user.id ? 'Dosya karşılaştırması ve görüşme özeti' : 'Teslim zincirini ve ölçütleri incele'} →</a>`}${r.revision_note ? `<p>Değişiklik notu: ${e(r.revision_note)}</p>` : ''}${feedback(r)}${r.user_id === me.user.id && !rows.some(n => n.user_id === r.user_id && n.case_id === r.case_id && n.version === r.version && (n.created > r.created || (n.created === r.created && ((n.sequence || 0) > (r.sequence || 0) || ((n.sequence || 0) === (r.sequence || 0) && n.id > r.id))))) ? `<details data-cycle="${e(r.case_id)}" data-version="${e(r.version)}"><summary>Gelişim adımlarım</summary><div data-cycle-content>Yüklemek için aç.</div></details>` : ''}${
+                `<article class="pilot-delivery" data-queue-text="${e((r.name + ' ' + r.email + ' ' + (me.cases.find(c => c.id === r.case_id)?.title || r.case_id)).toLocaleLowerCase('tr-TR'))}" data-reviewed="${r.feedback ? 'yes' : 'no'}"><h3>${e(me.cases.find(c => c.id === r.case_id)?.title || r.case_id)}</h3><p>${e(r.email)} · ${e(AA.when(r.created))} · ${e(r.version)}${r.parent_id ? ' · Revizyon' : ''} ${canReview ? root.ReviewUI.waitLabel(r) : ''}</p><p>Teslim kodu: <code>${e(r.id)}</code></p><button type="button" data-preview="${e(r.id)}">Ekranda aç</button><a class="btn" href="/api/pilot?op=file&id=${encodeURIComponent(r.id)}">${e(r.name)} · İndir</a>${`<a class="btn" href="#file-work/${e(r.id)}">${r.user_id === me.user.id ? 'Dosya karşılaştırması ve görüşme özeti' : 'Teslim zincirini ve ölçütleri incele'} →</a>`}${r.revision_note ? `<p>Değişiklik notu: ${e(r.revision_note)}</p>` : ''}${feedback(r)}${r.user_id === me.user.id && !rows.some(n => n.user_id === r.user_id && n.case_id === r.case_id && n.version === r.version && (n.created > r.created || (n.created === r.created && ((n.sequence || 0) > (r.sequence || 0) || ((n.sequence || 0) === (r.sequence || 0) && n.id > r.id))))) ? `<details data-cycle="${e(r.case_id)}" data-version="${e(r.version)}"><summary>Gelişim adımlarım</summary><div data-cycle-content>Yüklemek için aç.</div></details>` : ''}${
                   admin && !r.feedback
                     ? `<form data-assignment="${e(r.id)}"><label class="field">Değerlendirici<select name="reviewer">${members
                         .filter(m => ['reviewer', 'admin'].includes(m.role))
@@ -189,7 +189,7 @@ ${canReview ? '</details>' : ''}${
         .filter(r => r.user_id === me.user.id && r.case_id === c.id && r.version === c.version)
         .map(
           r =>
-            `<option value="${e(r.id)}">${e(r.created.slice(0, 16))} · ${e(r.name)} teslimini revize et</option>`
+            `<option value="${e(r.id)}">${e(AA.when(r.created))} · ${e(r.name)} teslimini revize et</option>`
         )
         .join('');
   }
@@ -666,7 +666,7 @@ ${canReview ? '</details>' : ''}${
           const section = document.createElement('section');
           section.className = 'card';
           section.style.marginTop = '20px';
-          section.innerHTML = `<h2>Pilot çalışma kayıtları</h2><p>${m.candidates} aday hesabı · ${m.saved} hazırlık kaydı · ${m.submitters} dosya gönderen hesap</p><p>${m.submissions} teslim · ${m.reviews} geri bildirim · ${m.revisions} revizyon · ${(m.bytes / 1048576).toFixed(1)} MB dosya</p><p class="muted">Bunlar işlem sayılarıdır; öğrenme kazanımı veya ticari başarı ölçümü değildir. Yönetici denemeleri teslim sayılarına dahil olabilir.</p>`;
+          section.innerHTML = `<h2>Pilot çalışma kayıtları</h2><p>${m.candidates} aday hesabı · ${m.saved} hazırlık kaydı · ${m.submitters} dosya gönderen hesap</p><p>${m.submissions} teslim · ${m.reviews} geri bildirim · ${m.revisions} revizyon · ${m.bytes < 1048576 ? Math.ceil(m.bytes / 1024) + ' KB' : (m.bytes / 1048576).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' MB'} dosya</p><p class="muted">Bunlar işlem sayılarıdır; öğrenme kazanımı veya ticari başarı ölçümü değildir. Yönetici denemeleri teslim sayılarına dahil olabilir.</p>`;
           n.appendChild(section);
         })
         .catch(err => message(err.message));
@@ -853,7 +853,7 @@ ${canReview ? '</details>' : ''}${
           const section = document.createElement('section');
           section.className = 'card';
           section.style.marginTop = '20px';
-          section.innerHTML = `<h2>Pilot deneyim geri bildirimleri</h2><label class="field">Teslimlerde ara<input id="pilot-search" type="search" placeholder="Vaka, dosya veya kişi"></label><label class="field">Görüş durumu<select id="pilot-status-filter"><option value="all">Tümü</option><option value="pending">Geri bildirim bekleyen</option><option value="reviewed">Geri bildirim verilen</option></select></label><p id="pilot-list-count" role="status"></p>${rows.length ? rows.map(r => `<article><h3>${e(r.email)}</h3><p>Kullanım kolaylığı: ${r.payload.ease}/5 · Tekrar kullanım: ${e({ yes: 'Evet', no: 'Hayır', unsure: 'Kararsız' }[r.payload.repeat])}</p><p><b>Fayda:</b> ${e(r.payload.useful)}</p><p><b>Zorluk:</b> ${e(r.payload.difficulty)}</p><p><b>Öneri:</b> ${e(r.payload.suggestion)}</p>${observationDisplay(r.payload.observations)}</article>`).join('') : '<p>Henüz deneyim geri bildirimi yok.</p>'}`;
+          section.innerHTML = `<h2>Pilot deneyim geri bildirimleri</h2>${rows.length ? rows.map(r => `<article><h3>${e(r.email)}</h3><p>Kullanım kolaylığı: ${r.payload.ease}/5 · Tekrar kullanım: ${e({ yes: 'Evet', no: 'Hayır', unsure: 'Kararsız' }[r.payload.repeat])}</p><p><b>Fayda:</b> ${e(r.payload.useful)}</p><p><b>Zorluk:</b> ${e(r.payload.difficulty)}</p><p><b>Öneri:</b> ${e(r.payload.suggestion)}</p>${observationDisplay(r.payload.observations)}</article>`).join('') : '<p>Henüz deneyim geri bildirimi yok.</p>'}`;
           parent.appendChild(section);
         })
         .catch(err => message(err.message));

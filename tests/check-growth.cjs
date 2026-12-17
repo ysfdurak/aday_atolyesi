@@ -259,6 +259,23 @@ const files = [
 assert.equal(G.filePriorities(files, 'own', cat).length, 1);
 assert(G.filePriorities(files, 'own', cat)[0].evidenceLabel.includes('referans'));
 assert.equal(G.filePriorities(files, null, cat).length, 0);
+// En düşük ölçüt öne gelir; karşılanan ölçüt ve çıktı sırası onu geçemez.
+const levelled = [
+  {
+    ...files[0],
+    feedback: {
+      ...files[0].feedback,
+      criteria: [3, 2, 1, 0].map((level, i) => ({ name: 'Ölçüt ' + i, level, note: '' })),
+    },
+  },
+];
+assert.deepEqual(
+  Array.from(
+    G.priorities(A.blank(), { r: {}, report: null }, cat, { items: [], dimensions: [] }, levelled, 'own'),
+    x => x.title
+  ),
+  ['Ölçüt 3', 'Ölçüt 2']
+);
 assert.equal(
   G.filePriorities([...files, { ...files[0], id: 'new', sequence: 2, feedback: null }], 'own', cat).length,
   0

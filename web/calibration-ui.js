@@ -186,7 +186,7 @@
   function sampleView() {
     const list = cases();
     if (!list.length)
-      return '<section class="card"><h1>Puanlanmış örnek teslim</h1><p>Vaka içeriği yüklenemedi.</p></section>';
+      return '<section class="card"><h1>Değerlendirilmiş örnek teslim</h1><p>Vaka içeriği yüklenemedi.</p></section>';
     const c = list[0],
       items = synthetic(c),
       bank = ex().cases[c.id] || {};

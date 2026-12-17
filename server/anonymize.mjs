@@ -10,28 +10,27 @@ const crc32 = bytes => {
   return (c ^ 0xffffffff) >>> 0;
 };
 
-// Kör değerlendirmede indirilen kopyadan kimlik özelliklerini siler. Belgenin gövdesine yazılmış ad kalır.
-const BLANK_TAGS =
-  /(<(dc:creator|cp:lastModifiedBy|Manager|Company|HyperlinkBase|author)(?:\s[^>]*)?>)[^<]*(<\/\2>)/g;
+// Kör değerlendirmede indirilen kopyadan kimlik özelliklerini siler. Başlık, konu ve anahtar sözcükler de
+// silinir: adaylar dosyaya kendi adını başlık olarak yazar. Belgenin gövdesine yazılmış ad kalır.
+const PROPS =
+  /<((?:[\w-]+:)?(?:creator|lastModifiedBy|title|subject|description|keywords|category|contentStatus|identifier|Manager|Company|HyperlinkBase))(\s[^>]*)?>(?<!\/>)[\s\S]*?<\/\1>/g;
 const clean = (path, xml) => {
   if (path === 'docProps/custom.xml') return xml.replace(/<property\b[\s\S]*<\/property>/, '');
-  let out = xml.replace(BLANK_TAGS, '$1$3');
-  // Word düzeltme ve yorumları, Excel kişi listesi ve dosyayı son kaydedenin klasör yolu.
-  if (/^(word|xl)\//.test(path))
-    out = out
-      .replace(/\b(w:author|w15:author|w15:userId|displayName|userId)="[^"]*"/g, (_, name) =>
-        path.startsWith('xl/') && !/persons?\//.test(path) ? _ : `${name}="Aday"`
-      )
-      .replace(/\bw:initials="[^"]*"/g, 'w:initials="A"')
-      .replace(/<x15ac:absPath\b[^>]*\/>/g, '');
-  return out;
+  if (path.startsWith('docProps/')) return xml.replace(PROPS, '<$1$2></$1>');
+  if (path.startsWith('word/'))
+    return xml
+      .replace(/\b(w\d*:(?:author|userId))=("[^"]*"|'[^']*')/g, '$1="Aday"')
+      .replace(/\bw:initials=("[^"]*"|'[^']*')/g, 'w:initials="A"');
+  return xml
+    .replace(/<((?:\w+:)?author)(\s[^>]*)?>(?<!\/>)[^<]*<\/\1>/g, '<$1$2></$1>')
+    .replace(/\b(userName|displayName|userId|lastEdited(?:By)?User)=("[^"]*"|'[^']*')/g, '$1="Aday"')
+    .replace(/<x15ac:absPath\b[^>]*\/>/g, '');
 };
 const wanted = path =>
   /^docProps\/(core|app|custom)\.xml$/.test(path) ||
-  /^word\/(document|comments|commentsExtended|people|footnotes|endnotes|header\d*|footer\d*)\.xml$/.test(
-    path
-  ) ||
-  /^xl\/(workbook\.xml|comments\d*\.xml|persons\/[^/]+\.xml)$/.test(path);
+  /^word\/[^/]+\.xml$/.test(path) ||
+  // Yorumların yolu programa göre değişir (xl/comments1.xml, xl/comments/comment1.xml).
+  /^xl\/(workbook\.xml|(.+\/)?comments?\d*\.xml|persons\/[^/]+\.xml|revisions\/[^/]+\.xml)$/.test(path);
 
 function office(bytes) {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -117,15 +116,51 @@ function office(bytes) {
 
 // PDF'te bayt konumları değişmemeli: değer aynı uzunlukta boşlukla doldurulur. Sıkıştırılmış nesne
 // akışındaki özellikler okunamaz; yönetici ekranı bu sınırı yazar.
+const blankText = x => ' '.repeat(x.length);
+/** "(…)" metninin kapandığı yer: iç içe parantez ve ters eğik çizgi PDF kuralına göre sayılır. */
+function literalEnd(s, start) {
+  let depth = 0;
+  for (let i = start; i < s.length; i++) {
+    if (s[i] === '\\') i++;
+    else if (s[i] === '(') depth++;
+    else if (s[i] === ')' && --depth === 0) return i;
+  }
+  return -1;
+}
+function blankValues(s, names) {
+  const key = new RegExp(`/(?:${names})\\s*([(<])(?!<)`, 'g');
+  let out = '',
+    at = 0;
+  for (let m; (m = key.exec(s));) {
+    const start = key.lastIndex - 1,
+      end = m[1] === '(' ? literalEnd(s, start) : s.indexOf('>', start);
+    if (end < 0) break;
+    out += s.slice(at, start + 1) + blankText(s.slice(start + 1, end));
+    at = key.lastIndex = end;
+  }
+  return out + s.slice(at);
+}
 function pdf(bytes) {
   let s = '';
   for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode(...bytes.subarray(i, i + 32768));
-  const fill = x => ' '.repeat(x.length),
-    out = s
-      .replace(/(\/Author\s*\()((?:\\[\s\S]|[^\\()])*)(\))/g, (_, a, v, b) => a + fill(v) + b)
-      .replace(/(\/Author\s*<)([0-9A-Fa-f\s]*)(>)/g, (_, a, v, b) => a + fill(v) + b)
-      .replace(/(<dc:creator\b[^>]*>)([\s\S]*?)(<\/dc:creator>)/g, (_, a, v, b) => a + fill(v) + b)
-      .replace(/(<pdf:Author>)([^<]*)(<\/pdf:Author>)/g, (_, a, v, b) => a + fill(v) + b);
+  let out = blankValues(s, 'Author');
+  // Başlık ve konu yalnız belge bilgisi nesnesinde silinir; yer imleri de /Title kullanır.
+  for (const [, id, gen] of s.matchAll(/\/Info\s+(\d+)\s+(\d+)\s+R/g))
+    out = out.replace(new RegExp(`(?<!\\d)${id}\\s+${gen}\\s+obj\\b[\\s\\S]*?endobj`, 'g'), x =>
+      blankValues(x, 'Title|Subject|Keywords|Author')
+    );
+  out = out
+    .replace(
+      /(<(dc:(?:creator|title|description|subject)|pdf:(?:Author|Keywords)|xmp:Author|photoshop:AuthorsPosition)\b[^>]*>)([\s\S]*?)(<\/\2>)/g,
+      (_, open, _name, value, close) =>
+        open +
+        value.replace(/>[^<]+|^[^<]+/g, t => (t[0] === '>' ? '>' + blankText(t.slice(1)) : blankText(t))) +
+        close
+    )
+    .replace(
+      /\b((?:dc:(?:creator|title|description|subject)|pdf:(?:Author|Keywords))=)("[^"]*"|'[^']*')/g,
+      (_, name, v) => name + v[0] + blankText(v.slice(1, -1)) + v[0]
+    );
   if (out === s) return bytes;
   return Uint8Array.from(out, c => c.charCodeAt(0));
 }

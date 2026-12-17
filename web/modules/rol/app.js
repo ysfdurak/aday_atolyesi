@@ -597,9 +597,10 @@ function assessment() {
     plan: 'Tam iki eylem seç',
     rank: 'İlkten sona sırala',
   }[q.type];
+  const unsaved = q.type === 'rank' && !!rankDraft;
   let answerHTML;
   if (q.type === 'rank') {
-    const order = a || optionOrder(q);
+    const order = rankOrder(q, rankDraft, a);
     answerHTML = `<p class="small muted">Okları kullanarak sıralamayı düzenle; bitince “Sıralamayı kaydet” düğmesine bas.</p>${order.map((idx, pos) => `<div class="rank-row"><span class="position">${pos + 1}</span><p>${esc(q.options[idx].text)}</p><div class="rank-buttons"><button data-rank="${pos}" data-dir="-1" aria-label="${pos + 1}. adımı yukarı taşı" ${pos === 0 ? 'disabled' : ''}>↑</button><button data-rank="${pos}" data-dir="1" aria-label="${pos + 1}. adımı aşağı taşı" ${pos === order.length - 1 ? 'disabled' : ''}>↓</button></div></div>`).join('')}<button class="btn secondary small" data-action="confirmRank">${done(q, a) ? 'Sıralamayı yeniden kaydet' : 'Sıralamayı kaydet'}</button>`;
   } else
     answerHTML = optionOrder(q)
@@ -608,7 +609,7 @@ function assessment() {
         return `<label class="option ${Array.isArray(a) ? (a.includes(i) ? 'selected' : '') : a === i ? 'selected' : ''}"><input type="${q.type === 'plan' ? 'checkbox' : 'radio'}" name="answer" value="${i}" ${Array.isArray(a) ? (a.includes(i) ? 'checked' : '') : a === i ? 'checked' : ''}><span class="option-letter">${String.fromCharCode(65 + displayIndex)}</span><span>${esc(o.text)}</span></label>`;
       })
       .join('');
-  return `<div class="workspace"><section class="card question-card"><div class="title-row"><span class="eyebrow">Senaryo ${String(state.index + 1).padStart(2, '0')} / ${activeItems().length}</span><span class="pill">${typeName}</span></div><p class="small muted">${C.dimensions.find(d => d.id === q.dim).name} · ${esc(q.sub)}</p><h2>${q.title}</h2><p class="scene">${q.scene}</p><div id="answerArea">${answerHTML}</div><div class="status-line" role="status">${done(q, a) ? '✓ Cevap kaydedildi' : q.type === 'plan' && a?.length ? 'Bir eylem daha seç.' : 'Cevabını kaydederek devam edebilirsin.'}</div>${state.context.purpose === 'Gelişim' && done(q, a) ? `<button class="btn ghost small" data-action="feedback">${feedbackId === q.id ? 'Gerekçeyi gizle' : 'Öğrenme gerekçesini aç'}</button>${window.RoleReasoning ? RoleReasoning.html(state, q, a) : ''}${feedbackId === q.id ? feedback(q, a) : ''}` : ''}<div class="q-nav"><button class="btn secondary" data-action="prev" ${state.index === 0 ? 'disabled' : ''}>← Önceki</button><button class="btn ghost small" data-action="partial">Ara raporu gör</button><button class="btn" data-action="next" ${!done(q, a) ? 'disabled' : ''}>${state.index === activeItems().length - 1 ? 'Oturumu tamamla' : 'Sonraki →'}</button></div></section><aside class="card sticky-panel"><b class="small">${esc(state.context.code)}</b><div style="display:flex;justify-content:space-between;margin-top:10px"><span class="small muted">Tamamlanan görev</span><b class="small">${count}/${activeItems().length}</b></div><div class="progress"><i style="width:${(count / activeItems().length) * 100}%"></i></div><div class="competency-jump">${activeDimensions()
+  return `<div class="workspace"><section class="card question-card"><div class="title-row"><span class="eyebrow">Senaryo ${String(state.index + 1).padStart(2, '0')} / ${activeItems().length}</span><span class="pill">${typeName}</span></div><p class="small muted">${C.dimensions.find(d => d.id === q.dim).name} · ${esc(q.sub)}</p><h2>${q.title}</h2><p class="scene">${q.scene}</p><div id="answerArea">${answerHTML}</div><div class="status-line" role="status">${unsaved ? 'Sıralaman henüz kaydedilmedi.' : done(q, a) ? '✓ Cevap kaydedildi' : q.type === 'plan' && a?.length ? 'Bir eylem daha seç.' : 'Cevabını kaydederek devam edebilirsin.'}</div>${state.context.purpose === 'Gelişim' && done(q, a) ? `<button class="btn ghost small" data-action="feedback">${feedbackId === q.id ? 'Gerekçeyi gizle' : 'Öğrenme gerekçesini aç'}</button>${window.RoleReasoning ? RoleReasoning.html(state, q, a) : ''}${feedbackId === q.id ? feedback(q, a) : ''}` : ''}<div class="q-nav"><button class="btn secondary" data-action="prev" ${state.index === 0 ? 'disabled' : ''}>← Önceki</button><button class="btn ghost small" data-action="partial">Ara raporu gör</button><button class="btn" data-action="next" ${!done(q, a) || unsaved ? 'disabled' : ''}>${state.index === activeItems().length - 1 ? 'Oturumu tamamla' : 'Sonraki →'}</button></div></section><aside class="card sticky-panel"><b class="small">${esc(state.context.code)}</b><div style="display:flex;justify-content:space-between;margin-top:10px"><span class="small muted">Tamamlanan görev</span><b class="small">${count}/${activeItems().length}</b></div><div class="progress"><i style="width:${(count / activeItems().length) * 100}%"></i></div><div class="competency-jump">${activeDimensions()
     .map(d => {
       const qs = activeItems().filter(q => q.dim === d.id);
       return `<button data-question="${activeItems().findIndex(q => q.dim === d.id)}" class="${q.dim === d.id ? 'active' : ''}">${d.name}<span>${qs.filter(q => done(q, state.answers[q.id])).length}/${qs.length}</span></button>`;
@@ -639,6 +640,11 @@ function feedback(q, a) {
           .join(' → ')}</p>`
       : ''
   }${!sample && window.RoleReasoning ? RoleReasoning.saved(state, q, a) : ''}</div>`;
+}
+// Ekranda görülen sıra: taslak, yoksa kayıtlı cevap, yoksa şıkların karışık başlangıç sırası.
+// Çizim, ok düğmesi ve kayıt aynı işlevi kullanır; kaydedilen sıra hep ekrandakidir.
+function rankOrder(q, draft, answer) {
+  return [...(draft || (done(q, answer) ? answer : optionOrder(q)))];
 }
 function responseText(q, a) {
   return q.type === 'rank'
@@ -990,18 +996,20 @@ function bind() {
     b =>
       (b.onclick = () => {
         const q = activeItems()[state.index];
-        let arr = rankDraft || state.answers[q.id] || [2, 0, 3, 1];
-        arr = [...arr];
+        let arr = rankOrder(q, rankDraft, state.answers[q.id]);
         let i = +b.dataset.rank,
           j = i + +b.dataset.dir;
         [arr[i], arr[j]] = [arr[j], arr[i]];
         rankDraft = arr;
-        state.answers[q.id] = arr;
-        state.completed = false;
-        save();
         feedbackId = null;
         render();
-        message('Yeni sıralama kaydedildi.');
+        // Yeniden çizim odağı düşürmesin: aynı maddeyi klavyeyle taşımaya devam edilebilsin.
+        const again = `[data-rank="${j}"][data-dir="${b.dataset.dir}"]`;
+        (
+          document.querySelector(again + ':not([disabled])') ||
+          document.querySelector(`[data-rank="${j}"]:not([disabled])`)
+        )?.focus();
+        message('Sıra değişti. Bitince “Sıralamayı kaydet” düğmesine bas.');
       })
   );
   document.querySelectorAll('[data-action]').forEach(b => (b.onclick = () => action(b.dataset.action)));
@@ -1087,7 +1095,10 @@ function action(a) {
     nav('report');
   }
   if (a === 'confirmRank') {
-    state.answers[q.id] = rankDraft || state.answers[q.id] || [2, 0, 3, 1];
+    state.answers[q.id] = rankOrder(q, rankDraft, state.answers[q.id]);
+    rankDraft = null;
+    state.completed = false;
+    feedbackId = null;
     save();
     render();
   }
@@ -1240,6 +1251,7 @@ if (state.profile) {
 if (cache && cache.version !== C.version) save();
 window.RolEngine = {
   optionOrder,
+  rankOrder,
   migrateEdition,
   activateProfile,
   poolFor,

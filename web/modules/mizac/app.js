@@ -62,7 +62,7 @@ function setup() {
     .map(([k, r]) => `<option value="${k}" ${state.role === k ? 'selected' : ''}>${r.name}</option>`)
     .join(
       ''
-    )}</select><div class="note">Yanıtlar bu tarayıcının yerel depolamasında tutulur; sunucuya veya AI servisine gönderilmez. Ortak cihaz kullanıyorsan sonunda verileri sil. Bu prototipte aday daveti ve ortak İK paneli yoktur.</div><label class="check"><input type="checkbox" id="consent">Pilot niteliğini ve yerel kayıt bilgisini okudum; yanıtlamaya başlamak istiyorum.</label><div id="setup-error" role="alert" class="error"></div><div class="actions"><button class="primary" onclick="begin()">Başla / devam et →</button><button onclick="clearData()">Kayıtlı verileri sil</button></div></div></div>`;
+    )}</select><div class="note">Yanıtlar bu tarayıcının yerel depolamasında tutulur; sunucuya veya AI servisine gönderilmez, hesabına kaydettiğin hazırlık kaydına da girmez. Ortak cihaz kullanıyorsan sonunda verileri sil. Bu prototipte aday daveti ve ortak İK paneli yoktur.</div><label class="check"><input type="checkbox" id="consent">Pilot niteliğini ve yerel kayıt bilgisini okudum; yanıtlamaya başlamak istiyorum.</label><div id="setup-error" role="alert" class="error"></div><div class="actions"><button class="primary" onclick="begin()">Başla / devam et →</button><button onclick="clearData()">Kayıtlı verileri sil</button></div></div></div>`;
 }
 function begin() {
   if (!document.getElementById('consent').checked) {

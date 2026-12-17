@@ -2222,3 +2222,22 @@ footer a {
 html[data-olcum] .feedback-link {
   display: revert;
 }
+
+/* Çıkış sorusu ve hesapta bulunan kayıt */
+#signout-dialog {
+  max-width: min(520px, calc(100vw - 32px));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  color: inherit;
+  background: #fff;
+}
+#signout-dialog::backdrop {
+  background: rgb(15 35 30 / 55%);
+}
+#signout-dialog h2 {
+  margin-top: 0;
+}
+.account-found {
+  margin-bottom: 20px;
+}

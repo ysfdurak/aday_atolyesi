@@ -62,5 +62,14 @@
   setInterval(() => {
     if (!document.hidden) refresh();
   }, 30000);
-  root.PilotProgress = { refresh, phase, label, rows: () => snapshot?.cases || [], status: () => status };
+  root.PilotProgress = {
+    refresh,
+    phase,
+    label,
+    rows: () => snapshot?.cases || [],
+    status: () => status,
+    userId: () => snapshot?.userId || null,
+    /** Hesaptaki hazırlık kaydının sürümü ve tarihi; içerik bu uçtan gelmez. */
+    save: () => snapshot?.save || null,
+  };
 })(window);

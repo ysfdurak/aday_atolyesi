@@ -2,6 +2,8 @@
 // Kullanıcı bir kez açtığında bu cihazdaki hazırlık kaydı, değiştiğinde hesaba gönderilir.
 // Çakışma güvenliği: sunucudaki kayıt sürümü bu cihazın bildiği sürümden farklıysa
 // (başka cihazda kayıt yapıldıysa) üzerine yazılmaz; otomatik kayıt durur ve kullanıcıya sorulur.
+// Elle kayıt ve otomatik kaydı açma da aynı yoldan (push) geçer: bilinmeyen sürüm sorulur,
+// boş cihaz dolu hesabın yerine geçmez, başka hesapla yapılmış çalışma bu hesaba gönderilmez.
 (function (root) {
   'use strict';
   const KEY = 'aa-autosync-v1',
@@ -24,12 +26,11 @@
     }
     root.dispatchEvent(new Event('account-sync'));
   }
-  // Hesaba gönderilecek kayıt: CV metni hiçbir zaman gönderilmez.
+  // Hesaba gönderilecek kayıt: CV metni ve Mizaç yanıtları hiçbir zaman gönderilmez.
   function payload() {
     const AA = root.AA;
-    const values = Object.fromEntries(
-      AA.keys.filter(k => localStorage.getItem(k) !== null).map(k => [k, localStorage.getItem(k)])
-    );
+    const values = AA.records(localStorage);
+    AA.deviceOnly.forEach(k => delete values[k]);
     if (!values[AA.KEY]) values[AA.KEY] = JSON.stringify(AA.blank());
     const st = JSON.parse(values[AA.KEY]);
     st.cv = {};
@@ -66,17 +67,68 @@
     } catch {
       /* geçersiz yerel kayıt: bir sonraki denemede yeniden hesaplanır */
     }
-    store({ ...s, revision, hash, at: new Date().toISOString() });
+    store({ ...s, revision, hash, owner: uid() || s.owner, at: new Date().toISOString() });
   }
-  /** Otomatik kaydı açar. Kullanıcı onayıyla mevcut hesap kaydının üzerine bu cihazdakini yazar. */
-  async function enable() {
-    const server = await call('GET');
-    const p = payload();
+  const uid = () => root.PilotProgress?.userId?.() || null;
+  const deviceHasWork = () => root.AA.hasWork(root.AA.records(localStorage));
+  /** Bu cihazdaki çalışma başka bir hesapla girişliyken mi yapıldı? */
+  const foreign = () => {
+    const { owner } = settings(),
+      id = uid();
+    return !!owner && !!id && owner !== id && deviceHasWork();
+  };
+  // Girişli kullanıcı bu cihazdaki çalışmanın sahibi olarak yazılır; dolu ve sahibi belli kayda dokunulmaz.
+  function claim() {
+    const s = settings(),
+      id = uid();
+    if (!id || s.owner === id || foreign()) return;
+    store(s.owner ? { on: false, owner: id } : { ...s, owner: id });
+  }
+  /** Cihazdaki kayıtlar silindiğinde: sonraki çalışma yeni sahibine yazılır. */
+  function reset() {
+    lastError = '';
+    store({ on: false });
+    claim();
+  }
+  /** Kullanıcı kendi yedeğini yüklediğinde: kayıt artık girişli hesabındır. */
+  function adopt() {
+    const s = settings(),
+      id = uid();
+    if (id && s.owner !== id) store({ on: false, owner: id });
+    else if (!id && s.owner) store({ on: false });
+  }
+  /**
+   * Bu cihazdaki kaydı hesaba yazar. Hesapta bu cihazın bilmediği bir kayıt varsa ask(server) sorulur;
+   * olumsuz yanıtta null döner ve hiçbir şey gönderilmez.
+   */
+  async function push(ask, on = settings().on) {
+    if (foreign())
+      throw Error(
+        'Bu cihazdaki çalışma başka bir hesapla yapılmış; bu hesaba gönderilmedi. Kendi çalışmansa Hedef ve kayıtlar ekranından yedeğini indirip geri yükle, değilse cihazdaki kayıtları sil.'
+      );
+    const server = await call('GET'),
+      p = payload(),
+      full = root.AA.hasWork(server.payload?.values);
+    if (full && !root.AA.hasWork(p.values))
+      throw Error(
+        'Bu cihazda hesaba kaydedilecek çalışma yok; ' +
+          root.AA.when(server.updated) +
+          ' tarihli hesap kaydın korundu. Önce “Hesabımdaki çalışmayı bu cihaza yükle” düğmesini kullan.'
+      );
+    if (full && server.revision !== settings().revision && !(await ask?.(server))) return null;
     const saved = await call('PUT', { revision: server.revision || 0, payload: p });
     lastError = '';
-    store({ on: true, revision: saved.revision, hash: fingerprint(p), at: new Date().toISOString() });
+    store({
+      on,
+      revision: saved.revision,
+      hash: fingerprint(p),
+      owner: uid() || settings().owner,
+      at: new Date().toISOString(),
+    });
     return saved.revision;
   }
+  /** Otomatik kaydı açar; açılıştaki ilk kayıt da push kurallarına uyar. */
+  const enable = ask => push(ask, true);
   function disable() {
     store({ ...settings(), on: false });
   }
@@ -84,6 +136,7 @@
     const s = settings();
     if (!s.on || busy || root.AA_STATIC) return;
     if (root.PilotProgress?.status() !== 'ready') return;
+    if (foreign()) return;
     let p;
     try {
       p = payload();
@@ -91,7 +144,7 @@
       return;
     }
     const hash = fingerprint(p);
-    if (hash === s.hash) return;
+    if (hash === s.hash || !root.AA.hasWork(p.values)) return;
     busy = true;
     try {
       const saved = await call('PUT', { revision: s.revision || 0, payload: p });
@@ -122,9 +175,25 @@
       : 'Otomatik kayıt açık.';
   }
   setInterval(tick, INTERVAL);
-  root.addEventListener('pilot-progress', tick);
+  root.addEventListener('pilot-progress', () => {
+    claim();
+    tick();
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) tick();
   });
-  root.AccountSync = { enable, disable, remember, tick, label, settings, payload };
+  root.AccountSync = {
+    enable,
+    disable,
+    push,
+    remember,
+    tick,
+    label,
+    settings,
+    payload,
+    foreign,
+    deviceHasWork,
+    reset,
+    adopt,
+  };
 })(window);

@@ -221,6 +221,70 @@
     'rol-atolyesi-v1',
     'rol-atolyesi-profile-events-v1',
   ];
+  // Hesaba hiç gönderilmeyen kayıt: Mizaç ekranı "sunucuya gönderilmez" der. CV metni de ayrıca boşaltılır.
+  const deviceOnly = ['mizac-v2'];
+  const filled = v =>
+    Array.isArray(v)
+      ? v.length > 0
+      : v && typeof v === 'object'
+        ? Object.values(v).some(filled)
+        : typeof v === 'string'
+          ? !!v.trim()
+          : v === true;
+  const keyed = v => !!v && typeof v === 'object' && Object.keys(v).length > 0;
+  /** Kayıtta kaybedilecek bir çalışma var mı? Yalnız açılmış ekranların boş kayıtları çalışma sayılmaz.
+   *  Sunucudaki server/save-guard.mjs aynı kuralı uygular (tests/check-save-guard.mjs ikisini karşılaştırır). */
+  function hasWork(values) {
+    const get = k => {
+      try {
+        return JSON.parse(values?.[k] ?? 'null') || {};
+      } catch {
+        return { okunamadi: true };
+      }
+    };
+    const st = get(KEY),
+      z = get('zp-data-v1'),
+      s = get('zp-session-v1'),
+      m = get('mizac-v2'),
+      r = get('rol-atolyesi-v1');
+    return (
+      [
+        st.profile,
+        st.examples,
+        st.checks,
+        st.assessments,
+        st.drafts,
+        st.fileEvidence,
+        st.rehearsal,
+        st.growth,
+        st.cv,
+        z.answers,
+        z.sessions,
+        z.reports,
+        z.errorReviews,
+        s.questions,
+      ].some(filled) ||
+      [m.answers, m.scenarios, m.motives, m.preferenceEvidence, r.answers, r.reasoning].some(keyed) ||
+      [st, z, s, m, r].some(x => x.okunamadi === true)
+    );
+  }
+  const when = v => {
+    const d = new Date(v);
+    return v && Number.isFinite(d.getTime())
+      ? d.toLocaleString('tr-TR', {
+          timeZone: 'Europe/Istanbul',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+        })
+      : 'Tarih yok';
+  };
+  const day = v =>
+    /^\d{4}-\d{2}-\d{2}$/.test(String(v)) ? String(v).split('-').reverse().join('.') : when(v).slice(0, 10);
+  const records = storage =>
+    Object.fromEntries(keys.filter(k => storage.getItem(k) !== null).map(k => [k, storage.getItem(k)]));
   function validateBackup(b) {
     if (
       !b ||
@@ -513,6 +577,11 @@
     validProfile,
     keys,
     validateBackup,
+    deviceOnly,
+    hasWork,
+    records,
+    when,
+    day,
   };
   if (typeof module !== 'undefined') module.exports = root.AA;
 })(typeof window === 'undefined' ? globalThis : window);

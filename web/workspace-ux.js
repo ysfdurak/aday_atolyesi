@@ -36,6 +36,13 @@
       },
     ];
   }
+  // Hesapta bu cihazda olmayan kayıt varsa ilk ekranda söylenir; kullanıcı sıfırdan başlayıp eskisini ezmesin.
+  function accountCard() {
+    const saved = root.PilotProgress?.status?.() === 'ready' && root.PilotProgress.save?.(),
+      sync = root.AccountSync;
+    if (!saved || !sync || sync.foreign() || sync.settings().revision === saved.revision) return '';
+    return `<section class="card account-found"><h2>Hesabında ${safe(root.AA.when(saved.updated))} tarihli kayıt var.</h2><p>${sync.deviceHasWork() ? 'Bu cihazda o kayıttan farklı bir çalışma duruyor. Hangisiyle devam edeceğini Hesap ekranında seç.' : 'Kaldığın yerden devam etmek için önce kaydı bu cihaza yükle.'}</p>${btn('#pilot', 'Hesap kaydımı aç', true)}</section>`;
+  }
   function home(st, s) {
     const p = st.profile,
       n = E.next(st, s),
@@ -50,7 +57,7 @@
         Object.keys(s.m?.answers || {}).length > 0 ||
         co.started > 0 ||
         (st.examples || []).length > 0;
-    return `<section class="dashboard-hero"><div><span class="eyebrow">${p ? 'Kendi hızında, somut bir sonraki adım' : 'Hazırlığına buradan başla'}</span><h1>${p ? 'Bugün neye<br><em>odaklanalım?</em>' : 'Hedefin belli olsun.<br><em>İlk adımın da.</em>'}</h1><p class="muted">${p ? safe(pos?.name || p.title) + ' · Günde ' + p.minutes + ' dakika. Çalışmalarını kendi deneyiminle ilişkilendir.' : 'Pozisyonunu seç; sınav pratiği, rol kararları ve şirket vakaları için bir çalışma sırası oluştur.'}</p><div class="pillrow">${p ? `<span>${days < 0 ? 'Hedef tarihi geçti' : days === 0 ? 'Hedef günün bugün' : days + ' gün kaldı'}</span><span>${safe(displayDate(p.deadline + 'T12:00Z'))}</span>` : '<span>Sınav, deneyim ve vaka hazırlığı tek yerde</span>'}</div>${p ? btn('#settings', 'Hedefimi düzenle') : ''}</div><article class="next-action" id="dashboard-next"><span class="eyebrow">${p ? 'Sıradaki çalışman' : 'İlk adım · yaklaşık 2 dakika'}</span><h2>${safe(n.title)}</h2><p>${safe(n.detail)}</p><div class="actions">${btn(n.href, p ? 'Kaldığım yerden devam et' : 'Hedefimi belirle', true)}</div><small>${n.minutes || 10} dk çalışma bloğu${p ? ' · ' + btn('#plan', 'Günlük planın tamamı') : ''}</small></article></section>
+    return `<div id="dashboard-account">${accountCard()}</div><section class="dashboard-hero"><div><span class="eyebrow">${p ? 'Kendi hızında, somut bir sonraki adım' : 'Hazırlığına buradan başla'}</span><h1>${p ? 'Bugün neye<br><em>odaklanalım?</em>' : 'Hedefin belli olsun.<br><em>İlk adımın da.</em>'}</h1><p class="muted">${p ? safe(pos?.name || p.title) + ' · Günde ' + p.minutes + ' dakika. Çalışmalarını kendi deneyiminle ilişkilendir.' : 'Pozisyonunu seç; sınav pratiği, rol kararları ve şirket vakaları için bir çalışma sırası oluştur.'}</p><div class="pillrow">${p ? `<span>${days < 0 ? 'Hedef tarihi geçti' : days === 0 ? 'Hedef günün bugün' : days + ' gün kaldı'}</span><span>${safe(displayDate(p.deadline + 'T12:00Z'))}</span>` : '<span>Sınav, deneyim ve vaka hazırlığı tek yerde</span>'}</div>${p ? btn('#settings', 'Hedefimi düzenle') : ''}</div><article class="next-action" id="dashboard-next"><span class="eyebrow">${p ? 'Sıradaki çalışman' : 'İlk adım · yaklaşık 2 dakika'}</span><h2>${safe(n.title)}</h2><p>${safe(n.detail)}</p><div class="actions">${btn(n.href, p ? 'Kaldığım yerden devam et' : 'Hedefimi belirle', true)}</div><small>${n.minutes || 10} dk çalışma bloğu${p ? ' · ' + btn('#plan', 'Günlük planın tamamı') : ''}</small></article></section>
 ${hasActivity ? `<section class="card growth-entry"><h2>Cevaplarım bana ne söylüyor?</h2><p>Kendi seçimini, dayanağını ve önce çalışabileceğin iki alanı birlikte incele.</p>${btn('#growth', 'Gelişim raporumu aç', true)}</section>` : ''}${
       p
         ? ''
@@ -178,6 +185,8 @@ ${root.AA_STATIC ? `<section class="save-strip"><div><b>Çalışman bu tarayıc�
     }${btn('#rehearsal', 'Seçtiğim örneklerle prova yap', true)}</section>`;
   }
   function refreshProgress(st) {
+    const account = document.getElementById('dashboard-account');
+    if (account && !account.contains(document.activeElement)) account.innerHTML = accountCard();
     const box = document.getElementById('dashboard-next');
     if (!box || box.contains(document.activeElement)) return;
     const n = E.next(st, AA.snapshot(localStorage)),

@@ -9,6 +9,8 @@ import catalog from './pilot-catalog.json' with { type: 'json' };
 import learningCatalog from './pilot-learning-catalog.json' with { type: 'json' };
 import { validateObservations, summarizeObservations } from './pilot-feedback-model.mjs';
 import { cycleState } from './cycle-model.mjs';
+import { DEVICE_ONLY, hasWork } from './save-guard.mjs';
+import { anonymizeFile } from './anonymize.mjs';
 const MAX = 10 * 1024 * 1024;
 const keys = [
   'aa-state-v1',
@@ -162,6 +164,7 @@ export function validateSave(b) {
     !b.values['aa-state-v1']
   )
     fail('Hazırlık kaydı geçersiz.');
+  for (const k of DEVICE_ONLY) delete b.values[k];
   for (const [k, v] of Object.entries(b.values)) {
     if (!keys.includes(k) || typeof v !== 'string') fail('Kayıt alanı desteklenmiyor.');
     let obj;
@@ -314,7 +317,14 @@ export async function handlePilot(request, env) {
     if (op === 'save' && method === 'PUT') {
       const input = await json(request, 12 * 1024 * 1024);
       if (!Number.isInteger(input.revision) || input.revision < 0) fail('Kayıt sürümü geçersiz.');
-      const payload = JSON.stringify(validateSave(input.payload));
+      const save = validateSave(input.payload),
+        payload = JSON.stringify(save);
+      // Boş cihaz dolu hesabı silemez: sürüm doğru olsa da reddedilir (eski sekmeler bu denetimi bilmez).
+      if (!hasWork(save.values)) {
+        const old = await db.prepare('SELECT payload FROM pilot_saves WHERE user_id=?').bind(uid).first();
+        if (old && hasWork(JSON.parse(old.payload).values))
+          fail('Bu cihazda çalışma yok; hesabındaki kayıt korundu. Önce hesap kaydını bu cihaza yükle.', 409);
+      }
       let result;
       if (input.revision === 0)
         result = await db
@@ -337,6 +347,9 @@ export async function handlePilot(request, env) {
     if (op === 'progress' && method === 'GET')
       return reply({
         userId: uid,
+        save:
+          (await db.prepare('SELECT revision,updated FROM pilot_saves WHERE user_id=?').bind(uid).first()) ||
+          null,
         cases: (await progress(db, uid)).map(({ data, ...s }) => s),
         checked: now,
       });
@@ -751,11 +764,15 @@ export async function handlePilot(request, env) {
       if (!(await fileAccess(db, member, row))) fail('Dosya bulunamadı.', 404);
       const file = await env.BUCKET.get(row.file_key);
       if (!file) fail('Dosya bulunamadı.', 404);
-      const downloadName =
-        !admin && row.user_id !== uid && (await blindReview(db, scope))
+      const blind = !admin && row.user_id !== uid && (await blindReview(db, scope)),
+        downloadName = blind
           ? maskedName(row.name).replace('teslim.', 'teslim-' + (await pseudonym(row.user_id)) + '.')
           : row.name;
-      return new Response(file.body, {
+      // Kör değerlendirmede dosyanın özelliklerindeki yazar adı da gitmez; saklanan özgün dosya değişmez.
+      const body = blind
+        ? anonymizeFile(new Uint8Array(await new Response(file.body).arrayBuffer()), row.mime)
+        : file.body;
+      return new Response(body, {
         headers: {
           'Content-Type': row.mime,
           'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(downloadName).replaceAll("'", '%27')}`,

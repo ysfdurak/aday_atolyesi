@@ -15,7 +15,7 @@ const window = {
   addEventListener: (n, f) => (listeners[n] = (listeners[n] || []).concat(f)),
   dispatchEvent: e => (listeners[e.type] || []).forEach(f => f(e)),
 };
-let server = { revision: 3 },
+let server = { revision: 3, payload: null, updated: '2026-12-17T04:05:00.000Z' },
   puts = [];
 const ctx = {
   window,
@@ -30,12 +30,13 @@ const ctx = {
   setInterval: () => 0,
   fetch: async (url, init = {}) => {
     const method = init.method || 'GET';
-    if (method === 'GET') return { ok: true, status: 200, json: async () => ({ revision: server.revision }) };
+    if (method === 'GET') return { ok: true, status: 200, json: async () => ({ ...server }) };
     const body = JSON.parse(init.body);
     puts.push(body);
     if (body.revision !== server.revision)
       return { ok: false, status: 409, json: async () => ({ error: 'conflict' }) };
     server.revision++;
+    server.payload = body.payload;
     return { ok: true, status: 200, json: async () => ({ revision: server.revision }) };
   },
 };
@@ -45,15 +46,19 @@ vm.runInContext(fs.readFileSync('web/core.js', 'utf8'), ctx);
 vm.runInContext(fs.readFileSync('web/account-sync.js', 'utf8'), ctx);
 const AA = window.AA,
   S = window.AccountSync;
-window.PilotProgress = { status: () => 'ready' };
+let user = 'aday-1';
+window.PilotProgress = { status: () => 'ready', userId: () => user };
 
 (async () => {
   const st = AA.blank();
   st.cv = { text: 'GİZLİ CV' };
+  st.checks = { 'gun-0': true };
+  localStorage.setItem('mizac-v2', JSON.stringify({ answers: { c1: 5 }, alias: 'K-001' }));
   localStorage.setItem(AA.KEY, JSON.stringify(st));
 
   const p = S.payload();
   assert.ok(!JSON.stringify(p).includes('GİZLİ CV'), 'CV metni hesaba gönderilmemeli');
+  assert.ok(!('mizac-v2' in p.values), 'Mizaç yanıtları hesaba gönderilmemeli: ekran böyle söz veriyor');
 
   await S.enable();
   assert.equal(puts.length, 1);
@@ -79,12 +84,60 @@ window.PilotProgress = { status: () => 'ready' };
   assert.equal(S.settings().on, false, 'çakışmada otomatik kayıt kapanır');
   assert.match(S.label(), /Başka bir cihazda/);
 
+  // Elle kayıt: bilinmeyen sürüm sorulur, hayır denince hiçbir şey yazılmaz.
+  const B = {
+    revision: 9,
+    payload: { values: { [AA.KEY]: JSON.stringify({ ...st, checks: { b: true } }) } },
+  };
+  server = { ...server, ...B };
+  let asked = 0,
+    sent = puts.length;
+  assert.equal(await S.push(() => (asked++, false)), null);
+  assert.equal(asked, 1, 'hesaptaki yeni kayıt sorulmadan ezilmez');
+  assert.equal(puts.length, sent, 'vazgeçince gönderim yok');
+  assert.equal(await S.push(() => true), 10);
+  assert.equal(await S.push(() => assert.fail('bilinen sürümde sorulmaz')), 11);
+
+  // Boş cihaz dolu hesabın yerine geçemez.
+  const keep = new Map(store);
+  store.clear();
+  sent = puts.length;
+  await assert.rejects(
+    S.enable(() => true),
+    /çalışma yok/
+  );
+  await assert.rejects(
+    S.push(() => true),
+    /çalışma yok/
+  );
+  assert.equal(puts.length, sent);
+  for (const [k, v] of keep) store.set(k, v);
+
+  // Başka hesapla yapılmış çalışma yeni girişli hesaba gönderilmez; sahibi dönünce sürer.
+  user = 'ik-1';
+  window.dispatchEvent({ type: 'pilot-progress' });
+  assert.equal(S.foreign(), true);
+  await assert.rejects(
+    S.push(() => true),
+    /başka bir hesapla/
+  );
+  assert.equal(puts.length, sent);
+  user = 'aday-1';
+  assert.equal(S.foreign(), false);
+  // Cihaz temizlenince sonraki çalışma yeni hesabındır.
+  user = 'ik-1';
+  AA.keys.forEach(k => store.delete(k));
+  S.reset();
+  assert.equal(S.settings().owner, 'ik-1');
+  for (const [k, v] of keep) if (k === AA.KEY) store.set(k, v);
+  assert.equal(S.foreign(), false);
+
   window.PilotProgress = { status: () => 'guest' };
   const before = puts.length;
   await S.tick();
   assert.equal(puts.length, before, 'misafirken gönderim yapılmaz');
   console.log(
-    'PASS: otomatik hesap kaydı CV dışlama, değişiklik algılama, sürüm çakışması ve misafir korumasını geçti.'
+    'PASS: otomatik hesap kaydı CV dışlama, Mizaç dışlama, değişiklik algılama, boş cihaz, başka hesap, sürüm çakışması ve misafir korumasını geçti.'
   );
 })().catch(err => {
   console.error(err);

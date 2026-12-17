@@ -27,8 +27,8 @@ const types = {
   docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
 };
-function fail(message, status = 400) {
-  throw Object.assign(new Error(message), { status });
+function fail(message, status = 400, code) {
+  throw Object.assign(new Error(message), { status, code });
 }
 function reply(value, status = 200) {
   return Response.json(value, {
@@ -77,7 +77,8 @@ function text(v, n = 4000) {
 export function validateFile(bytes, name) {
   const ext = name.toLowerCase().split('.').at(-1);
   if (!types[ext]) fail('Yalnız PDF, DOCX veya XLSX kabul edilir.');
-  if (bytes.length < 20 || bytes.length > MAX) fail('Dosya boş veya 10 MB sınırını aşıyor.');
+  if (bytes.length < 20) fail('Dosya boş ya da bozuk görünüyor.');
+  if (bytes.length > MAX) fail('Dosya 10 MB sınırını aşıyor.');
   if (ext === 'pdf') {
     const raw = new TextDecoder('latin1').decode(bytes);
     if (
@@ -312,11 +313,19 @@ export async function handlePilot(request, env) {
         .prepare('SELECT payload,revision,updated FROM pilot_saves WHERE user_id=?')
         .bind(uid)
         .first();
-      return reply(row ? { ...row, payload: JSON.parse(row.payload) } : { revision: 0, payload: null });
+      return reply({
+        userId: uid,
+        ...(row ? { ...row, payload: JSON.parse(row.payload) } : { revision: 0, payload: null }),
+      });
     }
     if (op === 'save' && method === 'PUT') {
       const input = await json(request, 12 * 1024 * 1024);
       if (!Number.isInteger(input.revision) || input.revision < 0) fail('Kayıt sürümü geçersiz.');
+      // Kayıt hangi hesap için hazırlandıysa yalnız ona yazılır: başka sekmede hesap değişmiş olabilir.
+      if (typeof input.userId !== 'string')
+        fail('Bu sekme eski sürümde kalmış. Sayfayı yenileyip yeniden dene.', 409, 'account');
+      if (input.userId !== uid)
+        fail('Bu tarayıcıda başka hesaba geçilmiş; kayıt gönderilmedi. Sayfayı yenile.', 409, 'account');
       const save = validateSave(input.payload),
         payload = JSON.stringify(save);
       // Boş cihaz dolu hesabı silemez: sürüm doğru olsa da reddedilir (eski sekmeler bu denetimi bilmez).
@@ -853,7 +862,10 @@ export async function handlePilot(request, env) {
   } catch (e) {
     if (!e.status) console.error('Pilot service failed', e.name);
     return reply(
-      { error: e.status ? e.message : 'İşlem tamamlanamadı. Kaydını koruyup tekrar dene.' },
+      {
+        error: e.status ? e.message : 'İşlem tamamlanamadı. Kaydını koruyup tekrar dene.',
+        ...(e.status && typeof e.code === 'string' ? { code: e.code } : {}),
+      },
       e.status || 500
     );
   }

@@ -113,10 +113,25 @@ data.sessions.forEach(x => {
     x.name =
       'Önceki sürüm · ' + (x.mode === 'exam' ? 'Sınav' : x.mode === 'speed' ? 'Hız turu' : 'Antrenman');
 });
+// Kayıt başka sekmede silindiyse (ör. “Sil ve çık”) bu sekme açık oturumu geri yazmaz, kapanırken de.
+let kept = !!localStorage.getItem('zp-data-v1'),
+  discarded = false;
+function wiped() {
+  if (kept && localStorage.getItem('zp-data-v1') === null) discarded = true;
+  return discarded;
+}
+window.addEventListener('storage', e => {
+  if (e.key !== null && !(e.key === 'zp-data-v1' && e.newValue === null)) return;
+  discarded = true;
+  session = null;
+  location.reload();
+});
 function save() {
+  if (wiped()) return;
   try {
     localStorage.setItem('zp-data-v1', JSON.stringify(data));
     localStorage.setItem('zp-session-v1', JSON.stringify(session));
+    kept = !!localStorage.getItem('zp-data-v1');
   } catch {
     toast('Cihaz depolaması dolu; bu oturumdaki ilerleme kaydedilemedi.');
   }
@@ -978,7 +993,14 @@ function pilotPage() {
       return;
     }
     try {
-      let runs = Pilot.validate(JSON.parse(await file.text()));
+      const text = await file.text();
+      let parsed;
+      try {
+        parsed = JSON.parse(text);
+      } catch {
+        throw Error('Dosya okunamadı ya da yarım kalmış.');
+      }
+      let runs = Pilot.validate(parsed);
       Pilot.add(state, runs);
       save();
       toast(runs.length + ' oturum içe aktarıldı.');
@@ -1167,6 +1189,7 @@ function render() {
     ({
       mistakes: () =>
         ErrorNotebook.view(data, app, () => {
+          if (wiped()) return false;
           try {
             localStorage.setItem('zp-data-v1', JSON.stringify(data));
             return true;

@@ -11,12 +11,7 @@
     catalog().find(c => c.id === location.hash.split('/')[1] && location.hash.split('/')[2] !== 'v');
   const draft = c => E.getRecord(state.assessments, c) || E.blank(c);
   const date = s => new Date(s).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' });
-  const labels = [
-    'Dayanak henüz yok',
-    'Önemli eksik var',
-    'Dayanaklı; açıklık var',
-    'Dayanak ve sınırlar açık',
-  ];
+  const labels = ['Henüz yok', 'Kısmen', 'Karşılanıyor', 'Dayanaklı'];
   function saveAttempt(c, a) {
     const prior = state.assessments?.[E.keyFor(c)];
     state.assessments = state.assessments || {};
@@ -94,7 +89,12 @@
   async function readFile(file) {
     if (!file) throw Error('Dosya seçilmedi.');
     if (file.size > 1500000) throw Error('Dosya 1,5 MB sınırını aşıyor.');
-    return JSON.parse(await file.text());
+    const text = await file.text();
+    try {
+      return JSON.parse(text);
+    } catch {
+      throw Error('Dosya okunamadı ya da yarım kalmış. Uygulamadan indirdiğin dosyayı seç.');
+    }
   }
   U.bind = function () {
     if (location.hash === '#cases/reviewer') {

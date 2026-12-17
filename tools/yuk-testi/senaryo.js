@@ -134,9 +134,11 @@ export default function ziyaretci() {
     const s = api('save');
     bekle(20, 40); // vakada çalışır
     // Arayüzün hesap kaydı biçimi (server/pilot-service.mjs validateSave): ilk kayıt sürüm 0, sonrakiler bir üstü.
-    let surum = 0;
+    let surum = 0,
+      kimlik = '';
     try {
       surum = s.json().revision || 0;
+      kimlik = s.json().userId || '';
     } catch {
       /* yeni hesap */
     }
@@ -148,6 +150,7 @@ export default function ziyaretci() {
       };
       const r = api('save', 'PUT', {
         revision: surum,
+        userId: kimlik,
         payload: { schema: 'aday-atolyesi-backup-v1', values: { 'aa-state-v1': JSON.stringify(durum) } },
       });
       if (r.status === 200) surum = r.json().revision;

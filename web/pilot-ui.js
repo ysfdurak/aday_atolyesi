@@ -74,7 +74,7 @@
     const vitrinNote = me.vitrin
       ? `<div class="static-banner vitrin-note" role="note"><b>Canlı demo · ${e({ candidate: 'Aday', reviewer: 'İK değerlendiricisi', admin: 'Pilot yöneticisi' }[me.user.role] || '')} olarak girişlisin.</b> Bu alan sana özel: üç rol de bu tarayıcıya ait; başka ziyaretçiler kayıtlarını görmez. Teslim için hazır kurgusal örnek dosyalar kullanılır, kendi dosyan yüklenmez. Bütün kayıtlar her gece 03.00'te (TSİ) silinir. <a href="/signin-with-chatgpt" target="_top">Rolü değiştir</a></div>`
       : '';
-    n.innerHTML = `${vitrinNote}${canReview ? `<section class="card"><div class="sectionhead"><h2>${e(me.user.email)}</h2><a class="btn" href="/signout-with-chatgpt?return_to=%2Fworkspace.html%23pilot" target="_top">Çıkış yap</a></div><p>Atanmış teslimleri aşağıdan incele. Kendi hazırlık araçlarını istersen açabilirsin.</p><p><a class="btn" href="#kalibrasyon">Değerlendirici kalibrasyonu ↗</a> <span class="muted">İki değerlendirici aynı sentetik teslimi puanlar; fark hangi ölçütten geliyor görürsün.</span></p></section><details class="pilot-personal"><summary>Kendi hazırlık kayıtlarım ve dosya teslimim</summary>` : ''}<section class="card"><div class="sectionhead"><h2>${e(me.user.email)}</h2><a class="btn" href="/signout-with-chatgpt?return_to=%2Fworkspace.html%23pilot" target="_top">Çıkış yap</a></div><p>Hesap türü: ${e({ admin: 'Yönetici', reviewer: 'Değerlendirici', candidate: 'Aday' }[me.user.role])}</p><p class="muted">Pilot kotası: ${me.maxFiles} dosya · toplam ${Math.round(me.maxStorageBytes / 1048576)} MB. Dosya başına 10 MB.</p><div class="note" id="pilot-foreign" role="note" hidden><b>Bu cihazda başka bir hesapla yapılmış çalışma var.</b> Bu hesaba gönderilmez. <button type="button" class="danger" id="pilot-foreign-clear">Cihazdaki çalışmayı sil</button></div><h3>Hazırlık kaydım</h3><p>Hedef, deneyim örnekleri, vaka, Zihin Parkuru ve Rol Atölyesi kayıtları dahil edilir. CV metni ve Mizaç yanıtları dahil edilmez; yalnız bu cihazda kalır. Hesaptan yükleme bu cihazdaki çalışma kayıtlarını değiştirir; önce mevcut yedeğini indir.</p><div class="actions"><button id="pilot-save">Bu cihazdaki çalışmayı hesabıma kaydet</button><button id="pilot-load">Hesabımdaki çalışmayı bu cihaza yükle</button><button id="pilot-account-export">Hesap kayıtlarımı indir</button><a class="btn" href="#settings">Cihaz yedeği indir</a></div><label class="check autosync"><input type="checkbox" id="pilot-autosync" ${root.AccountSync?.settings().on ? 'checked' : ''}> Bu cihazdaki çalışmayı hesabıma otomatik kaydet</label><p class="muted" id="pilot-autosync-status" aria-live="polite">${e(root.AccountSync?.label() || '')}</p><p class="muted">Açıkken değişiklikler birkaç dakikada bir gönderilir. Başka bir cihazda daha yeni kayıt varsa üzerine yazılmaz; otomatik kayıt durur ve sana sorulur.</p></section>
+    n.innerHTML = `${vitrinNote}${canReview ? `<section class="card"><div class="sectionhead"><h2>${e(me.user.email)}</h2><a class="btn" href="/signout-with-chatgpt?return_to=%2Fworkspace.html%23pilot" target="_top">Çıkış yap</a></div><p>Atanmış teslimleri aşağıdan incele. Kendi hazırlık araçlarını istersen açabilirsin.</p><p><a class="btn" href="#kalibrasyon">Değerlendirici kalibrasyonu ↗</a> <span class="muted">İki değerlendirici aynı sentetik teslimi puanlar; fark hangi ölçütten geliyor görürsün.</span></p></section><details class="pilot-personal"><summary>Kendi hazırlık kayıtlarım ve dosya teslimim</summary>` : ''}<section class="card"><div class="sectionhead"><h2>${e(me.user.email)}</h2><a class="btn" href="/signout-with-chatgpt?return_to=%2Fworkspace.html%23pilot" target="_top">Çıkış yap</a></div><p>Hesap türü: ${e({ admin: 'Yönetici', reviewer: 'Değerlendirici', candidate: 'Aday' }[me.user.role])}</p><p class="muted">Pilot kotası: ${me.maxFiles} dosya · toplam ${Math.round(me.maxStorageBytes / 1048576)} MB. Dosya başına 10 MB.</p><div class="note" id="pilot-foreign" role="note" hidden><span id="pilot-foreign-text"></span> <button type="button" class="danger" id="pilot-foreign-clear">Cihazdaki çalışmayı sil</button></div><h3>Hazırlık kaydım</h3><p>Hedef, deneyim örnekleri, vaka, Zihin Parkuru ve Rol Atölyesi kayıtları dahil edilir. CV metni ve Mizaç yanıtları dahil edilmez; yalnız bu cihazda kalır. Hesaptan yükleme bu cihazdaki çalışma kayıtlarını değiştirir; önce mevcut yedeğini indir.</p><div class="actions"><button id="pilot-save">Bu cihazdaki çalışmayı hesabıma kaydet</button><button id="pilot-load">Hesabımdaki çalışmayı bu cihaza yükle</button><button id="pilot-account-export">Hesap kayıtlarımı indir</button><a class="btn" href="#settings">Cihaz yedeği indir</a></div><label class="check autosync"><input type="checkbox" id="pilot-autosync" ${root.AccountSync?.isOn() ? 'checked' : ''}> Bu cihazdaki çalışmayı hesabıma otomatik kaydet</label><p class="muted" id="pilot-autosync-status" aria-live="polite">${e(root.AccountSync?.label() || '')}</p><p class="muted">Açıkken değişiklikler birkaç dakikada bir gönderilir. Başka bir cihazda daha yeni kayıt varsa üzerine yazılmaz; otomatik kayıt durur ve sana sorulur.</p></section>
 <section class="card" style="margin-top:20px"><h2>Vaka dosyamı teslim et</h2><p>Önce vaka belgelerini ve senden beklenen çıktıları incele. Yanıtlarını tek dosyada, çıktılarla aynı numaraları kullanarak hazırla.</p><form id="pilot-submit"><label class="field">Vaka<select name="case" id="pilot-case">${me.cases
       .filter(c => !me.vitrin || (me.vitrinCases || []).includes(c.id))
       .map(c => `<option value="${e(c.id)}">${e(c.title)}</option>`)
@@ -89,7 +89,7 @@ ${canReview ? '</details>' : ''}${
               : ''
           }${
             admin
-              ? `<div class="admin-tools"><label class="check"><input type="checkbox" id="pilot-blind" ${me.blindReview ? 'checked' : ''}> Kör değerlendirme · değerlendiriciler aday kimliğini görmesin</label><p class="muted">E-posta, dosya adı ve dosya özelliklerindeki yazar adı gizlenir. Adayın belgenin içine yazdığı ad ve sıkıştırılmış PDF özellikleri gizlenemez.</p>${
+              ? `<div class="admin-tools"><label class="check"><input type="checkbox" id="pilot-blind" ${me.blindReview ? 'checked' : ''}> Kör değerlendirme · değerlendiriciler aday kimliğini görmesin</label><p class="muted">E-posta, dosya adı ve dosya özellikleri (yazar, başlık, konu, açıklama, anahtar sözcük) ile yorumların yazarı gizlenir. Gizlenemeyenler: belgenin ve kapağın içine yazılmış ad, sayfa adı, resim, PDF yorumu ve sıkıştırılmış PDF özellikleri.</p>${
                   unassigned.length
                     ? `<form id="pilot-bulk-assign" class="inline-form"><label class="field">Atanmamış ${unassigned.length} teslimi ata<select name="reviewer">${members
                         .filter(m => ['reviewer', 'admin'].includes(m.role))
@@ -194,13 +194,17 @@ ${canReview ? '</details>' : ''}${
         .join('');
   }
   // Hesapta bu cihazın görmediği bir kayıt var: üzerine yazmadan önce sorulur.
-  const askReplace = server =>
+  const askBeforeSend = (server, kind) =>
     confirm(
-      'Hesabında bu cihazda olmayan bir kayıt var: ' +
-        AA.when(server.updated) +
-        ', Sürüm ' +
-        server.revision +
-        '. Devam edersen o kayıt silinir ve yerine bu cihazdaki geçer. Vazgeçersen önce hesaptaki kaydı yükleyebilirsin. Hesaptaki kaydın üzerine yazılsın mı?'
+      kind === 'owner'
+        ? 'Bu cihazdaki çalışma giriş yapılmadan ya da eski bir sürümde yapılmış; kime ait olduğu bilinmiyor. Ortak bir bilgisayardaysan başkasının olabilir. Bu çalışma sana mı ait? Tamam dersen ' +
+            me.user.email +
+            ' hesabına bağlanır.'
+        : 'Hesabında bu cihazda olmayan bir kayıt var: ' +
+            AA.when(server.updated) +
+            ', Sürüm ' +
+            server.revision +
+            '. Devam edersen o kayıt silinir ve yerine bu cihazdaki geçer. Vazgeçersen önce hesaptaki kaydı yükleyebilirsin. Hesaptaki kaydın üzerine yazılsın mı?'
     );
   // Çıkışta cihazda kalan çalışma sorulur; ortak bilgisayarda sonraki kişi onu görebilir.
   function askSignOut(href) {
@@ -224,9 +228,10 @@ ${canReview ? '</details>' : ''}${
     d.showModal();
   }
   function clearDevice() {
-    AA.keys.forEach(k => localStorage.removeItem(k));
-    localStorage.removeItem('aa-autosync-v1');
-    localStorage.removeItem('mizac-v1');
+    // Uygulamanın bütün kişisel kayıtları (kalibrasyon puanları dahil); arayüz tercihleri kalır.
+    Object.keys(localStorage)
+      .filter(k => AA.keys.includes(k) || /^(aa-|zp-|mizac|rol-atolyesi)/.test(k))
+      .forEach(k => localStorage.removeItem(k));
     Object.keys(sessionStorage)
       .filter(k => k.startsWith('aa-'))
       .forEach(k => sessionStorage.removeItem(k));
@@ -234,9 +239,19 @@ ${canReview ? '</details>' : ''}${
   function drawForeign() {
     const box = document.getElementById('pilot-foreign');
     if (!box) return;
-    box.hidden = !root.AccountSync?.foreign();
+    const owner = root.AccountSync?.ownership(me.user.id) || 'mine';
+    box.hidden = owner === 'mine';
+    document.getElementById('pilot-foreign-text').innerHTML =
+      owner === 'unknown'
+        ? '<b>Bu cihazdaki çalışmanın sahibi bilinmiyor.</b> Giriş yapılmadan ya da eski bir sürümde yapılmış. Seninse aşağıdan hesabına kaydet; kaydetmeden önce sana sorulur.'
+        : '<b>Bu cihazda başka bir hesapla yapılmış çalışma var.</b> Bu hesaba gönderilmez.';
     document.getElementById('pilot-foreign-clear').onclick = () => {
-      if (!confirm('Bu cihazdaki başka hesaba ait çalışma silinecek ve geri alınamaz. Silinsin mi?')) return;
+      if (
+        !confirm(
+          'Bu cihazdaki çalışma (CV metni ve Mizaç yanıtları dahil) silinecek ve geri alınamaz. Silinsin mi?'
+        )
+      )
+        return;
       clearDevice();
       root.AccountSync.reset();
       location.reload();
@@ -362,7 +377,11 @@ ${canReview ? '</details>' : ''}${
     document.querySelectorAll('a[href^="/signout-with-chatgpt"]').forEach(
       a =>
         (a.onclick = ev => {
-          if (!root.AccountSync?.deviceHasWork()) return;
+          if (!root.AccountSync?.deviceHasWork() && !localStorage.getItem('aa-kalibrasyon-v1')) {
+            // Boş cihazda sahip bilgisi kalmaz; girişsiz başlanacak çalışma kimseye yazılmaz.
+            localStorage.removeItem('aa-autosync-v1');
+            return;
+          }
           ev.preventDefault();
           askSignOut(a.href);
         })
@@ -413,7 +432,7 @@ ${canReview ? '</details>' : ''}${
           )
         )
           return;
-        const saved = await root.AccountSync.push(askReplace);
+        const saved = await root.AccountSync.push(askBeforeSend, me.user.id);
         if (saved === null) {
           message('Kayıt gönderilmedi; hesabındaki kayıt duruyor.');
           return;
@@ -439,14 +458,14 @@ ${canReview ? '</details>' : ''}${
           }
           let saved = null;
           try {
-            saved = await root.AccountSync.enable(askReplace);
+            saved = await root.AccountSync.enable(askBeforeSend, me.user.id);
           } finally {
             if (saved === null) auto.checked = false;
           }
           message(
             saved === null
               ? 'Otomatik kayıt açılmadı; hesabındaki kayıt duruyor.'
-              : 'Otomatik kayıt açıldı. Sürüm ' + saved + '.'
+              : 'Otomatik kayıt açıldı.' + (saved ? ' Sürüm ' + saved + '.' : '')
           );
         });
     if (!root.__aaSyncListener) {
@@ -455,7 +474,7 @@ ${canReview ? '</details>' : ''}${
         const out = document.getElementById('pilot-autosync-status'),
           box = document.getElementById('pilot-autosync');
         if (out) out.textContent = root.AccountSync.label();
-        if (box) box.checked = root.AccountSync.settings().on;
+        if (box) box.checked = root.AccountSync.isOn();
       });
     }
     document.getElementById('pilot-load').onclick = () =>
@@ -463,7 +482,16 @@ ${canReview ? '</details>' : ''}${
         const b = await api('save');
         if (!b.payload) throw Error('Hesabında henüz hazırlık kaydı yok.');
         const values = AA.validateBackup(b.payload);
-        const other = root.AccountSync.foreign();
+        if (b.userId !== me.user.id) throw Error('Girişli hesap değişmiş. Sayfayı yenile.');
+        const owner = root.AccountSync.ownership(b.userId),
+          other = owner === 'other';
+        if (
+          owner === 'unknown' &&
+          !confirm(
+            'Bu cihazdaki çalışma giriş yapılmadan ya da eski bir sürümde yapılmış. Sana mı ait? Değilse Vazgeç’e bas ve önce “Cihazdaki çalışmayı sil” düğmesini kullan.'
+          )
+        )
+          return;
         if (
           root.AccountSync.deviceHasWork() &&
           !confirm(
@@ -481,7 +509,7 @@ ${canReview ? '</details>' : ''}${
           for (const k of AA.deviceOnly)
             if (localStorage.getItem(k) !== null) values[k] = localStorage.getItem(k);
         applyRecords(localStorage, AA.keys, values);
-        root.AccountSync.remember(b.revision);
+        root.AccountSync.remember(b);
         try {
           sessionStorage.setItem(
             'aa-loaded',
@@ -508,7 +536,8 @@ ${canReview ? '</details>' : ''}${
             /filename="([^"]+)"/.exec(res.headers.get('content-disposition') || '')?.[1] || 'ornek.docx';
           file = new File([await res.blob()], name);
         }
-        if (!file?.size || file.size > me.maxBytes) throw Error('Dosyan en fazla 10 MB olabilir.');
+        if (!file?.size) throw Error('Seçtiğin dosya boş.');
+        if (file.size > me.maxBytes) throw Error('Dosyan en fazla 10 MB olabilir.');
         if (!/\.(pdf|docx|xlsx)$/i.test(file.name)) throw Error('PDF, DOCX veya XLSX yükle.');
         if (f.get('parent') && !String(f.get('note')).trim())
           throw Error('Revizyonda nelerin değiştiğini yaz.');

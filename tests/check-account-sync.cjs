@@ -15,7 +15,8 @@ const window = {
   addEventListener: (n, f) => (listeners[n] = (listeners[n] || []).concat(f)),
   dispatchEvent: e => (listeners[e.type] || []).forEach(f => f(e)),
 };
-let server = { revision: 3, payload: null, updated: '2026-12-17T04:05:00.000Z' },
+let user = 'aday-1',
+  server = { revision: 3, payload: null, updated: '2026-12-17T04:05:00.000Z' },
   puts = [];
 const ctx = {
   window,
@@ -30,9 +31,10 @@ const ctx = {
   setInterval: () => 0,
   fetch: async (url, init = {}) => {
     const method = init.method || 'GET';
-    if (method === 'GET') return { ok: true, status: 200, json: async () => ({ ...server }) };
+    if (method === 'GET') return { ok: true, status: 200, json: async () => ({ ...server, userId: user }) };
     const body = JSON.parse(init.body);
     puts.push(body);
+    assert.equal(body.userId, user, 'kayıt girişli hesabın kimliğiyle gider');
     if (body.revision !== server.revision)
       return { ok: false, status: 409, json: async () => ({ error: 'conflict' }) };
     server.revision++;
@@ -46,7 +48,6 @@ vm.runInContext(fs.readFileSync('web/core.js', 'utf8'), ctx);
 vm.runInContext(fs.readFileSync('web/account-sync.js', 'utf8'), ctx);
 const AA = window.AA,
   S = window.AccountSync;
-let user = 'aday-1';
 window.PilotProgress = { status: () => 'ready', userId: () => user };
 
 (async () => {
@@ -60,7 +61,10 @@ window.PilotProgress = { status: () => 'ready', userId: () => user };
   assert.ok(!JSON.stringify(p).includes('GİZLİ CV'), 'CV metni hesaba gönderilmemeli');
   assert.ok(!('mizac-v2' in p.values), 'Mizaç yanıtları hesaba gönderilmemeli: ekran böyle söz veriyor');
 
-  await S.enable();
+  // Sahibi bilinmeyen çalışma sorulur.
+  assert.equal(await S.enable(() => false), null);
+  assert.equal(puts.length, 0);
+  await S.enable((_, kind) => kind === 'owner');
   assert.equal(puts.length, 1);
   assert.equal(puts[0].revision, 3, 'açılışta güncel sunucu sürümüyle yazılır');
   assert.equal(S.settings().on, true);
@@ -77,6 +81,7 @@ window.PilotProgress = { status: () => 'ready', userId: () => user };
   assert.equal(S.settings().revision, 5);
 
   server.revision = 9; // başka cihaz kaydetti
+  server.payload = { values: { [AA.KEY]: JSON.stringify({ ...st, checks: { b: true } }) } };
   changed.checks['gun-2'] = true;
   localStorage.setItem(AA.KEY, JSON.stringify(changed));
   await S.tick();
@@ -85,18 +90,14 @@ window.PilotProgress = { status: () => 'ready', userId: () => user };
   assert.match(S.label(), /Başka bir cihazda/);
 
   // Elle kayıt: bilinmeyen sürüm sorulur, hayır denince hiçbir şey yazılmaz.
-  const B = {
-    revision: 9,
-    payload: { values: { [AA.KEY]: JSON.stringify({ ...st, checks: { b: true } }) } },
-  };
-  server = { ...server, ...B };
   let asked = 0,
     sent = puts.length;
   assert.equal(await S.push(() => (asked++, false)), null);
   assert.equal(asked, 1, 'hesaptaki yeni kayıt sorulmadan ezilmez');
   assert.equal(puts.length, sent, 'vazgeçince gönderim yok');
   assert.equal(await S.push(() => true), 10);
-  assert.equal(await S.push(() => assert.fail('bilinen sürümde sorulmaz')), 11);
+  assert.equal(await S.push(() => assert.fail('bilinen sürümde sorulmaz')), 10);
+  assert.equal(puts.length, sent + 1, 'hesapta aynısı duran kayıt yeniden gönderilmez');
 
   // Boş cihaz dolu hesabın yerine geçemez.
   const keep = new Map(store);

@@ -87,17 +87,34 @@ for (const [values, expected] of samples) {
 assert.deepEqual([...AA.deviceOnly], DEVICE_ONLY);
 
 // Boş kayıt ilk kez yazılabilir, dolu kaydın yerine geçemez; doğru sürümle bile.
-assert.equal((await json(send('yeni', 'save', 'PUT', { revision: 0, payload: pack(blank) }))).status, 200);
-assert.equal((await json(send('aday', 'save', 'PUT', { revision: 0, payload: pack(work) }))).status, 200);
-const refused = await json(send('aday', 'save', 'PUT', { revision: 1, payload: pack(blank) }));
+assert.equal(
+  (await json(send('yeni', 'save', 'PUT', { userId: 'yeni', revision: 0, payload: pack(blank) }))).status,
+  200
+);
+assert.equal(
+  (await json(send('aday', 'save', 'PUT', { userId: 'aday', revision: 0, payload: pack(work) }))).status,
+  200
+);
+const refused = await json(
+  send('aday', 'save', 'PUT', { userId: 'aday', revision: 1, payload: pack(blank) })
+);
 assert.equal(refused.status, 409);
 assert.match(refused.body.error, /korundu/);
 const kept = await json(send('aday', 'save'));
 assert.equal(kept.body.revision, 1);
 assert.match(kept.body.payload.values['aa-state-v1'], /"situation":"S"/);
 
+// Kayıt yalnız hazırlandığı hesaba yazılır; kimliği yazmayan eski sekme de reddedilir.
+for (const extra of [{}, { userId: 'baska' }]) {
+  const r = await json(send('aday', 'save', 'PUT', { revision: 1, payload: pack(work), ...extra }));
+  assert.equal(r.status, 409);
+  assert.equal(r.body.code, 'account');
+}
+assert.equal((await json(send('aday', 'save'))).body.userId, 'aday');
+
 // Eski sekme Mizaç gönderse de saklanmaz.
 await send('aday', 'save', 'PUT', {
+  userId: 'aday',
   revision: 1,
   payload: pack({ ...work, 'mizac-v2': '{"answers":{"c1":5}}' }),
 });
@@ -164,13 +181,15 @@ const names = bytes => {
   }
   return out;
 };
-const core = `<cp:coreProperties><dc:title>Teslim</dc:title><dc:creator>${NAME}</dc:creator><cp:lastModifiedBy>${NAME}</cp:lastModifiedBy></cp:coreProperties>`,
+const core = `<cp:coreProperties><dc:title>${NAME} teslim</dc:title><dc:subject>${NAME}</dc:subject><dc:description>${NAME}\nnot</dc:description><cp:keywords>${NAME}, vaka</cp:keywords><cp:revision>7</cp:revision><dc:creator>${NAME}</dc:creator><cp:lastModifiedBy>${NAME}</cp:lastModifiedBy></cp:coreProperties>`,
   xlsx = zip({
     '[Content_Types].xml': 'spreadsheetml.sheet.main+xml',
     'docProps/core.xml': core,
     'docProps/app.xml': `<Properties><Manager>${NAME}</Manager><Company>${NAME} Ltd</Company></Properties>`,
-    'xl/workbook.xml': `<workbook><x15ac:absPath url="C:\\Users\\${NAME}\\"/><sheets/></workbook>`,
+    'xl/workbook.xml': `<workbook><fileSharing userName="${NAME}"/><x15ac:absPath url="C:\\Users\\${NAME}\\"/><sheets/></workbook>`,
     'xl/comments1.xml': `<comments><authors><author>${NAME}</author></authors></comments>`,
+    'xl/comments/comment1.xml': `<comments><authors><author>${NAME}</author></authors></comments>`,
+    'xl/persons/person.xml': `<personList><person displayName="${NAME}" id="1"/></personList>`,
     'xl/worksheets/sheet1.xml': '<worksheet><v>42</v></worksheet>',
   }),
   docx = zip({
@@ -180,7 +199,7 @@ const core = `<cp:coreProperties><dc:title>Teslim</dc:title><dc:creator>${NAME}<
     'word/comments.xml': `<w:comments><w:comment w:author="${NAME}" w:initials="AY"/></w:comments>`,
   }),
   pdfFile = new TextEncoder().encode(
-    `%PDF-1.4\n1 0 obj<</Title (Teslim)/Author (Ayse Yilmaz)>>endobj\n<dc:creator><rdf:li>Ayse Yilmaz</rdf:li></dc:creator>\n%%EOF`
+    `%PDF-1.4\n11 0 obj<</Title (Ayse (aday\\) Yilmaz) vaka)/Subject <4179736520596c6d617a>/Author (Ayse (A) Yilmaz)/Keywords (Yilmaz)>>endobj\n2 0 obj<</Title (1. Karar)/Parent 3 0 R>>endobj\n<dc:creator><rdf:Seq><rdf:li>Ayse Yilmaz</rdf:li></rdf:Seq></dc:creator><dc:title><rdf:Alt><rdf:li xml:lang="x-default">Ayse Yilmaz</rdf:li></rdf:Alt></dc:title>\n<rdf:Description pdf:Keywords="Yilmaz"/>\ntrailer<</Info 11 0 R>>\n%%EOF`
   );
 assert(names(xlsx).includes(NAME));
 for (const [bytes, name, text] of [
@@ -191,11 +210,16 @@ for (const [bytes, name, text] of [
     out = anonymizeFile(bytes, mime);
   assert.equal(validateFile(out, name), mime, name + ' geçerli kalmalı');
   assert(!names(out).includes('Ayşe'), name + ' yazar adı taşımamalı');
-  assert(names(out).includes(text) && names(out).includes('Teslim'), name + ' içeriği değişmemeli');
+  assert(names(out).includes(text) && names(out).includes('<cp:revision>7'), name + ' içeriği değişmemeli');
 }
 const pdfOut = anonymizeFile(pdfFile, 'application/pdf');
 assert.equal(pdfOut.length, pdfFile.length, 'PDF bayt konumları değişmez');
-assert(!new TextDecoder().decode(pdfOut).includes('Yilmaz'));
+const pdfText = new TextDecoder().decode(pdfOut);
+assert(!/Yilmaz|Ayse|4179/.test(pdfText), pdfText);
+assert(
+  pdfText.includes('(1. Karar)') && pdfText.includes('<rdf:li xml:lang="x-default">'),
+  'yer imi ve yapı değişmez'
+);
 
 // Uçtan uca: aynı dosya kör değerlendirmede adsız, yöneticiye özgün iner.
 for (const u of ['admin', 'ik']) await send(u, 'me');

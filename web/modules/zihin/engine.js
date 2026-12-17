@@ -108,6 +108,31 @@
     for (let i = 0; i < n; i++) m = transform(m, 'rot');
     return m;
   };
+  // Görsel kuralların rakipleri: karenin sekiz simetrisi ve beş birleştirme. Örnek satırlar bunlardan birden
+  // fazlasına uyuyor ve rakip kural başka bir cevap veriyorsa soru iki doğru cevaplıdır; üretici o örnekleri atar.
+  const symmetries = [0, 1, 2, 3].flatMap(n => [m => rot(m, n), m => transform(rot(m, n), 'mirror')]),
+    combiners = [(x, y) => x | y, (x, y) => x ^ y, (x, y) => x & y, (x, y) => x & ~y, (x, y) => y & ~x],
+    maskRules = symmetries.flatMap(f =>
+      combiners.flatMap(op => [(x, y) => op(f(x), y), (x, y) => op(x, f(y)), (x, y) => f(op(x, y))])
+    );
+  const singleAnswer = (rules, examples, input, answer) =>
+    rules.every(f => !examples.every(([i, o]) => f(...i) === o) || f(...input) === answer);
+  /** Örnek satırlar ([a, b, sonuç]) üçüncü satırın cevabını tek bırakıyor mu? */
+  const uniqueMatrix = (rows, s, t, answer) =>
+    singleAnswer(
+      maskRules,
+      rows.map(([a, b, c]) => [[a, b], c]),
+      [s, t],
+      answer
+    );
+  /** Örnek çiftler ([girdi, çıktı]) son girdinin cevabını tek bırakıyor mu? */
+  const uniqueMachine = (pairs, v, answer) =>
+    singleAnswer(
+      symmetries,
+      pairs.map(([i, o]) => [[i], o]),
+      [v],
+      answer
+    );
   function glyph(dir, count, fill) {
     return `<svg viewBox="0 0 72 72" width="62" height="62" role="img" aria-label="Yön ${dir * 90} derece; ${count} nokta; ${fill ? 'dolu' : 'boş'} elmas"><g transform="rotate(${dir * 90} 36 36)"><path d="M36 7L47 23H25Z" fill="#356b50"/></g><path d="M36 27L47 38L36 49L25 38Z" fill="${fill ? '#356b50' : 'none'}" stroke="#356b50" stroke-width="2"/>${Array.from({ length: count }, (_, i) => `<circle cx="${36 - (count - 1) * 6 + i * 12}" cy="61" r="3.5" fill="#b58b40"/>`).join('')}</svg>`;
   }
@@ -199,6 +224,18 @@
           t = R(1, 510);
           result = apply(pre(s), t);
         }
+        while (
+          !uniqueMatrix(
+            [
+              [m, n, apply(pre(m), n)],
+              [p, r, apply(pre(p), r)],
+            ],
+            s,
+            t,
+            result
+          )
+        )
+          [m, n, p, r] = [R(1, 510), R(1, 510), R(1, 510), R(1, 510)];
         q = 'İlk iki satırdaki aynı dönüşüm kuralı üçüncü satıra da uygulanıyor. Eksik desen hangisi?';
         visual = matrix(
           [m, n, apply(pre(m), n), p, r, apply(pre(p), r), s, t, null].map(x =>
@@ -332,6 +369,14 @@
         let examples = [R(1, 510), R(1, 510)],
           v = R(1, 510);
         while (new Set([v, rot(v), transform(v, 'mirror'), transform(v, 'flip')]).size < 4) v = R(1, 510);
+        while (
+          !uniqueMachine(
+            examples.map(x => [x, apply(x)]),
+            v,
+            apply(v)
+          )
+        )
+          examples = [R(1, 510), R(1, 510)];
         q = 'Aynı kural makinesi her girdiyi aynı işlemlerle dönüştürüyor. Son çıktı hangisi?';
         visual =
           examples
@@ -1006,6 +1051,8 @@
     transform,
     rot,
     constrained,
+    uniqueMatrix,
+    uniqueMachine,
     totalTemplates: 39,
     version: 2,
   };

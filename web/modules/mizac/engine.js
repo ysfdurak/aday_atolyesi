@@ -275,7 +275,7 @@ const SCENARIOS = [
     title: 'Teslim saati yaklaşıyor',
     text: 'Rapor iki saat sonra teslim edilecek. Birkaç kayıt beklenmedik görünüyor. Genellikle ilk adımın hangisine yakın olur?',
     options: [
-      ['Şüpheli kayıtları ve kaynağı kontrol ederek başlayırım.', 'detail', 'Kontrol odağı'],
+      ['Şüpheli kayıtları ve kaynağı kontrol ederek başlarım.', 'detail', 'Kontrol odağı'],
       ['Önce kullanılabilir bir taslak çıkarır, açık noktaları işaretlerim.', 'pace', 'Erken çıktı'],
       ['Önce teslim kapsamını ve öncelikleri netleştiririm.', 'plan', 'Çerçeveleme'],
       ['Konuya yakın bir çalışma arkadaşımla kısa değerlendirme yaparım.', 'collab', 'Ortak değerlendirme'],

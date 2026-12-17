@@ -1844,3 +1844,10 @@ details a {
 #error-selection {
   max-width: 100%;
 }
+
+.exam-error {
+  color: #a33a22;
+}
+.exam-error:empty {
+  display: none;
+}

@@ -3,7 +3,8 @@
   let snapshot = null,
     status = 'loading',
     pending = null,
-    checked = 0;
+    checked = 0,
+    saveNote = 0;
   async function refresh(force = false) {
     if (root.AA_STATIC) {
       status = 'static';
@@ -12,7 +13,8 @@
     if (pending) return pending;
     if (!force && Date.now() - checked < 30000) return;
     pending = (async () => {
-      const ctrl = new AbortController(),
+      const note = saveNote,
+        ctrl = new AbortController(),
         timer = setTimeout(() => ctrl.abort(), 12000);
       try {
         const r = await fetch('/api/pilot?op=progress', { signal: ctrl.signal });
@@ -28,6 +30,8 @@
           status = 'guest';
           return;
         }
+        // İstek sürerken bu sekme kayıt yaptıysa yanıttaki eski sürüm yenisinin yerine geçmez.
+        if (note !== saveNote && snapshot?.userId === data.userId) data.save = snapshot.save;
         snapshot = data;
         status = 'ready';
       } catch {
@@ -62,5 +66,18 @@
   setInterval(() => {
     if (!document.hidden) refresh();
   }, 30000);
-  root.PilotProgress = { refresh, phase, label, rows: () => snapshot?.cases || [], status: () => status };
+  root.PilotProgress = {
+    refresh,
+    phase,
+    label,
+    rows: () => snapshot?.cases || [],
+    status: () => status,
+    userId: () => snapshot?.userId || null,
+    /** Hesaptaki hazırlık kaydının sürümü ve tarihi; içerik bu uçtan gelmez. */
+    save: () => snapshot?.save || null,
+    noteSave(userId, { revision, updated }) {
+      saveNote++;
+      if (snapshot && snapshot.userId === userId) snapshot = { ...snapshot, save: { revision, updated } };
+    },
+  };
 })(window);

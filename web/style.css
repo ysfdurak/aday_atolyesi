@@ -2222,3 +2222,62 @@ footer a {
 html[data-olcum] .feedback-link {
   display: revert;
 }
+
+/* Çıkış sorusu ve hesapta bulunan kayıt */
+#signout-dialog {
+  max-width: min(520px, calc(100vw - 32px));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  color: inherit;
+  background: #fff;
+}
+#signout-dialog::backdrop {
+  background: rgb(15 35 30 / 55%);
+}
+#signout-dialog h2 {
+  margin-top: 0;
+}
+.account-found {
+  margin-bottom: 20px;
+}
+
+/* Telefonda üç sütunlu tablo kart olur; son sütun ekran dışında kalmaz */
+@media (max-width: 650px) {
+  .stack-table thead {
+    display: none;
+  }
+  .stack-table,
+  .stack-table tbody,
+  .stack-table tr,
+  .stack-table td {
+    display: block;
+    min-width: 0;
+    width: auto;
+  }
+  .stack-table tr {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .stack-table td {
+    border: 0;
+    padding: 3px 0;
+    overflow-wrap: anywhere;
+  }
+  .stack-table td::before {
+    content: attr(data-label) ' ';
+    font-weight: 700;
+  }
+}
+
+/* Boşluksuz uzun metin kartı taşırmasın */
+h1,
+h2,
+h3,
+h4,
+p,
+blockquote,
+dd,
+li {
+  overflow-wrap: anywhere;
+}

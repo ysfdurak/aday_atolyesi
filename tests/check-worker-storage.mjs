@@ -16,7 +16,9 @@ const compiled = await build({
 });
 // Miniflare 5 seçenek biçimini baştan değiştirdi (workers[].config: env bağları türüyle, kod manifest'te); 4 eski
 // biçimi ister. Test iki sürümde de çalışsın diye kurulu sürüme göre kurulur (dependabot 4 → 5, Aralık 2026).
-const mfMajor = Number(JSON.parse(readFileSync('node_modules/miniflare/package.json', 'utf8')).version.split('.')[0]);
+const mfMajor = Number(
+  JSON.parse(readFileSync('node_modules/miniflare/package.json', 'utf8')).version.split('.')[0]
+);
 const script = compiled.outputFiles[0].text;
 const compatibilityDate = '2026-05-15';
 const mf = new Miniflare(
@@ -33,7 +35,10 @@ const mf = new Miniflare(
                 DB: { type: 'd1' },
                 BUCKET: { type: 'r2' },
               },
-              manifest: { mainModule: 'worker.mjs', modules: { 'worker.mjs': { type: 'esm', contents: script } } },
+              manifest: {
+                mainModule: 'worker.mjs',
+                modules: { 'worker.mjs': { type: 'esm', contents: script } },
+              },
             },
           },
         ],
@@ -48,7 +53,7 @@ const mf = new Miniflare(
         d1Databases: ['DB'],
         r2Buckets: ['BUCKET'],
         log: new Log(LogLevel.ERROR),
-      },
+      }
 );
 try {
   const db = await mf.getD1Database('DB');
@@ -137,8 +142,8 @@ try {
       'aa-state-v1': JSON.stringify({ schema: 1, examples: [], checks: {}, cv: { text: 'Not sent' } }),
     },
   };
-  assert.equal((await call('a', 'save', { revision: 0, payload: backup }, 'PUT')).status, 200);
-  assert.equal((await call('a', 'save', { revision: 0, payload: backup }, 'PUT')).status, 409);
+  assert.equal((await call('a', 'save', { revision: 0, userId: 'a', payload: backup }, 'PUT')).status, 200);
+  assert.equal((await call('a', 'save', { revision: 0, userId: 'a', payload: backup }, 'PUT')).status, 409);
   assert.equal((await (await call('b', 'save')).json()).payload, null);
   assert.equal((await call('owner', 'role', { id: 'reviewer', role: 'candidate' })).status, 200);
   assert.equal((await call('reviewer', 'file&id=' + id)).status, 404);

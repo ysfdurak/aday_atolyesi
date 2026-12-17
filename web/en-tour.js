@@ -122,6 +122,12 @@
     'Dosyayı aç ↗': 'Open the file',
     'Bitirdim, referansla karşılaştır →': 'Done, compare with the reference',
     'Demo rolünü seç': 'Choose a demo role',
+    'Hesap kaydımı aç': 'Open my account copy',
+    'Bu cihazdaki çalışman kalsın mı?': 'Keep your work on this device?',
+    'Kalsın ve çık': 'Keep it and sign out',
+    'Yeni bir tarih belirle.': 'Set a new date.',
+    'Hedef tarihimi güncelle': 'Update my target date',
+    'Başlangıcı değiştir': 'Change the start date',
     'Kendi haritamı çıkar →': 'Map my own preferences',
     // Plan ekranı
     'Bugün bir adım daha hazır.': 'One step more ready today.',

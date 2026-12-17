@@ -1007,6 +1007,7 @@ summary {
 @media (max-width: 650px) {
   header {
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
     gap: 10px;
     padding: 14px 16px 10px;
@@ -1029,4 +1030,8 @@ summary {
 h2.paper-title {
   font-size: 20px;
   letter-spacing: 0;
+}
+
+input[type='file'] {
+  max-width: 100%;
 }

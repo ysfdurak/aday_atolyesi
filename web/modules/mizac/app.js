@@ -18,9 +18,22 @@ const esc = s =>
     /[&<>"']/g,
     c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
   );
+// Kayıt başka sekmede silindiyse (ör. “Sil ve çık”) bu sekme eski yanıtları geri yazmaz.
+let kept = !!localStorage.getItem('mizac-v2'),
+  discarded = false;
+window.addEventListener?.('storage', e => {
+  if (e.key !== null && !(e.key === 'mizac-v2' && e.newValue === null)) return;
+  discarded = true;
+  location.reload();
+});
 function save() {
+  if (discarded || (kept && localStorage.getItem('mizac-v2') === null)) {
+    discarded = true;
+    return false;
+  }
   try {
     localStorage.setItem('mizac-v2', JSON.stringify(state));
+    kept = !!localStorage.getItem('mizac-v2');
     return true;
   } catch (e) {
     if (!document.getElementById('mizac-storage-error'))
@@ -62,7 +75,7 @@ function setup() {
     .map(([k, r]) => `<option value="${k}" ${state.role === k ? 'selected' : ''}>${r.name}</option>`)
     .join(
       ''
-    )}</select><div class="note">Yanıtlar bu tarayıcının yerel depolamasında tutulur; sunucuya veya AI servisine gönderilmez. Ortak cihaz kullanıyorsan sonunda verileri sil. Bu prototipte aday daveti ve ortak İK paneli yoktur.</div><label class="check"><input type="checkbox" id="consent">Pilot niteliğini ve yerel kayıt bilgisini okudum; yanıtlamaya başlamak istiyorum.</label><div id="setup-error" role="alert" class="error"></div><div class="actions"><button class="primary" onclick="begin()">Başla / devam et →</button><button onclick="clearData()">Kayıtlı verileri sil</button></div></div></div>`;
+    )}</select><div class="note">Yanıtlar bu tarayıcının yerel depolamasında tutulur; sunucuya veya AI servisine gönderilmez, hesabına kaydettiğin hazırlık kaydına da girmez. Ortak cihaz kullanıyorsan sonunda verileri sil. Bu prototipte aday daveti ve ortak İK paneli yoktur.</div><label class="check"><input type="checkbox" id="consent">Pilot niteliğini ve yerel kayıt bilgisini okudum; yanıtlamaya başlamak istiyorum.</label><div id="setup-error" role="alert" class="error"></div><div class="actions"><button class="primary" onclick="begin()">Başla / devam et →</button><button onclick="clearData()">Kayıtlı verileri sil</button></div></div></div>`;
 }
 function begin() {
   if (!document.getElementById('consent').checked) {
@@ -300,6 +313,7 @@ function clearData() {
   if (!confirm('Bu cihazdaki tüm Mizaç yanıtları silinsin mi?')) return;
   localStorage.removeItem('mizac-v2');
   localStorage.removeItem('mizac-v1');
+  kept = false;
   state = {
     answers: {},
     scenarios: {},

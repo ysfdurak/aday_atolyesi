@@ -9,6 +9,8 @@ import catalog from './pilot-catalog.json' with { type: 'json' };
 import learningCatalog from './pilot-learning-catalog.json' with { type: 'json' };
 import { validateObservations, summarizeObservations } from './pilot-feedback-model.mjs';
 import { cycleState } from './cycle-model.mjs';
+import { DEVICE_ONLY, hasWork } from './save-guard.mjs';
+import { anonymizeFile } from './anonymize.mjs';
 const MAX = 10 * 1024 * 1024;
 const keys = [
   'aa-state-v1',
@@ -25,8 +27,8 @@ const types = {
   docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
 };
-function fail(message, status = 400) {
-  throw Object.assign(new Error(message), { status });
+function fail(message, status = 400, code) {
+  throw Object.assign(new Error(message), { status, code });
 }
 function reply(value, status = 200) {
   return Response.json(value, {
@@ -75,7 +77,8 @@ function text(v, n = 4000) {
 export function validateFile(bytes, name) {
   const ext = name.toLowerCase().split('.').at(-1);
   if (!types[ext]) fail('Yalnız PDF, DOCX veya XLSX kabul edilir.');
-  if (bytes.length < 20 || bytes.length > MAX) fail('Dosya boş veya 10 MB sınırını aşıyor.');
+  if (bytes.length < 20) fail('Dosya boş ya da bozuk görünüyor.');
+  if (bytes.length > MAX) fail('Dosya 10 MB sınırını aşıyor.');
   if (ext === 'pdf') {
     const raw = new TextDecoder('latin1').decode(bytes);
     if (
@@ -162,6 +165,7 @@ export function validateSave(b) {
     !b.values['aa-state-v1']
   )
     fail('Hazırlık kaydı geçersiz.');
+  for (const k of DEVICE_ONLY) delete b.values[k];
   for (const [k, v] of Object.entries(b.values)) {
     if (!keys.includes(k) || typeof v !== 'string') fail('Kayıt alanı desteklenmiyor.');
     let obj;
@@ -309,12 +313,27 @@ export async function handlePilot(request, env) {
         .prepare('SELECT payload,revision,updated FROM pilot_saves WHERE user_id=?')
         .bind(uid)
         .first();
-      return reply(row ? { ...row, payload: JSON.parse(row.payload) } : { revision: 0, payload: null });
+      return reply({
+        userId: uid,
+        ...(row ? { ...row, payload: JSON.parse(row.payload) } : { revision: 0, payload: null }),
+      });
     }
     if (op === 'save' && method === 'PUT') {
       const input = await json(request, 12 * 1024 * 1024);
       if (!Number.isInteger(input.revision) || input.revision < 0) fail('Kayıt sürümü geçersiz.');
-      const payload = JSON.stringify(validateSave(input.payload));
+      // Kayıt hangi hesap için hazırlandıysa yalnız ona yazılır: başka sekmede hesap değişmiş olabilir.
+      if (typeof input.userId !== 'string')
+        fail('Bu sekme eski sürümde kalmış. Sayfayı yenileyip yeniden dene.', 409, 'account');
+      if (input.userId !== uid)
+        fail('Bu tarayıcıda başka hesaba geçilmiş; kayıt gönderilmedi. Sayfayı yenile.', 409, 'account');
+      const save = validateSave(input.payload),
+        payload = JSON.stringify(save);
+      // Boş cihaz dolu hesabı silemez: sürüm doğru olsa da reddedilir (eski sekmeler bu denetimi bilmez).
+      if (!hasWork(save.values)) {
+        const old = await db.prepare('SELECT payload FROM pilot_saves WHERE user_id=?').bind(uid).first();
+        if (old && hasWork(JSON.parse(old.payload).values))
+          fail('Bu cihazda çalışma yok; hesabındaki kayıt korundu. Önce hesap kaydını bu cihaza yükle.', 409);
+      }
       let result;
       if (input.revision === 0)
         result = await db
@@ -337,6 +356,9 @@ export async function handlePilot(request, env) {
     if (op === 'progress' && method === 'GET')
       return reply({
         userId: uid,
+        save:
+          (await db.prepare('SELECT revision,updated FROM pilot_saves WHERE user_id=?').bind(uid).first()) ||
+          null,
         cases: (await progress(db, uid)).map(({ data, ...s }) => s),
         checked: now,
       });
@@ -751,11 +773,15 @@ export async function handlePilot(request, env) {
       if (!(await fileAccess(db, member, row))) fail('Dosya bulunamadı.', 404);
       const file = await env.BUCKET.get(row.file_key);
       if (!file) fail('Dosya bulunamadı.', 404);
-      const downloadName =
-        !admin && row.user_id !== uid && (await blindReview(db, scope))
+      const blind = !admin && row.user_id !== uid && (await blindReview(db, scope)),
+        downloadName = blind
           ? maskedName(row.name).replace('teslim.', 'teslim-' + (await pseudonym(row.user_id)) + '.')
           : row.name;
-      return new Response(file.body, {
+      // Kör değerlendirmede dosyanın özelliklerindeki yazar adı da gitmez; saklanan özgün dosya değişmez.
+      const body = blind
+        ? anonymizeFile(new Uint8Array(await new Response(file.body).arrayBuffer()), row.mime)
+        : file.body;
+      return new Response(body, {
         headers: {
           'Content-Type': row.mime,
           'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(downloadName).replaceAll("'", '%27')}`,
@@ -836,7 +862,10 @@ export async function handlePilot(request, env) {
   } catch (e) {
     if (!e.status) console.error('Pilot service failed', e.name);
     return reply(
-      { error: e.status ? e.message : 'İşlem tamamlanamadı. Kaydını koruyup tekrar dene.' },
+      {
+        error: e.status ? e.message : 'İşlem tamamlanamadı. Kaydını koruyup tekrar dene.',
+        ...(e.status && typeof e.code === 'string' ? { code: e.code } : {}),
+      },
       e.status || 500
     );
   }

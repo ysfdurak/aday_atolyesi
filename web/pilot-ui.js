@@ -3,7 +3,6 @@
   let me = null,
     rows = [],
     members = [],
-    revision = null,
     busy = false,
     bindTicket = 0;
   let queueSearch = '',
@@ -48,7 +47,7 @@
   }
   function feedback(r) {
     if (!r.feedback) return '<span class="tag">Geri bildirim bekleniyor</span>';
-    return `<details><summary>Geri bildirimi incele · ${e(r.reviewed.slice(0, 10))}</summary>${root.ReviewUI.feedback(r.feedback)}</details>`;
+    return `<details><summary>Geri bildirimi incele · ${e(AA.day(r.reviewed))}</summary>${root.ReviewUI.feedback(r.feedback)}</details>`;
   }
   // Değerlendirici ve yönetici aday metinleri yerine kendi işlerine uygun bir başlık görür.
   function heroFor(role) {
@@ -75,7 +74,7 @@
     const vitrinNote = me.vitrin
       ? `<div class="static-banner vitrin-note" role="note"><b>Canlı demo · ${e({ candidate: 'Aday', reviewer: 'İK değerlendiricisi', admin: 'Pilot yöneticisi' }[me.user.role] || '')} olarak girişlisin.</b> Bu alan sana özel: üç rol de bu tarayıcıya ait; başka ziyaretçiler kayıtlarını görmez. Teslim için hazır kurgusal örnek dosyalar kullanılır, kendi dosyan yüklenmez. Bütün kayıtlar her gece 03.00'te (TSİ) silinir. <a href="/signin-with-chatgpt" target="_top">Rolü değiştir</a></div>`
       : '';
-    n.innerHTML = `${vitrinNote}${canReview ? `<section class="card"><div class="sectionhead"><h2>${e(me.user.email)}</h2><a class="btn" href="/signout-with-chatgpt?return_to=%2Fworkspace.html%23pilot" target="_top">Çıkış yap</a></div><p>Atanmış teslimleri aşağıdan incele. Kendi hazırlık araçlarını istersen açabilirsin.</p><p><a class="btn" href="#kalibrasyon">Değerlendirici kalibrasyonu ↗</a> <span class="muted">İki değerlendirici aynı sentetik teslimi puanlar; fark hangi ölçütten geliyor görürsün.</span></p></section><details class="pilot-personal"><summary>Kendi hazırlık kayıtlarım ve dosya teslimim</summary>` : ''}<section class="card"><div class="sectionhead"><h2>${e(me.user.email)}</h2><a class="btn" href="/signout-with-chatgpt?return_to=%2Fworkspace.html%23pilot" target="_top">Çıkış yap</a></div><p>Hesap türü: ${e({ admin: 'Yönetici', reviewer: 'Değerlendirici', candidate: 'Aday' }[me.user.role])}</p><p class="muted">Pilot kotası: ${me.maxFiles} dosya · toplam ${Math.round(me.maxStorageBytes / 1048576)} MB. Dosya başına 10 MB.</p><h3>Hazırlık kaydım</h3><p>Hedef, deneyim örnekleri, vaka ve atölye kayıtları dahil edilir. CV metni dahil edilmez. Hesaptan yükleme bu cihazdaki çalışma kayıtlarını değiştirir; önce mevcut yedeğini indir.</p><div class="actions"><button id="pilot-save">Bu cihazdaki çalışmayı hesabıma kaydet</button><button id="pilot-load">Hesabımdaki çalışmayı bu cihaza yükle</button><button id="pilot-account-export">Hesap kayıtlarımı indir</button><a class="btn" href="#settings">Cihaz yedeği indir</a></div><label class="check autosync"><input type="checkbox" id="pilot-autosync" ${root.AccountSync?.settings().on ? 'checked' : ''}> Bu cihazdaki çalışmayı hesabıma otomatik kaydet</label><p class="muted" id="pilot-autosync-status" aria-live="polite">${e(root.AccountSync?.label() || '')}</p><p class="muted">Açıkken değişiklikler birkaç dakikada bir gönderilir. Başka bir cihazda daha yeni kayıt varsa üzerine yazılmaz; otomatik kayıt durur ve sana sorulur.</p></section>
+    n.innerHTML = `${vitrinNote}${canReview ? `<section class="card"><div class="sectionhead"><h2>${e(me.user.email)}</h2><a class="btn" href="/signout-with-chatgpt?return_to=%2Fworkspace.html%23pilot" target="_top">Çıkış yap</a></div><p>Atanmış teslimleri aşağıdan incele. Kendi hazırlık araçlarını istersen açabilirsin.</p><p><a class="btn" href="#kalibrasyon">Değerlendirici kalibrasyonu ↗</a> <span class="muted">İki değerlendirici aynı sentetik teslimi puanlar; fark hangi ölçütten geliyor görürsün.</span></p></section><details class="pilot-personal"><summary>Kendi hazırlık kayıtlarım ve dosya teslimim</summary>` : ''}<section class="card"><div class="sectionhead"><h2>${e(me.user.email)}</h2><a class="btn" href="/signout-with-chatgpt?return_to=%2Fworkspace.html%23pilot" target="_top">Çıkış yap</a></div><p>Hesap türü: ${e({ admin: 'Yönetici', reviewer: 'Değerlendirici', candidate: 'Aday' }[me.user.role])}</p><p class="muted">Pilot kotası: ${me.maxFiles} dosya · toplam ${Math.round(me.maxStorageBytes / 1048576)} MB. Dosya başına 10 MB.</p><div class="note" id="pilot-foreign" role="note" hidden><span id="pilot-foreign-text"></span> <button type="button" class="danger" id="pilot-foreign-clear">Cihazdaki çalışmayı sil</button></div><h3>Hazırlık kaydım</h3><p>Hedef, deneyim örnekleri, vaka, Zihin Parkuru ve Rol Atölyesi kayıtları dahil edilir. CV metni ve Mizaç yanıtları dahil edilmez; yalnız bu cihazda kalır. Hesaptan yükleme bu cihazdaki çalışma kayıtlarını değiştirir; önce mevcut yedeğini indir.</p><div class="actions"><button id="pilot-save">Bu cihazdaki çalışmayı hesabıma kaydet</button><button id="pilot-load">Hesabımdaki çalışmayı bu cihaza yükle</button><button id="pilot-account-export">Hesap kayıtlarımı indir</button><a class="btn" href="#settings">Cihaz yedeği indir</a></div><label class="check autosync"><input type="checkbox" id="pilot-autosync" ${root.AccountSync?.isOn() ? 'checked' : ''}> Bu cihazdaki çalışmayı hesabıma otomatik kaydet</label><p class="muted" id="pilot-autosync-status" aria-live="polite">${e(root.AccountSync?.label() || '')}</p><p class="muted">Açıkken değişiklikler birkaç dakikada bir gönderilir. Başka bir cihazda daha yeni kayıt varsa üzerine yazılmaz; otomatik kayıt durur ve sana sorulur.</p></section>
 <section class="card" style="margin-top:20px"><h2>Vaka dosyamı teslim et</h2><p>Önce vaka belgelerini ve senden beklenen çıktıları incele. Yanıtlarını tek dosyada, çıktılarla aynı numaraları kullanarak hazırla.</p><form id="pilot-submit"><label class="field">Vaka<select name="case" id="pilot-case">${me.cases
       .filter(c => !me.vitrin || (me.vitrinCases || []).includes(c.id))
       .map(c => `<option value="${e(c.id)}">${e(c.title)}</option>`)
@@ -90,7 +89,7 @@ ${canReview ? '</details>' : ''}${
               : ''
           }${
             admin
-              ? `<div class="admin-tools"><label class="check"><input type="checkbox" id="pilot-blind" ${me.blindReview ? 'checked' : ''}> Kör değerlendirme · değerlendiriciler aday kimliğini görmesin</label>${
+              ? `<div class="admin-tools"><label class="check"><input type="checkbox" id="pilot-blind" ${me.blindReview ? 'checked' : ''}> Kör değerlendirme · değerlendiriciler aday kimliğini görmesin</label><p class="muted">E-posta, dosya adı ve dosya özellikleri (yazar, başlık, konu, açıklama, anahtar sözcük) ile yorumların yazarı gizlenir. Gizlenemeyenler: belgenin ve kapağın içine yazılmış ad, sayfa adı, resim, PDF yorumu ve sıkıştırılmış PDF özellikleri.</p>${
                   unassigned.length
                     ? `<form id="pilot-bulk-assign" class="inline-form"><label class="field">Atanmamış ${unassigned.length} teslimi ata<select name="reviewer">${members
                         .filter(m => ['reviewer', 'admin'].includes(m.role))
@@ -108,7 +107,7 @@ ${canReview ? '</details>' : ''}${
         ? list
             .map(
               r =>
-                `<article class="pilot-delivery" data-queue-text="${e((r.name + ' ' + r.email + ' ' + (me.cases.find(c => c.id === r.case_id)?.title || r.case_id)).toLocaleLowerCase('tr-TR'))}" data-reviewed="${r.feedback ? 'yes' : 'no'}"><h3>${e(me.cases.find(c => c.id === r.case_id)?.title || r.case_id)}</h3><p>${e(r.email)} · ${e(r.created.slice(0, 16).replace('T', ' '))} UTC · ${e(r.version)}${r.parent_id ? ' · Revizyon' : ''} ${canReview ? root.ReviewUI.waitLabel(r) : ''}</p><p>Teslim kodu: <code>${e(r.id)}</code></p><button type="button" data-preview="${e(r.id)}">Ekranda aç</button><a class="btn" href="/api/pilot?op=file&id=${encodeURIComponent(r.id)}">${e(r.name)} · İndir</a>${`<a class="btn" href="#file-work/${e(r.id)}">${r.user_id === me.user.id ? 'Dosya karşılaştırması ve görüşme özeti' : 'Teslim zincirini ve ölçütleri incele'} →</a>`}${r.revision_note ? `<p>Değişiklik notu: ${e(r.revision_note)}</p>` : ''}${feedback(r)}${r.user_id === me.user.id && !rows.some(n => n.user_id === r.user_id && n.case_id === r.case_id && n.version === r.version && (n.created > r.created || (n.created === r.created && ((n.sequence || 0) > (r.sequence || 0) || ((n.sequence || 0) === (r.sequence || 0) && n.id > r.id))))) ? `<details data-cycle="${e(r.case_id)}" data-version="${e(r.version)}"><summary>Gelişim adımlarım</summary><div data-cycle-content>Yüklemek için aç.</div></details>` : ''}${
+                `<article class="pilot-delivery" data-queue-text="${e((r.name + ' ' + r.email + ' ' + (me.cases.find(c => c.id === r.case_id)?.title || r.case_id)).toLocaleLowerCase('tr-TR'))}" data-reviewed="${r.feedback ? 'yes' : 'no'}"><h3>${e(me.cases.find(c => c.id === r.case_id)?.title || r.case_id)}</h3><p>${e(r.email)} · ${e(AA.when(r.created))} · ${e(r.version)}${r.parent_id ? ' · Revizyon' : ''} ${canReview ? root.ReviewUI.waitLabel(r) : ''}</p><p>Teslim kodu: <code>${e(r.id)}</code></p><button type="button" data-preview="${e(r.id)}">Ekranda aç</button><a class="btn" href="/api/pilot?op=file&id=${encodeURIComponent(r.id)}">${e(r.name)} · İndir</a>${`<a class="btn" href="#file-work/${e(r.id)}">${r.user_id === me.user.id ? 'Dosya karşılaştırması ve görüşme özeti' : 'Teslim zincirini ve ölçütleri incele'} →</a>`}${r.revision_note ? `<p>Değişiklik notu: ${e(r.revision_note)}</p>` : ''}${feedback(r)}${r.user_id === me.user.id && !rows.some(n => n.user_id === r.user_id && n.case_id === r.case_id && n.version === r.version && (n.created > r.created || (n.created === r.created && ((n.sequence || 0) > (r.sequence || 0) || ((n.sequence || 0) === (r.sequence || 0) && n.id > r.id))))) ? `<details data-cycle="${e(r.case_id)}" data-version="${e(r.version)}"><summary>Gelişim adımlarım</summary><div data-cycle-content>Yüklemek için aç.</div></details>` : ''}${
                   admin && !r.feedback
                     ? `<form data-assignment="${e(r.id)}"><label class="field">Değerlendirici<select name="reviewer">${members
                         .filter(m => ['reviewer', 'admin'].includes(m.role))
@@ -190,9 +189,73 @@ ${canReview ? '</details>' : ''}${
         .filter(r => r.user_id === me.user.id && r.case_id === c.id && r.version === c.version)
         .map(
           r =>
-            `<option value="${e(r.id)}">${e(r.created.slice(0, 16))} · ${e(r.name)} teslimini revize et</option>`
+            `<option value="${e(r.id)}">${e(AA.when(r.created))} · ${e(r.name)} teslimini revize et</option>`
         )
         .join('');
+  }
+  // Hesapta bu cihazın görmediği bir kayıt var: üzerine yazmadan önce sorulur.
+  const askBeforeSend = (server, kind) =>
+    confirm(
+      kind === 'owner'
+        ? 'Bu cihazdaki çalışma giriş yapılmadan ya da eski bir sürümde yapılmış; kime ait olduğu bilinmiyor. Ortak bir bilgisayardaysan başkasının olabilir. Bu çalışma sana mı ait? Tamam dersen ' +
+            me.user.email +
+            ' hesabına bağlanır.'
+        : 'Hesabında bu cihazda olmayan bir kayıt var: ' +
+            AA.when(server.updated) +
+            ', Sürüm ' +
+            server.revision +
+            '. Devam edersen o kayıt silinir ve yerine bu cihazdaki geçer. Vazgeçersen önce hesaptaki kaydı yükleyebilirsin. Hesaptaki kaydın üzerine yazılsın mı?'
+    );
+  // Çıkışta cihazda kalan çalışma sorulur; ortak bilgisayarda sonraki kişi onu görebilir.
+  function askSignOut(href) {
+    document.getElementById('signout-dialog')?.remove();
+    const d = document.createElement('dialog');
+    d.id = 'signout-dialog';
+    d.setAttribute('aria-labelledby', 'signout-title');
+    d.innerHTML = `<h2 id="signout-title">Bu cihazdaki çalışman kalsın mı?</h2><p>Hedefin, deneyim örneklerin, CV metnin ve atölye yanıtların bu tarayıcıda duruyor. Ortak bir bilgisayardaysan sil; sonraki kişi bunları görebilir.</p><p class="muted">Silmeden önce hesabına kaydetmediğin değişiklikler kaybolur. CV metni ve Mizaç yanıtları hesabında bulunmaz.</p><div class="actions"><button class="primary" data-signout="keep">Kalsın ve çık</button><button class="danger" data-signout="clear">Sil ve çık</button><button data-signout="cancel">Vazgeç</button></div>`;
+    document.body.appendChild(d);
+    d.addEventListener('close', () => d.remove());
+    d.querySelectorAll('[data-signout]').forEach(
+      b =>
+        (b.onclick = () => {
+          const choice = b.dataset.signout;
+          d.close();
+          if (choice === 'cancel') return;
+          if (choice === 'clear') clearDevice();
+          root.top.location.href = href;
+        })
+    );
+    d.showModal();
+  }
+  function clearDevice() {
+    // Uygulamanın bütün kişisel kayıtları (kalibrasyon puanları dahil); arayüz tercihleri kalır.
+    Object.keys(localStorage)
+      .filter(k => AA.keys.includes(k) || /^(aa-|zp-|mizac|rol-atolyesi)/.test(k))
+      .forEach(k => localStorage.removeItem(k));
+    Object.keys(sessionStorage)
+      .filter(k => k.startsWith('aa-'))
+      .forEach(k => sessionStorage.removeItem(k));
+  }
+  function drawForeign() {
+    const box = document.getElementById('pilot-foreign');
+    if (!box) return;
+    const owner = root.AccountSync?.ownership(me.user.id) || 'mine';
+    box.hidden = owner === 'mine';
+    document.getElementById('pilot-foreign-text').innerHTML =
+      owner === 'unknown'
+        ? '<b>Bu cihazdaki çalışmanın sahibi bilinmiyor.</b> Giriş yapılmadan ya da eski bir sürümde yapılmış. Seninse aşağıdan hesabına kaydet; kaydetmeden önce sana sorulur.'
+        : '<b>Bu cihazda başka bir hesapla yapılmış çalışma var.</b> Bu hesaba gönderilmez.';
+    document.getElementById('pilot-foreign-clear').onclick = () => {
+      if (
+        !confirm(
+          'Bu cihazdaki çalışma (CV metni ve Mizaç yanıtları dahil) silinecek ve geri alınamaz. Silinsin mi?'
+        )
+      )
+        return;
+      clearDevice();
+      root.AccountSync.reset();
+      location.reload();
+    };
   }
   async function job(fn) {
     if (busy) return;
@@ -310,6 +373,19 @@ ${canReview ? '</details>' : ''}${
     document.getElementById('pilot-search').oninput = filterQueue;
     document.getElementById('pilot-status-filter').onchange = filterQueue;
     filterQueue();
+    drawForeign();
+    document.querySelectorAll('a[href^="/signout-with-chatgpt"]').forEach(
+      a =>
+        (a.onclick = ev => {
+          if (!root.AccountSync?.deviceHasWork() && !localStorage.getItem('aa-kalibrasyon-v1')) {
+            // Boş cihazda sahip bilgisi kalmaz; girişsiz başlanacak çalışma kimseye yazılmaz.
+            localStorage.removeItem('aa-autosync-v1');
+            return;
+          }
+          ev.preventDefault();
+          askSignOut(a.href);
+        })
+    );
     outputs();
     wireCycles();
     wireDrafts();
@@ -352,24 +428,16 @@ ${canReview ? '</details>' : ''}${
       job(async () => {
         if (
           !confirm(
-            'Bu cihazdaki hazırlık kayıtların hesabına gönderilecek. CV metni gönderilmez. Devam edilsin mi?'
+            'Bu cihazdaki hazırlık kayıtların hesabına gönderilecek. CV metni ve Mizaç yanıtları gönderilmez. Devam edilsin mi?'
           )
         )
           return;
-        if (revision === null) throw Error('Hesap kaydı kontrol edilemedi. Sayfayı yenile.');
-        let values = Object.fromEntries(
-          AA.keys.filter(k => localStorage.getItem(k) !== null).map(k => [k, localStorage.getItem(k)])
-        );
-        if (!values[AA.KEY]) values[AA.KEY] = JSON.stringify(AA.blank());
-        const st = JSON.parse(values[AA.KEY]);
-        st.cv = {};
-        values[AA.KEY] = JSON.stringify(st);
-        const payload = { schema: 'aday-atolyesi-backup-v1', values };
-        AA.validateBackup(payload);
-        const r = await api('save', { revision, payload }, 'PUT');
-        revision = r.revision;
-        root.AccountSync?.remember(revision);
-        message('Hazırlık kaydın hesabına kaydedildi. Sürüm ' + revision + '.');
+        const saved = await root.AccountSync.push(askBeforeSend, me.user.id);
+        if (saved === null) {
+          message('Kayıt gönderilmedi; hesabındaki kayıt duruyor.');
+          return;
+        }
+        message('Hazırlık kaydın hesabına kaydedildi. Sürüm ' + saved + '.');
       });
     const auto = document.getElementById('pilot-autosync');
     if (auto)
@@ -382,19 +450,23 @@ ${canReview ? '</details>' : ''}${
           }
           if (
             !confirm(
-              'Bu cihazdaki hazırlık kaydı hesabına gönderilecek ve sonraki değişiklikler otomatik kaydedilecek. Hesabındaki mevcut kaydın yerine bu cihazdaki geçer. CV metni gönderilmez. Devam edilsin mi?'
+              'Bu cihazdaki hazırlık kaydı hesabına gönderilecek ve sonraki değişiklikler otomatik kaydedilecek. CV metni ve Mizaç yanıtları gönderilmez. Devam edilsin mi?'
             )
           ) {
             auto.checked = false;
             return;
           }
+          let saved = null;
           try {
-            revision = await root.AccountSync.enable();
-          } catch (err) {
-            auto.checked = false;
-            throw err;
+            saved = await root.AccountSync.enable(askBeforeSend, me.user.id);
+          } finally {
+            if (saved === null) auto.checked = false;
           }
-          message('Otomatik kayıt açıldı. Sürüm ' + revision + '.');
+          message(
+            saved === null
+              ? 'Otomatik kayıt açılmadı; hesabındaki kayıt duruyor.'
+              : 'Otomatik kayıt açıldı.' + (saved ? ' Sürüm ' + saved + '.' : '')
+          );
         });
     if (!root.__aaSyncListener) {
       root.__aaSyncListener = true;
@@ -402,7 +474,7 @@ ${canReview ? '</details>' : ''}${
         const out = document.getElementById('pilot-autosync-status'),
           box = document.getElementById('pilot-autosync');
         if (out) out.textContent = root.AccountSync.label();
-        if (box) box.checked = root.AccountSync.settings().on;
+        if (box) box.checked = root.AccountSync.isOn();
       });
     }
     document.getElementById('pilot-load').onclick = () =>
@@ -410,18 +482,42 @@ ${canReview ? '</details>' : ''}${
         const b = await api('save');
         if (!b.payload) throw Error('Hesabında henüz hazırlık kaydı yok.');
         const values = AA.validateBackup(b.payload);
+        if (b.userId !== me.user.id) throw Error('Girişli hesap değişmiş. Sayfayı yenile.');
+        const owner = root.AccountSync.ownership(b.userId),
+          other = owner === 'other';
         if (
+          owner === 'unknown' &&
           !confirm(
-            'Bu cihazdaki çalışmalar hesap kaydıyla değiştirilecek. CV metnin korunur. Önce cihaz yedeğini indir. Devam edilsin mi?'
+            'Bu cihazdaki çalışma giriş yapılmadan ya da eski bir sürümde yapılmış. Sana mı ait? Değilse Vazgeç’e bas ve önce “Cihazdaki çalışmayı sil” düğmesini kullan.'
           )
         )
           return;
-        const localCv = AA.read(localStorage, AA.KEY, AA.blank()).cv;
+        if (
+          root.AccountSync.deviceHasWork() &&
+          !confirm(
+            other
+              ? 'Bu cihazda başka bir hesapla yapılmış çalışma var; CV metni ve Mizaç yanıtlarıyla birlikte silinip yerine senin hesap kaydın gelecek. Devam edilsin mi?'
+              : 'Bu cihazdaki çalışmalar hesap kaydıyla değiştirilecek. CV metnin ve Mizaç yanıtların korunur. Önce cihaz yedeğini indir. Devam edilsin mi?'
+          )
+        )
+          return;
         const loaded = JSON.parse(values[AA.KEY]);
-        loaded.cv = localCv;
+        loaded.cv = other ? {} : AA.read(localStorage, AA.KEY, AA.blank()).cv;
         values[AA.KEY] = JSON.stringify(loaded);
+        // Yalnız cihazda duran kayıtlar hesap kaydında bulunmaz; yüklemek onları silmemeli.
+        if (!other)
+          for (const k of AA.deviceOnly)
+            if (localStorage.getItem(k) !== null) values[k] = localStorage.getItem(k);
         applyRecords(localStorage, AA.keys, values);
-        root.AccountSync?.remember(b.revision);
+        root.AccountSync.remember(b);
+        try {
+          sessionStorage.setItem(
+            'aa-loaded',
+            'Hesabındaki ' + AA.when(b.updated) + ' tarihli kayıt bu cihaza yüklendi.'
+          );
+        } catch {
+          /* ileti gösterilemezse yükleme yine de tamamdır */
+        }
         location.reload();
       });
     document.getElementById('pilot-submit').onsubmit = ev => {
@@ -440,7 +536,8 @@ ${canReview ? '</details>' : ''}${
             /filename="([^"]+)"/.exec(res.headers.get('content-disposition') || '')?.[1] || 'ornek.docx';
           file = new File([await res.blob()], name);
         }
-        if (!file?.size || file.size > me.maxBytes) throw Error('Dosyan en fazla 10 MB olabilir.');
+        if (!file?.size) throw Error('Seçtiğin dosya boş.');
+        if (file.size > me.maxBytes) throw Error('Dosyan en fazla 10 MB olabilir.');
         if (!/\.(pdf|docx|xlsx)$/i.test(file.name)) throw Error('PDF, DOCX veya XLSX yükle.');
         if (f.get('parent') && !String(f.get('note')).trim())
           throw Error('Revizyonda nelerin değiştiğini yaz.');
@@ -544,10 +641,12 @@ ${canReview ? '</details>' : ''}${
       const identity = await api('me');
       if (ticket !== bindTicket || !target.isConnected) return;
       me = identity;
-      const s = await api('save');
-      if (ticket !== bindTicket || !target.isConnected) return;
-      revision = s.revision;
       await refresh();
+      const loaded = sessionStorage.getItem('aa-loaded');
+      if (loaded) {
+        sessionStorage.removeItem('aa-loaded');
+        message(loaded);
+      }
     } catch (err) {
       const n = document.getElementById('pilot-content');
       if (n === target && ticket === bindTicket) {
@@ -596,7 +695,7 @@ ${canReview ? '</details>' : ''}${
           const section = document.createElement('section');
           section.className = 'card';
           section.style.marginTop = '20px';
-          section.innerHTML = `<h2>Pilot çalışma kayıtları</h2><p>${m.candidates} aday hesabı · ${m.saved} hazırlık kaydı · ${m.submitters} dosya gönderen hesap</p><p>${m.submissions} teslim · ${m.reviews} geri bildirim · ${m.revisions} revizyon · ${(m.bytes / 1048576).toFixed(1)} MB dosya</p><p class="muted">Bunlar işlem sayılarıdır; öğrenme kazanımı veya ticari başarı ölçümü değildir. Yönetici denemeleri teslim sayılarına dahil olabilir.</p>`;
+          section.innerHTML = `<h2>Pilot çalışma kayıtları</h2><p>${m.candidates} aday hesabı · ${m.saved} hazırlık kaydı · ${m.submitters} dosya gönderen hesap</p><p>${m.submissions} teslim · ${m.reviews} geri bildirim · ${m.revisions} revizyon · ${m.bytes < 1048576 ? Math.ceil(m.bytes / 1024) + ' KB' : (m.bytes / 1048576).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' MB'} dosya</p><p class="muted">Bunlar işlem sayılarıdır; öğrenme kazanımı veya ticari başarı ölçümü değildir. Yönetici denemeleri teslim sayılarına dahil olabilir.</p>`;
           n.appendChild(section);
         })
         .catch(err => message(err.message));
@@ -783,7 +882,7 @@ ${canReview ? '</details>' : ''}${
           const section = document.createElement('section');
           section.className = 'card';
           section.style.marginTop = '20px';
-          section.innerHTML = `<h2>Pilot deneyim geri bildirimleri</h2><label class="field">Teslimlerde ara<input id="pilot-search" type="search" placeholder="Vaka, dosya veya kişi"></label><label class="field">Görüş durumu<select id="pilot-status-filter"><option value="all">Tümü</option><option value="pending">Geri bildirim bekleyen</option><option value="reviewed">Geri bildirim verilen</option></select></label><p id="pilot-list-count" role="status"></p>${rows.length ? rows.map(r => `<article><h3>${e(r.email)}</h3><p>Kullanım kolaylığı: ${r.payload.ease}/5 · Tekrar kullanım: ${e({ yes: 'Evet', no: 'Hayır', unsure: 'Kararsız' }[r.payload.repeat])}</p><p><b>Fayda:</b> ${e(r.payload.useful)}</p><p><b>Zorluk:</b> ${e(r.payload.difficulty)}</p><p><b>Öneri:</b> ${e(r.payload.suggestion)}</p>${observationDisplay(r.payload.observations)}</article>`).join('') : '<p>Henüz deneyim geri bildirimi yok.</p>'}`;
+          section.innerHTML = `<h2>Pilot deneyim geri bildirimleri</h2>${rows.length ? rows.map(r => `<article><h3>${e(r.email)}</h3><p>Kullanım kolaylığı: ${r.payload.ease}/5 · Tekrar kullanım: ${e({ yes: 'Evet', no: 'Hayır', unsure: 'Kararsız' }[r.payload.repeat])}</p><p><b>Fayda:</b> ${e(r.payload.useful)}</p><p><b>Zorluk:</b> ${e(r.payload.difficulty)}</p><p><b>Öneri:</b> ${e(r.payload.suggestion)}</p>${observationDisplay(r.payload.observations)}</article>`).join('') : '<p>Henüz deneyim geri bildirimi yok.</p>'}`;
           parent.appendChild(section);
         })
         .catch(err => message(err.message));

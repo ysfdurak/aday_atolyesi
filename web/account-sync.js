@@ -2,6 +2,11 @@
 // Kullanıcı bir kez açtığında bu cihazdaki hazırlık kaydı, değiştiğinde hesaba gönderilir.
 // Çakışma güvenliği: sunucudaki kayıt sürümü bu cihazın bildiği sürümden farklıysa
 // (başka cihazda kayıt yapıldıysa) üzerine yazılmaz; otomatik kayıt durur ve kullanıcıya sorulur.
+// Elle kayıt ve otomatik kaydı açma da aynı yoldan (push) geçer: bilinmeyen sürüm sorulur,
+// boş cihaz dolu hesabın yerine geçmez, başka hesapla yapılmış çalışma bu hesaba gönderilmez.
+// İlke: cihazdaki çalışmanın sahibi ya da girişli hesabın kimliği kesin değilse hiçbir şey kendiliğinden
+// gönderilmez, sorulur. Otomatik kayıt onayı cihaza değil hesaba (owner) bağlıdır; sunucu da gelen kaydın
+// girişli hesap için hazırlandığını (userId) ayrıca doğrular.
 (function (root) {
   'use strict';
   const KEY = 'aa-autosync-v1',
@@ -24,12 +29,11 @@
     }
     root.dispatchEvent(new Event('account-sync'));
   }
-  // Hesaba gönderilecek kayıt: CV metni hiçbir zaman gönderilmez.
+  // Hesaba gönderilecek kayıt: CV metni ve Mizaç yanıtları hiçbir zaman gönderilmez.
   function payload() {
     const AA = root.AA;
-    const values = Object.fromEntries(
-      AA.keys.filter(k => localStorage.getItem(k) !== null).map(k => [k, localStorage.getItem(k)])
-    );
+    const values = AA.records(localStorage);
+    AA.deviceOnly.forEach(k => delete values[k]);
     if (!values[AA.KEY]) values[AA.KEY] = JSON.stringify(AA.blank());
     const st = JSON.parse(values[AA.KEY]);
     st.cv = {};
@@ -46,44 +50,163 @@
     return (h >>> 0).toString(36) + ':' + s.length;
   }
   async function call(method, body) {
-    const r = await fetch('/api/pilot?op=save', {
-      method,
-      credentials: 'same-origin',
-      cache: 'no-store',
-      headers: body ? { 'Content-Type': 'application/json' } : {},
-      body: body ? JSON.stringify(body) : undefined,
-    });
-    const b = await r.json().catch(() => ({}));
-    if (!r.ok) throw Object.assign(Error(b.error || 'Kayıt gönderilemedi.'), { status: r.status });
+    let r;
+    try {
+      r = await fetch('/api/pilot?op=save', {
+        method,
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: body ? { 'Content-Type': 'application/json' } : {},
+        body: body ? JSON.stringify(body) : undefined,
+      });
+    } catch {
+      throw Error('Bağlantı kurulamadı. Çalışman bu cihazda duruyor; tekrar dene.');
+    }
+    const b = await r.json().catch(() => null);
+    if (!r.ok || !b)
+      throw Object.assign(Error(b?.error || 'Sunucudan yanıt alınamadı. Tekrar dene.'), {
+        status: r.status,
+        code: b?.code,
+      });
     return b;
   }
-  /** Manuel kayıt veya yükleme sonrası bu cihazın bildiği sürümü günceller. */
-  function remember(revision) {
+  const uid = () => root.PilotProgress?.userId?.() || null;
+  const deviceHasWork = () => root.AA.hasWork(root.AA.records(localStorage));
+  /** Cihazdaki çalışmanın bu hesapla ilişkisi: mine, other (başka hesap) ya da unknown (girişsiz veya eski sürüm). */
+  function ownership(id = uid()) {
+    const { owner } = settings();
+    if (!id || !deviceHasWork() || owner === id) return 'mine';
+    return owner ? 'other' : 'unknown';
+  }
+  const foreign = id => ownership(id) === 'other';
+  const isOn = () => {
     const s = settings();
-    let hash = s.hash;
+    return !!s.on && !!s.owner && s.owner === uid();
+  };
+  // Boş cihazda bundan sonraki çalışma girişli kullanıcınındır. Dolu cihazın sahibi tahmin edilmez.
+  function claim() {
+    const s = settings(),
+      id = uid();
+    if (root.PilotProgress?.status() === 'guest') {
+      // Çıkış yapılmış boş cihazda girişsiz başlanan çalışma önceki hesaba yazılmasın.
+      if (s.owner && !deviceHasWork()) store({ on: false });
+      return;
+    }
+    if (!id || s.owner === id) return;
+    if (!deviceHasWork()) {
+      lastError = '';
+      store({ on: false, owner: id });
+    } else if (!s.owner && s.on) {
+      lastError =
+        'Otomatik kayıt durduruldu: bu cihazdaki çalışmanın hangi hesaba ait olduğu bilinmiyor. Seninse otomatik kaydı yeniden aç.';
+      store({ on: false });
+    }
+  }
+  /** Yükleme sonrası bu cihazın bildiği sürümü ve sahibini yazar. Onay başka hesabınsa kapanır. */
+  function remember(server) {
+    const s = settings();
+    let hash;
     try {
       hash = fingerprint(payload());
     } catch {
       /* geçersiz yerel kayıt: bir sonraki denemede yeniden hesaplanır */
     }
-    store({ ...s, revision, hash, at: new Date().toISOString() });
-  }
-  /** Otomatik kaydı açar. Kullanıcı onayıyla mevcut hesap kaydının üzerine bu cihazdakini yazar. */
-  async function enable() {
-    const server = await call('GET');
-    const p = payload();
-    const saved = await call('PUT', { revision: server.revision || 0, payload: p });
     lastError = '';
-    store({ on: true, revision: saved.revision, hash: fingerprint(p), at: new Date().toISOString() });
-    return saved.revision;
+    known({ on: !!s.on && s.owner === server.userId, owner: server.userId, hash }, server);
   }
+  function known(next, server) {
+    root.PilotProgress?.noteSave?.(next.owner, server);
+    store({ ...next, revision: server.revision, at: new Date().toISOString() });
+  }
+  /** Cihazdaki kayıtlar silindiğinde: sonraki çalışma yeni sahibine yazılır. */
+  function reset() {
+    lastError = '';
+    store({ on: false });
+    claim();
+  }
+  /** Kullanıcı kendi yedeğini yüklediğinde: kayıt artık girişli hesabındır. */
+  function adopt() {
+    const s = settings(),
+      id = uid();
+    if (id && s.owner !== id) store({ on: false, owner: id });
+    else if (!id && s.owner) store({ on: false });
+  }
+  // Yanıtı kaybolan bir gönderimden sonra hesaptaki kayıt bu cihazın kendi kaydı olabilir.
+  const ours = (server, hash) =>
+    !!server.payload && [hash, ...(settings().pending || [])].includes(fingerprint(server.payload));
+  async function send(p, revision, id) {
+    // Yanıtı gelmeyen gönderimler; başarılı kayıtta liste silinir.
+    const now = settings();
+    store({ ...now, pending: [...(now.pending || []), fingerprint(p)].slice(-5) });
+    return call('PUT', { revision, userId: id, payload: p });
+  }
+  /**
+   * Bu cihazdaki kaydı hesaba yazar. ask(server, 'owner') sahibi bilinmeyen çalışmayı, ask(server, 'replace')
+   * hesaptaki bilinmeyen kaydı sorar; olumsuz yanıtta null döner ve hiçbir şey gönderilmez.
+   * expected: ekranda görünen hesabın kimliği. turnOn: otomatik kayıt onayı bu işlemle veriliyor.
+   */
+  async function push(ask, expected = uid(), turnOn = false) {
+    while (busy) await new Promise(done => setTimeout(done, 50));
+    busy = true;
+    try {
+      const server = await call('GET'),
+        id = server.userId;
+      if (!id || (expected && expected !== id))
+        throw Error('Girişli hesap doğrulanamadı ya da değişti; hiçbir şey gönderilmedi. Sayfayı yenile.');
+      if (ownership(id) === 'other')
+        throw Error(
+          'Bu cihazdaki çalışma başka bir hesapla yapılmış; bu hesaba gönderilmedi. Kendi çalışmansa Hedef ve kayıtlar ekranından yedeğini indirip geri yükle, değilse cihazdaki kayıtları sil.'
+        );
+      const p = payload(),
+        hash = fingerprint(p),
+        full = root.AA.hasWork(server.payload?.values);
+      if (!root.AA.hasWork(p.values)) {
+        if (full)
+          throw Error(
+            'Bu cihazda hesaba kaydedilecek çalışma yok; ' +
+              root.AA.when(server.updated) +
+              ' tarihli hesap kaydın korundu. Önce “Hesabımdaki çalışmayı bu cihaza yükle” düğmesini kullan.'
+          );
+        if (!turnOn)
+          throw Error(
+            'Hesaba gönderilecek çalışma yok. CV metni ve Mizaç yanıtları yalnız bu cihazda kalır.'
+          );
+      }
+      if (ownership(id) === 'unknown') {
+        if (!(await ask?.(server, 'owner'))) return null;
+        store({ on: false, owner: id });
+      }
+      const s = settings(),
+        on = turnOn || (!!s.on && s.owner === id);
+      if (!root.AA.hasWork(p.values)) {
+        lastError = '';
+        store({ on, owner: id, revision: server.revision });
+        return server.revision;
+      }
+      const mine = ours(server, hash);
+      if (full && !mine && server.revision !== s.revision && !(await ask?.(server, 'replace'))) return null;
+      const saved =
+        server.payload && fingerprint(server.payload) === hash
+          ? server
+          : await send(p, server.revision || 0, id);
+      lastError = '';
+      known({ on, owner: id, hash }, saved);
+      return saved.revision;
+    } finally {
+      busy = false;
+    }
+  }
+  /** Otomatik kaydı açar; açılıştaki ilk kayıt da push kurallarına uyar. */
+  const enable = (ask, expected) => push(ask, expected, true);
   function disable() {
     store({ ...settings(), on: false });
   }
   async function tick() {
-    const s = settings();
+    const s = settings(),
+      id = uid();
     if (!s.on || busy || root.AA_STATIC) return;
     if (root.PilotProgress?.status() !== 'ready') return;
+    if (!id || s.owner !== id) return;
     let p;
     try {
       p = payload();
@@ -91,18 +214,42 @@
       return;
     }
     const hash = fingerprint(p);
-    if (hash === s.hash) return;
+    if (hash === s.hash || !root.AA.hasWork(p.values)) return;
     busy = true;
-    try {
-      const saved = await call('PUT', { revision: s.revision || 0, payload: p });
+    // Yanıt beklenirken kullanıcı ayarı kapatmış ya da cihazı silmiş olabilir; o seçim korunur.
+    const done = saved => {
+      const now = settings();
       lastError = '';
-      store({ ...s, revision: saved.revision, hash, at: new Date().toISOString() });
+      if (now.owner === id) known({ on: !!now.on, owner: id, hash }, saved);
+    };
+    try {
+      done(await send(p, s.revision || 0, id));
     } catch (err) {
-      if (err.status === 409) {
+      let stop = err.status === 409 ? err : null;
+      if (stop && stop.code !== 'account') {
+        // Çakışma gerçekten başka cihazdan mı, yoksa yanıtı kaybolan kendi gönderimimizden mi?
+        try {
+          const server = await call('GET');
+          if (server.userId === id && (!server.payload || ours(server, hash))) {
+            done(
+              server.payload && fingerprint(server.payload) === hash
+                ? server
+                : await send(p, server.revision || 0, id)
+            );
+            stop = null;
+          }
+        } catch {
+          /* ikinci deneme de olmadı: aşağıda durdurulur ve sorulur */
+        }
+      }
+      if (stop?.code === 'account')
+        lastError = 'Bu tarayıcıda başka hesaba geçilmiş; otomatik kayıt gönderilmedi. Sayfayı yenile.';
+      else if (stop) {
         lastError =
           'Başka bir cihazda daha yeni bir kayıt var. Otomatik kayıt durduruldu; Hesabım ekranından kaydı yükle veya bu cihazdakini gönder.';
-        store({ ...s, on: false });
-      } else lastError = 'Son otomatik kayıt gönderilemedi; bağlantı gelince yeniden denenecek.';
+        if (settings().owner === id) store({ ...settings(), on: false });
+      } else if (err.status !== 409)
+        lastError = 'Son otomatik kayıt gönderilemedi; bağlantı gelince yeniden denenecek.';
       root.dispatchEvent(new Event('account-sync'));
     } finally {
       busy = false;
@@ -111,7 +258,7 @@
   function label() {
     const s = settings();
     if (lastError) return lastError;
-    if (!s.on) return 'Otomatik kayıt kapalı.';
+    if (!isOn()) return 'Otomatik kayıt kapalı.';
     return s.at
       ? 'Otomatik kayıt açık · son gönderim ' +
           new Date(s.at).toLocaleTimeString('tr-TR', {
@@ -122,9 +269,27 @@
       : 'Otomatik kayıt açık.';
   }
   setInterval(tick, INTERVAL);
-  root.addEventListener('pilot-progress', tick);
+  root.addEventListener('pilot-progress', () => {
+    claim();
+    tick();
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) tick();
   });
-  root.AccountSync = { enable, disable, remember, tick, label, settings, payload };
+  root.AccountSync = {
+    enable,
+    disable,
+    push,
+    remember,
+    tick,
+    label,
+    settings,
+    payload,
+    foreign,
+    ownership,
+    isOn,
+    deviceHasWork,
+    reset,
+    adopt,
+  };
 })(window);

@@ -204,8 +204,8 @@
       'Gönüllü eğitim katılımcılarının hata oranı düştü. Yönetim, eğitimi herkese verince aynı düşüşün olacağını düşünüyor.',
       'Gönüllüler eğitim öncesinde de diğerlerinden daha deneyimli ve daha düşük hata oranına sahipti.',
       [
-        'Eğitim çevrim içi verildi.',
-        'Katılımcılar eğitimi yararlı buldu.',
+        'Gönüllü katılımcılar eğitimden sonraki üç ayın her birinde daha az hata yapmayı sürdürdü.',
+        'Eğitim, kurumdaki bütün birimlere aynı eğitmenle ve aynı içerikle verilebilecek.',
         'Eğitim notları herkesle paylaşıldı.',
         'Yönetim yeni eğitimler planlıyor.',
       ],
@@ -216,8 +216,8 @@
       'Yeni rota yazılımından sonra teslimatlar hızlandı. Yönetim hızlanmayı yalnızca yazılıma bağlıyor.',
       'Aynı tarihte teslimat bölgesi daraltıldı ve ek araçlar devreye girdi.',
       [
-        'Yazılımın arayüzü yenilendi.',
-        'Bazı sürücüler yazılımı beğendi.',
+        'Teslimat hızı, yazılımdan önce ve sonra aynı yöntemle ölçüldü.',
+        'Sürücüler, yazılımın önerdiği rotaların çoğuna uyduklarını bildirdi.',
         'Yazılım farklı cihazlarda çalışıyor.',
         'Teslimat hızı raporlanıyor.',
       ],
@@ -228,8 +228,8 @@
       'Kayıp ürün adedi geçen aya göre düştü. Yönetim kayıp riskinin kesin azaldığını söylüyor.',
       'İşlenen toplam ürün adedi kayıp adedinden daha büyük oranda düştü.',
       [
-        'Kayıplar haftalık da izleniyor.',
-        'Yeni depo düzenli görünüyor.',
+        'Kayıp ürünler iki ayda da aynı sayım yöntemiyle belirlendi.',
+        'Kayıp adedi, depodaki bütün ürün gruplarında geçen aya göre azaldı.',
         'Ay sonu raporu erken hazırlandı.',
         'Ürünler barkodlu izleniyor.',
       ],
@@ -240,8 +240,8 @@
       'En kötü performans gösteren beş ekibe uyarı yapıldı. Ertesi ay sonuçlar iyileşti; yönetim iyileşmeyi uyarıya bağlıyor.',
       'Önceki aylarda uyarı almayan, geçici olarak kötü sonuçlu ekiplerde de benzer düzelme görülüyordu.',
       [
-        'Uyarı yazılı yapıldı.',
-        'Ekiplerin adları rapora kondu.',
+        'Uyarılan beş ekibin tamamı, uyarıdan sonraki ay hedefine ulaştı.',
+        'Uyarı alan ekipler, sonuçlarını iyileştirmek için çalışma düzenlerini baştan ele aldıklarını bildirdi.',
         'Aynı KPI her ay izleniyor.',
         'Yöneticiler sonuçları okudu.',
       ],
@@ -252,8 +252,8 @@
       'Daha sık destek isteyen çalışanlar daha çok hata yapıyor. Yönetim destek istemenin hataya yol açtığını düşünüyor.',
       'Zor görevler verilen çalışanlar hem daha sık destek istiyor hem de daha çok hatayla karşılaşıyor.',
       [
-        'Destek birimi her gün açık.',
-        'Bazı çalışanlar yazılı iletişim kullanıyor.',
+        'Destek isteme sıklığı ile hata sayısı arasındaki ilişki iki yıl boyunca aynı yönde görüldü.',
+        'Destek talepleri ve hatalar aynı sistemde, aynı çalışan numarasıyla kaydediliyor.',
         'Destek talepleri kaydediliyor.',
         'Ekip eğitim almak istiyor.',
       ],
@@ -264,8 +264,8 @@
       'Yeni denetimden sonra hata sayısı arttı. Yönetim üretim kalitesinin bozulduğu sonucuna vardı.',
       'Yeni denetim önce görünmeyen küçük hataları da kaydetmeye başladı.',
       [
-        'Denetim ekibi rapor yazıyor.',
-        'Üretim aynı binada yapılıyor.',
+        'Hata artışı hem gündüz hem gece vardiyasında üretilen ürünlerde görüldü.',
+        'Artan hataların listesi ilgili üretim ekipleriyle paylaşıldı.',
         'Ürünler aynı etiketle gönderiliyor.',
         'Yöneticiler denetimi destekliyor.',
       ],
@@ -276,8 +276,8 @@
       'Ankete yanıt veren müşteriler yüksek memnuniyet bildirdi. Yönetim tüm müşterilerin memnuniyetinin yükseldiğini söylüyor.',
       'Önceki döneme göre daha az kişi yanıt verdi ve şikâyet eden müşteriler yanıtlayanlar arasında az temsil edildi.',
       [
-        'Anketin yazı tipi değişti.',
-        'Sonuçlar grafikle paylaşıldı.',
+        'Memnuniyet sorusunun metni ve puan ölçeği önceki dönemle birebir aynı tutuldu.',
+        'Yanıt veren müşterilerin çoğu, aldığı ürünü yakın çevresine de önereceğini ve yeniden alışveriş yapacağını belirtti.',
         'Anket beş soru içeriyordu.',
         'Müşteriler farklı saatlerde alışveriş yaptı.',
       ],
@@ -288,8 +288,8 @@
       'Her iki ürün grubunda iade oranı düştü. Yönetim toplam iade oranının da kesin düşeceğini söylüyor.',
       'Satışlar düşük iadeli gruptan yüksek iadeli gruba kaydı.',
       [
-        'İade raporu aylık hazırlanıyor.',
-        'Her iki ürün grubu satışta kaldı.',
+        'İade oranı iki ürün grubunda da art arda üç ay boyunca düştü.',
+        'İki grubun iade koşulları dönem boyunca değişmedi.',
         'Bazı ürünlerin rengi değişti.',
         'İadeler kayıt altına alındı.',
       ],
@@ -300,8 +300,8 @@
       'Şirketten ayrılmayan çalışanların performansı yüksek. Yönetim işe aldığı tüm çalışanların aynı düzeyde başarılı olduğunu düşünüyor.',
       'Düşük performans nedeniyle ayrılanlar incelemeye dahil edilmedi.',
       [
-        'Performans yılda iki kez inceleniyor.',
-        'Bazı çalışanlar farklı ekiplerde.',
+        'İncelenen çalışanların performansını iki ayrı yönetici puanladı.',
+        'Yüksek performans gösterenler farklı birimlerden ve farklı kıdemlerden geliyor.',
         'Rapor elektronik ortamda hazırlandı.',
         'Yeni işe alımlar sürüyor.',
       ],
@@ -312,8 +312,8 @@
       'Bir kampanyadan sonraki hafta satış arttı. Yönetim kampanyanın yıllık satışları kalıcı artıracağını savunuyor.',
       'Artışın önemli bölümü sonraki haftalarda yapılacak alımların erkene çekilmesinden kaynaklandı.',
       [
-        'Kampanya bir hafta sürdü.',
-        'Reklam görselleri yenilendi.',
+        'Kampanya haftasında satışlar bütün bölgelerde ve ürün gruplarında yükseldi.',
+        'Kampanyadan gelen siparişlerin tamamı aynı hafta içinde teslim edildi.',
         'Ürünler farklı raflarda sergilendi.',
         'Müşteriler kampanyayı gördü.',
       ],
@@ -324,8 +324,8 @@
       'Yeni prosedür uygulanan birimde verim yükseldi. Yönetim artışı prosedürün etkisi saydı.',
       'Prosedürü uygulamayan benzer birimlerde de aynı dönemde eşit verim artışı görüldü.',
       [
-        'Prosedür yazılı dağıtıldı.',
-        'Birim yöneticisi raporu imzaladı.',
+        'Prosedürü uygulayan birimde verim artışı bütün vardiyalarda benzer düzeyde gerçekleşti.',
+        'Prosedürün adımlarına uyulup uyulmadığı her hafta denetlendi.',
         'Çalışanlar toplantıya katıldı.',
         'Verim her hafta hesaplanıyor.',
       ],
@@ -336,8 +336,8 @@
       'Ortalama işlem süresi düştü. Yönetim her çalışanın hızlandığı sonucuna vardı.',
       'Toplam işlerin daha büyük bölümü zaten hızlı olan çalışanlara verildi.',
       [
-        'Bazı çalışanların masası değişti.',
-        'Çalışanlar aynı yazılımı kullanıyor.',
+        'İşlem süresi, dönem boyunca aynı başlangıç ve bitiş anına göre ölçüldü.',
+        'Ortalama süredeki düşüş art arda dört ay boyunca devam etti.',
         'Süreler saniye cinsinden tutuluyor.',
         'İşlem sayıları raporlanıyor.',
       ],
@@ -348,8 +348,8 @@
       'Yeni otomasyonla veri girişinde harcanan zaman azaldı. Yönetim toplam iş gücü ihtiyacının aynı miktarda azalacağını söylüyor.',
       'Otomasyon çıktılarının kontrolü ve istisnaların düzeltilmesi yeni iş yükü yarattı.',
       [
-        'Veri giriş ekranı kaldırıldı.',
-        'Otomasyon bir sunucuda çalışıyor.',
+        'Veri girişindeki zaman kazancı, otomasyonu kullanan bütün şubelerde görüldü.',
+        'Otomasyon, veri girişini önceki yönteme göre daha az hatayla tamamlıyor.',
         'Günlük rapor otomatik üretiliyor.',
         'Bazı kullanıcılar aracı beğeniyor.',
       ],
@@ -360,8 +360,8 @@
       'Eğitim sonunda bilgi testi puanları yükseldi. Yönetim iş başındaki hata oranının kesin düşeceğini düşünüyor.',
       'Test ezberlenen tanımları ölçüyor; iş başında gerekli uygulama kararlarını kapsamıyor.',
       [
-        'Eğitim materyalleri renkliydi.',
-        'Katılımcılar sınava zamanında girdi.',
+        'Test puanları, eğitime katılan bütün birimlerde ve bütün kıdem düzeylerinde yükseldi.',
+        'Eğitim içeriği, iş başında en sık yapılan hatalar incelenerek hazırlandı.',
         'Test aynı gün yapıldı.',
         'Eğitimin adı değişmedi.',
       ],
@@ -372,8 +372,8 @@
       'Bir alarm sistemi hatalı kayıtların çoğunu yakalıyor. Yönetim her alarmın büyük olasılıkla gerçek hata olduğunu savunuyor.',
       'Gerçek hatalar çok nadir; doğru kayıtların küçük bir bölümüne verilen yanlış alarmlar, gerçek alarmlardan sayıca daha fazla.',
       [
-        'Sistem uyarıları ekranda gösteriyor.',
-        'Kontrol ekibi alarmları görüyor.',
+        'Sistem, hatalı kayıtları elle yapılan kontrolden daha kısa sürede yakalıyor.',
+        'Kaçırılan hatalı kayıtların sayısı, sistem kurulduğundan beri her ay azaldı.',
         'Sistem her gün çalışıyor.',
         'Alarmlar saat bilgisi taşıyor.',
       ],
@@ -384,8 +384,8 @@
       'İki ekibin toplam çıktısı karşılaştırıldı. Yönetim daha çok çıktı üreten ekibin kişi başına daha verimli olduğunu söyledi.',
       'Daha yüksek çıktı üreten ekipte iki kat çalışan ve daha uzun çalışma süresi vardı.',
       [
-        'Her iki ekip aynı ay çalıştı.',
-        'Üretimler sayılarak kaydedildi.',
+        'Karşılaştırılan iki ekip aynı ürünü aynı makine ve aynı malzemeyle üretiyor.',
+        'Çıktısı yüksek olan ekip, önceki üç ayda da diğerinden daha çok üretim yapmıştı.',
         'Rapor bir toplantıda sunuldu.',
         'Ekipler aynı şehirdeydi.',
       ],
@@ -545,36 +545,52 @@
       template = '',
       errorTags = {};
     if (type === 0) {
-      let mode = R(0, 3),
+      const mode = R(0, 3),
         limit = R(3, 8),
-        age = R(1, 12),
-        risk = R(0, 1),
-        approval = R(0, 1),
-        complete = R(0, 1),
-        blocked = R(0, 1),
-        eligible =
-          mode === 0
-            ? (age <= limit || risk) && approval
+        // Aynı kural, bilinmeyen bilginin iki değeri için de çalıştırılır; sonuç değişiyorsa yargı belirlenemez.
+        passes = f =>
+          !!(mode === 0
+            ? (f.age <= limit || f.risk) && f.approval
             : mode === 1
-              ? complete && approval && !blocked
+              ? f.complete && f.approval && !f.blocked
               : mode === 2
-                ? (risk || complete) && !blocked
-                : ((risk && approval) || complete) && !blocked;
+                ? (f.risk || f.complete) && !f.blocked
+                : ((f.risk && f.approval) || f.complete) && !f.blocked),
+        names = ['risk', 'approval', 'complete', 'blocked'],
+        target = pick(['Doğru', 'Yanlış', 'Belirlenemez']);
+      let facts, unknown, verdict;
+      // Üç sonuç da gerçekten çıkar: hedeflenen sonuç bulunana kadar bilgiler yeniden çekilir.
+      do {
+        facts = { age: R(1, 12), risk: R(0, 1), approval: R(0, 1), complete: R(0, 1), blocked: R(0, 1) };
+        unknown = target === 'Belirlenemez' || R(0, 3) === 0 ? pick(names) : null;
+        const outcomes = new Set(
+          (unknown ? [0, 1] : [0]).map(v => passes(unknown ? { ...facts, [unknown]: v } : facts))
+        );
+        verdict = outcomes.size > 1 ? 'Belirlenemez' : outcomes.has(true) ? 'Doğru' : 'Yanlış';
+      } while (verdict !== target);
+      const { age, risk, approval, complete, blocked } = facts,
+        say = (key, yes, no) => (unknown === key ? 'bilgi yok' : facts[key] ? yes : no);
       let policies = [
         `Bekleme süresi en fazla ${limit} gün olan veya kritik işaretli talepler adaydır. İşleme geçmek için ayrıca onay gerekir.`,
         `Hem evrakı tamamlanan hem onaylanan talepler işleme geçebilir. Bloke kaydı olan talepler, diğer koşullardan bağımsız olarak bekletilir.`,
-        `Kritik talepler ile evrakı tamamlanan talepler işleme adaydır. Bloke kaydı adaylığı geçersiz kılar.`,
-        `Kritik ve onaylı olan ya da evrakı tamamlanan talepler adaydır. Ancak bloke olanlar işleme geçemez.`,
+        `Kritik talepler ile evrakı tamamlanan talepler işleme geçebilir; ayrıca onay aranmaz. Bloke kaydı olan talepler bekletilir.`,
+        `Hem kritik hem onaylı olan ya da evrakı tamamlanan talepler işleme geçebilir. Ancak bloke olanlar bekletilir.`,
       ];
       q = 'Politikanın tamamına göre yargıyı değerlendir.';
       visual =
         policies[mode] +
-        `<br><br>Talep: ${age} gündür bekliyor. Kritik: ${risk ? 'evet' : 'hayır'}. Onay: ${approval ? 'var' : 'yok'}. Evrak: ${complete ? 'tamam' : 'eksik'}. Bloke: ${blocked ? 'var' : 'yok'}.<p>“Talep işleme geçebilir.”</p>`;
-      answer = eligible ? 'Doğru' : 'Yanlış';
+        `<br><br>Talep: ${age} gündür bekliyor. Kritik: ${say('risk', 'evet', 'hayır')}. Onay: ${say('approval', 'var', 'yok')}. Evrak: ${say('complete', 'tamam', 'eksik')}. Bloke: ${say('blocked', 'var', 'yok')}.<p>“Talep işleme geçebilir.”</p>`;
+      answer = verdict;
       options = ['Doğru', 'Yanlış', 'Belirlenemez'];
-      exp = `${policies[mode]} Talepte bu koşulların birlikte değerlendirilmesi ${answer.toLocaleLowerCase('tr')} sonucunu verir. Adaylık, onay ve engelleyici koşulu ayrı denetle.`;
+      exp = `${policies[mode]} ${
+        unknown
+          ? verdict === 'Belirlenemez'
+            ? 'Bir bilgi eksik ve sonuç ona bağlı: o bilgi olumluysa başka, olumsuzsa başka sonuç çıkar. Bu yüzden yargı belirlenemez.'
+            : `Bir bilgi eksik, ama iki olasılıkta da sonuç aynı: ${verdict.toLocaleLowerCase('tr')}.`
+          : `Talepte bu koşulların birlikte değerlendirilmesi ${verdict.toLocaleLowerCase('tr')} sonucunu verir.`
+      } Gerekli koşulları ve engelleyici koşulu ayrı denetle.`;
       hint = '“Ve”, “veya” ve “ancak” bağlarını ayrı koşullar olarak yaz.';
-      proof = { kind: 'verbal-policy', mode, limit, age, risk, approval, complete, blocked };
+      proof = { kind: 'verbal-policy', mode, limit, age, risk, approval, complete, blocked, unknown };
       template = 'policy-' + mode;
     }
     if (type === 1) {
@@ -670,8 +686,8 @@
             [
               'Eğitim veya yetkiden biri yeterlidir.',
               'İki koşulu sağlayan herkes kabul edilmiştir.',
-              'Kabul edilmeyenlerin hiçbiri eğitim almamıştır.',
-              'Yetkisi olan herkes başvurabilir.',
+              'Eğitimi tamam olmayan bir kişi, yetkisi varsa başvurabilir; kabulü ise ayrıca incelenir.',
+              'Eğitimi ve yetkisi tamam olan herkes başvurabilir ve başvurusu mutlaka kabul edilir; başka koşul aranmaz.',
             ],
           ],
           [
@@ -680,8 +696,8 @@
             [
               'Onaylı tüm talepler kapalıdır.',
               'Kapanmayan taleplerin onayı yoktur.',
-              'Onay talebin kapanması için gereksizdir.',
-              'Onayı olmayan bazı talepler kapanabilir.',
+              'Onaylanan her talep kapanır; kapanmamış bir talebin onayı alınmamış demektir.',
+              'Bir talep onay alınmadan da kapanabilir; onay yalnızca kapanışı hızlandırır.',
             ],
           ],
           [
@@ -690,8 +706,8 @@
             [
               'Açık her kaydın belgeleri tamdır.',
               'Belgeleri eksik hiçbir kayıt açılamaz.',
-              'Bloke olmaması tek başına yeterlidir.',
-              'Belgeleri tam olması tek başına yeterlidir.',
+              'Açılmış her kaydın blokesi yoktur ve belgeleri tamdır; başka bir açılma yolu yoktur.',
+              'Belgeleri tam olan her kayıt, blokesi olsa bile açılır.',
             ],
           ],
           [
@@ -700,8 +716,8 @@
             [
               'Hiçbir başvuru kabul edilmemiştir.',
               'Bazı başvurular incelenmemiştir.',
-              'Tüm incelenenler kabul edilmiştir.',
-              'Kabul edilen başvuru kesinlikle vardır.',
+              'Tüm başvurular incelenmiş ve incelenenlerin hiçbiri kabul edilmemiştir.',
+              'Kabul edilmeyen başvurular incelenmemiş olanlardır; incelenenlerin tamamı kabul edilmiştir.',
             ],
           ],
           [
@@ -710,8 +726,8 @@
             [
               'İki kaynak da doğrulanmalıdır.',
               'Kaynaklardan hiçbiri doğrulanmayabilir.',
-              'Yalnızca ilk kaynak doğrulanabilir.',
-              'İki kaynağın birden doğrulanması yasaktır.',
+              'İki kaynağın da doğrulanması gerekir; biri eksikse koşul sağlanmış sayılmaz.',
+              'Kaynaklardan biri doğrulanırsa ikincisinin doğrulanmasına izin verilmez.',
             ],
           ],
           [
@@ -720,8 +736,8 @@
             [
               'İzin verilen tüm süreler uzatılır.',
               'Uzatılmayan hiçbir süreye izin verilmemiştir.',
-              'İzin olmadan uzatma yapılabilir.',
-              'İstisna izni uzatma için gerekli değildir.',
+              'İstisna izni alan her talebin süresi uzatılır; izin alınması uzatmayı garanti eder.',
+              'Süresi uzatılmayanlara istisna izni verilmemiştir; izin olsaydı süre uzatılırdı.',
             ],
           ],
         ][mode];

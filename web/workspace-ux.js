@@ -36,6 +36,17 @@
       },
     ];
   }
+  const saveStrip = () =>
+    root.AA_STATIC
+      ? `<section class="save-strip"><div><b>Çalışman bu tarayıcıda saklanıyor.</b><p>Tarayıcı verisi silinirse kaybolabilir. Ara sıra cihaz yedeği indirerek koru.</p></div>${btn('#settings', 'Yedek indir')}</section>`
+      : `<section class="save-strip"><div><b>${root.AccountSync?.isOn() ? 'Çalışman hesabına otomatik kaydediliyor.' : 'Çalışman şu an yalnız bu cihazda.'}</b><p>${root.AccountSync?.isOn() ? 'Başka cihazda devam etmek için orada hesabından yükleyebilirsin.' : 'Tarayıcı verisi silinirse kaybolabilir. Hesabında otomatik kaydı açarak koruyabilirsin.'}</p></div>${btn('#pilot', root.AccountSync?.isOn() ? 'Hesap kaydımı gör' : 'Otomatik kaydı aç')}</section>`;
+  // Hesapta bu cihazda olmayan kayıt varsa ilk ekranda söylenir; kullanıcı sıfırdan başlayıp eskisini ezmesin.
+  function accountCard() {
+    const saved = root.PilotProgress?.status?.() === 'ready' && root.PilotProgress.save?.(),
+      sync = root.AccountSync;
+    if (!saved || !sync || sync.foreign() || sync.settings().revision >= saved.revision) return '';
+    return `<section class="card account-found"><h2>Hesabında ${safe(root.AA.when(saved.updated))} tarihli kayıt var.</h2><p>${sync.deviceHasWork() ? 'Bu cihazda o kayıttan farklı bir çalışma duruyor. Hangisiyle devam edeceğini Hesap ekranında seç.' : 'Kaldığın yerden devam etmek için önce kaydı bu cihaza yükle.'}</p>${btn('#pilot', 'Hesap kaydımı aç', true)}</section>`;
+  }
   function home(st, s) {
     const p = st.profile,
       n = E.next(st, s),
@@ -50,12 +61,12 @@
         Object.keys(s.m?.answers || {}).length > 0 ||
         co.started > 0 ||
         (st.examples || []).length > 0;
-    return `<section class="dashboard-hero"><div><span class="eyebrow">${p ? 'Kendi hızında, somut bir sonraki adım' : 'Hazırlığına buradan başla'}</span><h1>${p ? 'Bugün neye<br><em>odaklanalım?</em>' : 'Hedefin belli olsun.<br><em>İlk adımın da.</em>'}</h1><p class="muted">${p ? safe(pos?.name || p.title) + ' · Günde ' + p.minutes + ' dakika. Çalışmalarını kendi deneyiminle ilişkilendir.' : 'Pozisyonunu seç; sınav pratiği, rol kararları ve şirket vakaları için bir çalışma sırası oluştur.'}</p><div class="pillrow">${p ? `<span>${days < 0 ? 'Hedef tarihi geçti' : days === 0 ? 'Hedef günün bugün' : days + ' gün kaldı'}</span><span>${safe(displayDate(p.deadline + 'T12:00Z'))}</span>` : '<span>Sınav, deneyim ve vaka hazırlığı tek yerde</span>'}</div>${p ? btn('#settings', 'Hedefimi düzenle') : ''}</div><article class="next-action" id="dashboard-next"><span class="eyebrow">${p ? 'Sıradaki çalışman' : 'İlk adım · yaklaşık 2 dakika'}</span><h2>${safe(n.title)}</h2><p>${safe(n.detail)}</p><div class="actions">${btn(n.href, p ? 'Kaldığım yerden devam et' : 'Hedefimi belirle', true)}</div><small>${n.minutes || 10} dk çalışma bloğu${p ? ' · ' + btn('#plan', 'Günlük planın tamamı') : ''}</small></article></section>
+    return `<div id="dashboard-account">${accountCard()}</div><section class="dashboard-hero"><div><span class="eyebrow">${p ? 'Kendi hızında, somut bir sonraki adım' : 'Hazırlığına buradan başla'}</span><h1>${p ? 'Bugün neye<br><em>odaklanalım?</em>' : 'Hedefin belli olsun.<br><em>İlk adımın da.</em>'}</h1><p class="muted">${p ? safe(pos?.name || p.title) + ' · Günde ' + p.minutes + ' dakika. Çalışmalarını kendi deneyiminle ilişkilendir.' : 'Pozisyonunu seç; sınav pratiği, rol kararları ve şirket vakaları için bir çalışma sırası oluştur.'}</p><div class="pillrow">${p ? `<span>${days < 0 ? 'Hedef tarihi geçti' : days === 0 ? 'Hedef günün bugün' : days + ' gün kaldı'}</span><span>${safe(displayDate(p.deadline + 'T12:00Z'))}</span>` : '<span>Sınav, deneyim ve vaka hazırlığı tek yerde</span>'}</div>${p ? btn('#settings', 'Hedefimi düzenle') : ''}</div><article class="next-action" id="dashboard-next"><span class="eyebrow">${p ? 'Sıradaki çalışman' : 'İlk adım · yaklaşık 2 dakika'}</span><h2>${safe(n.title)}</h2><p>${safe(n.detail)}</p><div class="actions">${btn(n.href, p ? 'Kaldığım yerden devam et' : 'Hedefimi belirle', true)}</div><small>${n.minutes || 10} dk çalışma bloğu${p ? ' · ' + btn('#plan', 'Günlük planın tamamı') : ''}</small></article></section>
 ${hasActivity ? `<section class="card growth-entry"><h2>Cevaplarım bana ne söylüyor?</h2><p>Kendi seçimini, dayanağını ve önce çalışabileceğin iki alanı birlikte incele.</p>${btn('#growth', 'Gelişim raporumu aç', true)}</section>` : ''}${
       p
         ? ''
         : `<section class="card how-it-works"><h2>Nasıl ilerlersin?</h2><ol class="steps-list"><li><b>Hedefini belirle.</b> Pozisyonu, tarihi ve günlük süreni seç; uygulama sana günlük bir plan çıkarır.</li><li><b>Her gün tek adımı yap.</b> Plan seni sırasıyla sınav pratiğine, rol sorularına ve şirket vakalarına götürür. Vakada belgeleri inceler, kararını gerekçesiyle yazarsın.</li><li><b>Deneyimini görüşmeye taşı.</b> Kendi yaşadığın olayları deneyim örneği olarak yaz, mülakat dosyanda topla ve prova et.</li></ol><p class="muted">Ayrıntılar ve kullanılan terimler: ${btn('#guide', 'Nasıl çalışır?')}</p></section>`
-    }<div class="workspace-overview"><h2>Çalışmaların bir bakışta</h2><p class="muted">Tamamladığın çalışmaların sayısı.</p>${hasActivity ? '' : `<a class="card sample-entry" href="#ornek-teslim"><span class="num">HENÜZ ÇALIŞMA YOK</span><strong>Puanlanmış örnek teslimi incele</strong><span>Bir vakaya verilmiş örnek cevabın her yetkinlikte hangi düzeyi, neden aldığını gör.</span><b aria-hidden="true">↗</b></a>`}<div class="grid status-cards">${checklist(
+    }<div class="workspace-overview"><h2>Çalışmaların bir bakışta</h2><p class="muted">Tamamladığın çalışmaların sayısı.</p>${hasActivity ? '' : `<a class="card sample-entry" href="#ornek-teslim"><span class="num">HENÜZ ÇALIŞMA YOK</span><strong>Değerlendirilmiş örnek teslimi incele</strong><span>Bir vakaya verilmiş örnek cevabın her yetkinlikte hangi düzeyi, neden aldığını gör.</span><b aria-hidden="true">↗</b></a>`}<div class="grid status-cards">${checklist(
       s
     )
       .map(
@@ -64,7 +75,7 @@ ${hasActivity ? `<section class="card growth-entry"><h2>Cevaplarım bana ne söy
       )
       .join('')}</div></div>
 <div class="grid2" style="margin-top:20px"><section class="card"><span class="num">UYGULAMAYA TAŞI</span><h2>Şirket vakalarında karar ver</h2><p id="dashboard-case-progress">${co.started} başlanan · ${co.submitted} teslimi olan · ${co.reviewed} insan incelemesi bulunan vaka.</p>${btn('#cases', co.started ? 'Vaka çalışmalarıma dön' : 'İlk şirket dosyasını keşfet')}</section><section class="card"><span class="num">GÖRÜŞMEYE HAZIRLAN</span><h2>Deneyimini dayanağıyla anlat</h2><p>${st.examples.length} deneyim kaydı. Kendi katkını, alternatifini ve sonucunu seçtiğin örneklerle görünür kıl.</p><div class="actions">${btn('#examples', 'Deneyim örneği yaz')}${btn('#dossier', 'Mülakat dosyam')}${btn('#rehearsal', 'Mülakat provam')}</div></section></div>
-${root.AA_STATIC ? `<section class="save-strip"><div><b>Çalışman bu tarayıcıda saklanıyor.</b><p>Tarayıcı verisi silinirse kaybolabilir. Ara sıra cihaz yedeği indirerek koru.</p></div>${btn('#settings', 'Yedek indir')}</section>` : `<section class="save-strip"><div><b>${root.AccountSync?.settings().on ? 'Çalışman hesabına otomatik kaydediliyor.' : 'Çalışman şu an yalnız bu cihazda.'}</b><p>${root.AccountSync?.settings().on ? 'Başka cihazda devam etmek için orada hesabından yükleyebilirsin.' : 'Tarayıcı verisi silinirse kaybolabilir. Hesabında otomatik kaydı açarak koruyabilirsin.'}</p></div>${btn('#pilot', root.AccountSync?.settings().on ? 'Hesap kaydımı gör' : 'Otomatik kaydı aç')}</section>`}`;
+<div id="dashboard-save">${saveStrip()}</div>`;
   }
   function start() {
     if (state.profile)
@@ -178,6 +189,10 @@ ${root.AA_STATIC ? `<section class="save-strip"><div><b>Çalışman bu tarayıc�
     }${btn('#rehearsal', 'Seçtiğim örneklerle prova yap', true)}</section>`;
   }
   function refreshProgress(st) {
+    const account = document.getElementById('dashboard-account');
+    if (account && !account.contains(document.activeElement)) account.innerHTML = accountCard();
+    const strip = document.getElementById('dashboard-save');
+    if (strip && !strip.contains(document.activeElement)) strip.innerHTML = saveStrip();
     const box = document.getElementById('dashboard-next');
     if (!box || box.contains(document.activeElement)) return;
     const n = E.next(st, AA.snapshot(localStorage)),

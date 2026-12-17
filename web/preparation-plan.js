@@ -155,12 +155,17 @@
   };
   A.tasks = function (state, s, date = A.today()) {
     if (!state.profile) return [];
-    const p = state.profile,
-      basic = base(state, s, date).filter(t => !t.id.startsWith('cv-')),
+    const p = state.profile;
+    if (date < p.start) return [];
+    const basic = base(state, s, date).filter(t => !t.id.startsWith('cv-')),
       ct = caseTask(state, date),
       day = Math.max(0, A.days(p.start, date));
     let candidates = basic.slice();
-    if (!s.r.completed && !candidates.some(t => t.id.startsWith('role-')))
+    if (
+      !s.r.completed &&
+      !A.doneBefore(state, 'role-', date) &&
+      !candidates.some(t => t.id.startsWith('role-'))
+    )
       candidates.push({
         id: 'role-' + date,
         title: 'Rolüne uygun yetkinlikleri çalış',
@@ -172,7 +177,7 @@
         estimated: true,
       });
     if (ct) candidates.push(ct);
-    const hasExam = (s.z.sessions || []).some(x => x.mode === 'exam'),
+    const hasExam = A.examTaken(s),
       last = s.report?.at || s.report?.createdAt;
     const near = A.days(date, p.deadline) >= 0 && A.days(date, p.deadline) <= 3;
     if (
@@ -217,6 +222,32 @@
       const idx = candidates.findIndex(t => t.id === 'baseline' || t.id.startsWith('rehearsal-'));
       candidates.splice(idx < 0 ? 0 : idx + 1, 0, rehearsal);
     }
+    // Son iki gün yeni iş başlatılmaz: deneyim örneği, mülakat dosyası ve prova öne geçer.
+    const left = A.days(date, p.deadline);
+    if (left >= 0 && left <= 1) {
+      const example = {
+          id: 'example-' + date,
+          title: state.examples.length ? 'Deneyim örneklerini sesli anlat' : 'Anlatacağın bir deneyimi yaz',
+          detail: 'Durumu, kendi katkını ve sonucu iki dakikada anlat; takıldığın yeri örneğinde düzelt.',
+          href: '#examples',
+          minutes: 15,
+          done: state.examples.some(e => e.date === date && e.situation && e.action && e.result),
+          estimated: true,
+        },
+        dossier = {
+          id: 'dossier-' + date,
+          title: 'Mülakat dosyanı gözden geçir',
+          detail: 'Görüşmede kullanacağın örnekleri ve açık kalan soruları son kez oku.',
+          href: '#dossier',
+          minutes: 10,
+          done: false,
+          estimated: true,
+        },
+        prova = candidates.filter(t => t.id.startsWith('rehearsal-')),
+        started = ct && ct.phase !== 'draft' ? [ct] : [],
+        practice = candidates.filter(t => t.id.startsWith('practice-'));
+      candidates = [...prova, example, dossier, ...started, ...practice];
+    }
     // Keep the first full mock intact; other activities are bounded daily work blocks.
     let budget = p.minutes;
     const selected = [];
@@ -226,5 +257,24 @@
       budget -= t.minutes;
     }
     return selected;
+  };
+  /** Takvim önerisi: her günün işi yapılmış sayılarak sonraki gün hesaplanır; bir kez yapılan iş yinelenmez. */
+  A.forecast = function (state, s, from = A.today(), length = 7) {
+    const p = state.profile;
+    if (!p) return [];
+    const start = from < p.start ? p.start : from,
+      count = Math.max(0, Math.min(length, A.days(start, p.deadline) + 1)),
+      checks = { ...state.checks },
+      spent = { preferences: 0 };
+    return Array.from({ length: count }, (_, i) => {
+      const date = A.plusDay(start, i),
+        rows = A.tasks({ ...state, checks }, s, date);
+      for (const t of rows) {
+        // Tercih formu 25 dakikadır; kısa günlerde tamamlanana kadar sonraki güne taşar.
+        if (t.id === 'preferences' && !t.done && (spent.preferences += t.minutes) < 25) continue;
+        checks[t.id] = date;
+      }
+      return { date, rows };
+    });
   };
 })(window);

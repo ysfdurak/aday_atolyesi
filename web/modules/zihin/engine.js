@@ -108,6 +108,31 @@
     for (let i = 0; i < n; i++) m = transform(m, 'rot');
     return m;
   };
+  // Görsel kuralların rakipleri: karenin sekiz simetrisi ve beş birleştirme. Örnek satırlar bunlardan birden
+  // fazlasına uyuyor ve rakip kural başka bir cevap veriyorsa soru iki doğru cevaplıdır; üretici o örnekleri atar.
+  const symmetries = [0, 1, 2, 3].flatMap(n => [m => rot(m, n), m => transform(rot(m, n), 'mirror')]),
+    combiners = [(x, y) => x | y, (x, y) => x ^ y, (x, y) => x & y, (x, y) => x & ~y, (x, y) => y & ~x],
+    maskRules = symmetries.flatMap(f =>
+      combiners.flatMap(op => [(x, y) => op(f(x), y), (x, y) => op(x, f(y)), (x, y) => f(op(x, y))])
+    );
+  const singleAnswer = (rules, examples, input, answer) =>
+    rules.every(f => !examples.every(([i, o]) => f(...i) === o) || f(...input) === answer);
+  /** Örnek satırlar ([a, b, sonuç]) üçüncü satırın cevabını tek bırakıyor mu? */
+  const uniqueMatrix = (rows, s, t, answer) =>
+    singleAnswer(
+      maskRules,
+      rows.map(([a, b, c]) => [[a, b], c]),
+      [s, t],
+      answer
+    );
+  /** Örnek çiftler ([girdi, çıktı]) son girdinin cevabını tek bırakıyor mu? */
+  const uniqueMachine = (pairs, v, answer) =>
+    singleAnswer(
+      symmetries,
+      pairs.map(([i, o]) => [[i], o]),
+      [v],
+      answer
+    );
   function glyph(dir, count, fill) {
     return `<svg viewBox="0 0 72 72" width="62" height="62" role="img" aria-label="Yön ${dir * 90} derece; ${count} nokta; ${fill ? 'dolu' : 'boş'} elmas"><g transform="rotate(${dir * 90} 36 36)"><path d="M36 7L47 23H25Z" fill="#356b50"/></g><path d="M36 27L47 38L36 49L25 38Z" fill="${fill ? '#356b50' : 'none'}" stroke="#356b50" stroke-width="2"/>${Array.from({ length: count }, (_, i) => `<circle cx="${36 - (count - 1) * 6 + i * 12}" cy="61" r="3.5" fill="#b58b40"/>`).join('')}</svg>`;
   }
@@ -199,6 +224,18 @@
           t = R(1, 510);
           result = apply(pre(s), t);
         }
+        while (
+          !uniqueMatrix(
+            [
+              [m, n, apply(pre(m), n)],
+              [p, r, apply(pre(p), r)],
+            ],
+            s,
+            t,
+            result
+          )
+        )
+          [m, n, p, r] = [R(1, 510), R(1, 510), R(1, 510), R(1, 510)];
         q = 'İlk iki satırdaki aynı dönüşüm kuralı üçüncü satıra da uygulanıyor. Eksik desen hangisi?';
         visual = matrix(
           [m, n, apply(pre(m), n), p, r, apply(pre(p), r), s, t, null].map(x =>
@@ -332,6 +369,14 @@
         let examples = [R(1, 510), R(1, 510)],
           v = R(1, 510);
         while (new Set([v, rot(v), transform(v, 'mirror'), transform(v, 'flip')]).size < 4) v = R(1, 510);
+        while (
+          !uniqueMachine(
+            examples.map(x => [x, apply(x)]),
+            v,
+            apply(v)
+          )
+        )
+          examples = [R(1, 510), R(1, 510)];
         q = 'Aynı kural makinesi her girdiyi aynı işlemlerle dönüştürüyor. Son çıktı hangisi?';
         visual =
           examples
@@ -674,41 +719,110 @@
         exp = `Çözünen madde ${x} × ${p}/100 + ${y} × ${r}/100 = ${num(amt)} litre. Toplam hacim ${total} litre. Yoğunluk ${num(amt)} / ${total} × 100 = %${num((amt / total) * 100)}.`;
       }
       if (type === 5) {
-        let variant = R(0, 3),
-          x = R(3, 10),
-          y = R(3, 10);
-        q = 'Veri yeterliliği: İstenen değeri tek başına bulmak için hangi bilgiler yeterlidir?';
-        let bank = [
-          {
-            ask: 'İki ürünün toplam fiyatı kaçtır?',
-            s1: `Birinci fiyat, ikinci fiyatın ${x} katıdır.`,
-            s2: `İkinci fiyat ${y * 10} TL’dir.`,
-            a: 'İki bilgi birlikte yeterli; hiçbiri tek başına yeterli değil.',
-            e: 'Oran tek başına ölçek vermez. İkinci fiyat tek başına ilk fiyatı vermez. Birlikte iki fiyat da bulunur.',
-          },
-          {
-            ask: 'Dikdörtgenin alanı kaçtır?',
-            s1: `Çevresi ${2 * (x + y)} cm’dir.`,
-            s2: `Bir kenarı ${x} cm’dir.`,
-            a: 'İki bilgi birlikte yeterli; hiçbiri tek başına yeterli değil.',
-            e: 'Çevre iki kenarın toplamını verir; bir kenarla diğer kenar bulunur. Tek başına bir kenar veya çevre alanı belirlemez.',
-          },
-          {
-            ask: 'Bir çalışanın saatlik üretimi kaçtır?',
-            s1: `${x} saatte ${x * y * 10} ürün üretir ve hızı sabittir.`,
-            s2: `${y} gün çalışmıştır.`,
-            a: 'Yalnız I yeterli.',
-            e: 'I bilgisi ürün/saat oranını doğrudan verir. Gün sayısı üretim miktarı olmadan yeterli değildir.',
-          },
-          {
-            ask: 'Bir ürünün ilk fiyatı kaçtır?',
-            s1: 'Fiyata %20 indirim uygulanmıştır.',
-            s2: 'İndirimli fiyat, ilk fiyatın %80’idir.',
-            a: 'İki bilgi birlikte de yeterli değil.',
-            e: 'İki bilgi aynı oranı ifade eder. Mutlak bir fiyat verilmediği için sonsuz sayıda ilk fiyat mümkündür.',
-          },
+        const x = R(3, 10),
+          y = R(3, 10),
+          BOTH = 'İki bilgi birlikte yeterli; hiçbiri tek başına yeterli değil.',
+          EACH = 'Her biri tek başına yeterli.',
+          NONE = 'İki bilgi birlikte de yeterli değil.',
+          ONE = 'tek';
+        q = 'Veri yeterliliği: İstenen değeri bulmak için hangi bilgiler yeterlidir?';
+        // [soru, bilgi 1, bilgi 2, sonuç, açıklama]. ONE: yalnız ilk bilgi yeterli. {1} ve {2} ekrandaki sıraya göre dolar.
+        const bank = [
+          [
+            'İki ürünün toplam fiyatı kaçtır?',
+            `Birinci fiyat, ikinci fiyatın ${x} katıdır.`,
+            `İkinci fiyat ${y * 10} TL’dir.`,
+            BOTH,
+            'Oran tek başına ölçek vermez. İkinci fiyat tek başına ilk fiyatı vermez. Birlikte iki fiyat da bulunur.',
+          ],
+          [
+            'Dikdörtgenin alanı kaçtır?',
+            `Çevresi ${2 * (x + y)} cm’dir.`,
+            `Bir kenarı ${x} cm’dir.`,
+            BOTH,
+            'Çevre iki kenarın toplamını verir; bir kenarla diğer kenar bulunur. Tek başına bir kenar veya çevre alanı belirlemez.',
+          ],
+          [
+            'Bir aracın yolculuk boyunca ortalama hızı kaçtır?',
+            `Yolculuk ${x * y * 10} km’dir.`,
+            `Yolculuk ${y} saat sürmüştür.`,
+            BOTH,
+            'Ortalama hız, yolun süreye bölümüdür; ikisi de gerekir.',
+          ],
+          [
+            'Bir çalışanın saatlik üretimi kaçtır?',
+            `${x} saatte ${x * y * 10} ürün üretir ve hızı sabittir.`,
+            `${y} gün çalışmıştır.`,
+            ONE,
+            '{1} bilgisi ürün/saat oranını doğrudan verir. {2} bilgisindeki gün sayısı, üretim miktarı olmadan yeterli değildir.',
+          ],
+          [
+            'Depoda kaç boş raf vardır?',
+            `Toplam ${x * 40} rafın %25’i boştur.`,
+            `Rafların ${y} tanesi onarımdadır.`,
+            ONE,
+            '{1} bilgisi hem toplamı hem boş oranını verir. {2} bilgisi boş raf sayısı hakkında bir şey söylemez.',
+          ],
+          [
+            'Faturanın son ödeme günü hangisidir?',
+            `Fatura ${x} Mart’ta kesilmiştir ve vadesi ${y} gündür.`,
+            `Fatura tutarı ${y * 100} TL’dir.`,
+            ONE,
+            '{1} bilgisi başlangıç gününü ve süreyi birlikte verir. {2} bilgisindeki tutar tarihi belirlemez.',
+          ],
+          [
+            'Bir ürünün ilk fiyatı kaçtır?',
+            'Fiyata %20 indirim uygulanmıştır.',
+            'İndirimli fiyat, ilk fiyatın %80’idir.',
+            NONE,
+            'İki bilgi aynı oranı ifade eder. Mutlak bir fiyat verilmediği için sonsuz sayıda ilk fiyat mümkündür.',
+          ],
+          [
+            'Ekipte kaç kadın çalışmaktadır?',
+            'Kadınların erkeklere oranı 3’e 2’dir.',
+            'Ekibin %40’ı erkektir.',
+            NONE,
+            'İki bilgi aynı oranı söyler. Ekipteki kişi sayısı bilinmeden kadın sayısı bulunamaz.',
+          ],
+          [
+            'Sipariş, söz verilen tarihten kaç gün sonra teslim edilmiştir?',
+            `Sipariş, verildikten ${x + y} gün sonra teslim edilmiştir.`,
+            `Siparişin taşınması ${y} gün sürmüştür.`,
+            NONE,
+            'Söz verilen tarih iki bilgide de yoktur; gecikme hesaplanamaz.',
+          ],
+          [
+            'Karenin alanı kaçtır?',
+            `Bir kenarı ${x} cm’dir.`,
+            `Çevresi ${4 * x} cm’dir.`,
+            EACH,
+            'Karede kenar da çevre de tek başına alanı verir: çevrenin dörtte biri kenardır.',
+          ],
+          [
+            'Bir ürünün KDV hariç fiyatı kaçtır? KDV oranı %20’dir.',
+            `KDV tutarı ${x * 20} TL’dir.`,
+            `KDV dahil fiyat ${x * 120} TL’dir.`,
+            EACH,
+            'Oran bilindiği için KDV tutarı da KDV dahil fiyat da tek başına aynı fiyata götürür.',
+          ],
+          [
+            'İki vardiyanın toplam üretimi kaçtır?',
+            `Vardiya başına ortalama üretim ${(x + y) * 10} adettir.`,
+            `Birinci vardiya ${x * 20}, ikinci vardiya ${y * 20} adet üretmiştir.`,
+            EACH,
+            'Vardiya sayısı belli olduğundan ortalama tek başına toplamı verir; iki üretimin toplamı da aynı sonucu verir.',
+          ],
         ];
-        let v = bank[variant];
+        // Bilgilerin yeri değişir; böylece “Yalnız I” ve “Yalnız II” ikisi de doğru cevap olabilir.
+        const swap = R(0, 1) === 1,
+          [ask, first, second, verdict, why] = bank[variant ?? R(0, bank.length - 1)],
+          v = {
+            ask,
+            s1: swap ? second : first,
+            s2: swap ? first : second,
+            a: verdict === ONE ? (swap ? 'Yalnız II yeterli.' : 'Yalnız I yeterli.') : verdict,
+            e: why.replaceAll('{1}', swap ? 'II' : 'I').replaceAll('{2}', swap ? 'I' : 'II'),
+          };
         visual = pass(`<b>${v.ask}</b><br><br>I. ${v.s1}<br>II. ${v.s2}`);
         answer = v.a;
         options = [
@@ -859,7 +973,10 @@
     if (!options) {
       let v = raw ?? Number(answer.replace(',', '.')),
         step = Math.max(1, Number.isInteger(v) ? Math.round(Math.abs(v) * 0.05) : round(Math.abs(v) * 0.05));
-      options = [v + step, v - step, v + 2 * step, v - 2 * step].map(num);
+      // Doğru değer eksi değilse şıklar da eksi olmaz: “-1 kayıt” okunmadan elenir.
+      const near = [v + step, v - step, v + 2 * step, v - 2 * step].filter(x => v < 0 || x >= 0);
+      for (let k = 3; near.length < 4; k++) near.push(v + k * step);
+      options = near.map(num);
     }
     options = shuffle([...new Set([answer, ...options.map(String)])]).slice(0, 6);
     if (!options.includes(answer)) {
@@ -1006,7 +1123,10 @@
     transform,
     rot,
     constrained,
+    uniqueMatrix,
+    uniqueMachine,
     totalTemplates: 39,
+    sufficiencyCount: 12,
     version: 2,
   };
 })(typeof window === 'undefined' ? globalThis : window);

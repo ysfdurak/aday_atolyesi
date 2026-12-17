@@ -113,10 +113,25 @@ data.sessions.forEach(x => {
     x.name =
       'Önceki sürüm · ' + (x.mode === 'exam' ? 'Sınav' : x.mode === 'speed' ? 'Hız turu' : 'Antrenman');
 });
+// Kayıt başka sekmede silindiyse (ör. “Sil ve çık”) bu sekme açık oturumu geri yazmaz, kapanırken de.
+let kept = !!localStorage.getItem('zp-data-v1'),
+  discarded = false;
+function wiped() {
+  if (kept && localStorage.getItem('zp-data-v1') === null) discarded = true;
+  return discarded;
+}
+window.addEventListener('storage', e => {
+  if (e.key !== null && !(e.key === 'zp-data-v1' && e.newValue === null)) return;
+  discarded = true;
+  session = null;
+  location.reload();
+});
 function save() {
+  if (wiped()) return;
   try {
     localStorage.setItem('zp-data-v1', JSON.stringify(data));
     localStorage.setItem('zp-session-v1', JSON.stringify(session));
+    kept = !!localStorage.getItem('zp-data-v1');
   } catch {
     toast('Cihaz depolaması dolu; bu oturumdaki ilerleme kaydedilemedi.');
   }
@@ -197,7 +212,7 @@ function exam(id) {
       'Hazırlığını gerçeğe yaklaştır.',
       'Aşamalı denemeyle başla. Sonuçlarını beceri, doğruluk ve süre açısından incele.'
     ) +
-    `<div class="toolbar"><a class="btn light" href="#report/demo">Örnek hazırlık raporu ↗</a><a class="btn ghost" href="#assessment">Ölçüm kapsamı ve geliştirmeler ↗</a><a class="btn ghost" href="#orientation">Yönerge ve alıştırmalar ↗</a><a class="btn ghost" href="#pilot">Pilot veri ve madde analizi ↗</a>${data.reports.length ? '<a class="btn ghost" href="#report/latest">Son raporumu aç →</a>' : ''}</div><div class="trainrow"><section class="panel"><h3>Sınavını seç</h3><label class="field">Hazırlık profili<select id="profile">${profiles.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}</select></label><div id="profileInfo"></div><div class="formgrid"><label class="field">Soru sayısı<input id="qcount" type="number" min="6" max="60" value="24"></label><label class="field">Süre (dakika)<input id="minutes" type="number" min="1" max="90" value="20"></label></div><label class="field" id="customcat">Alan<select id="examcat"><option value="all">Tüm alanlar · dengeli dağılım</option>${cats.map(c => `<option value="${c.id}">${c.name}</option>`).join('')}</select></label><label class="field" id="levelField">Soru güçlüğü<select id="examlevel"><option value="1">Orta</option><option value="2" selected>Zor</option><option value="3">İleri</option></select></label><button class="btn" id="beginExam">Sınavı başlat →</button></section><section class="panel"><span class="tag">BAŞLAMADAN ÖNCE</span><h3 style="margin-top:20px">Kendi stratejini bul.</h3><p class="subtle">Sınavda cevaplarını sonuna kadar değiştirebilir, soruları işaretleyip geri dönebilirsin. Açıklamalar sınav bittiğinde açılır.</p><p class="subtle">Süre dolduğunda sonuç otomatik kaydedilir. Yanlış cevaplar puan düşürmez. Boşlar toplam başarı oranına dahil edilir.</p><div class="note">Bunlar yetişkinler için bağımsız hazırlık formatlarıdır. Soru güçlüğü deneysel olarak kalibre edilmemiştir; bir işe alım testine eşdeğerlik iddiası yoktur.</div><p><a href="#sources" style="color:var(--green)">Profil kaynaklarını incele ↗</a></p></section></div>`;
+    `<div class="toolbar"><a class="btn light" href="#report/demo">Örnek hazırlık raporu ↗</a><a class="btn ghost" href="#assessment">Ölçüm kapsamı ve geliştirmeler ↗</a><a class="btn ghost" href="#orientation">Yönerge ve alıştırmalar ↗</a><a class="btn ghost" href="#pilot">Pilot veri ve madde analizi ↗</a>${data.reports.length ? '<a class="btn ghost" href="#report/latest">Son raporumu aç →</a>' : ''}</div><div class="trainrow"><section class="panel"><h3>Sınavını seç</h3><label class="field">Hazırlık profili<select id="profile">${profiles.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}</select></label><div id="profileInfo"></div><div class="formgrid"><label class="field">Soru sayısı (6–60)<input id="qcount" type="number" min="6" max="60" value="24"></label><label class="field">Süre (1–90 dakika)<input id="minutes" type="number" min="1" max="90" value="20"></label></div><label class="field" id="customcat">Alan<select id="examcat"><option value="all">Tüm alanlar · dengeli dağılım</option>${cats.map(c => `<option value="${c.id}">${c.name}</option>`).join('')}</select></label><label class="field" id="levelField">Soru güçlüğü<select id="examlevel"><option value="1">Orta</option><option value="2" selected>Zor</option><option value="3">İleri</option></select></label><p id="examError" role="alert" class="exam-error"></p><button class="btn" id="beginExam">Sınavı başlat →</button></section><section class="panel"><span class="tag">BAŞLAMADAN ÖNCE</span><h3 style="margin-top:20px">Kendi stratejini bul.</h3><p class="subtle">Sınavda cevaplarını sonuna kadar değiştirebilir, soruları işaretleyip geri dönebilirsin. Açıklamalar sınav bittiğinde açılır.</p><p class="subtle">Süre dolduğunda sonuç otomatik kaydedilir. Yanlış cevaplar puan düşürmez. Boşlar toplam başarı oranına dahil edilir.</p><div class="note">Bunlar yetişkinler için bağımsız hazırlık formatlarıdır. Soru güçlüğü deneysel olarak kalibre edilmemiştir; bir işe alım testine eşdeğerlik iddiası yoktur.</div><p><a href="#sources" style="color:var(--green)">Profil kaynaklarını incele ↗</a></p></section></div>`;
   $('#profile').onchange = profileInfo;
   $('#profile').value = profiles.some(p => p.id === id) ? id : 'graded';
   profileInfo();
@@ -269,7 +284,12 @@ function start(mode = 'learn', cat = 'all', type = null, level = 2, profile = nu
               'num-' + chosenType,
               Array.from({ length: Numeric.variantCount }, (_, i) => i)
             )
-          : null;
+          : ca === 'quant' && chosenType === 5
+            ? draw(
+                'quant-yeterlilik',
+                Array.from({ length: Engine.sufficiencyCount }, (_, i) => i)
+              )
+            : null;
     if (ca === 'num' && type === null && profile?.fixed === undefined) {
       let id = draw(
         'discovery-num',
@@ -354,9 +374,19 @@ function quiz() {
     i = s.index,
     q = s.questions[i],
     answer = s.responses[i],
+    // Yeniden çizim odağı sayfa başına düşürmesin: aynı sorudaki şık ya da gezinme düğmesi geri odaklanır.
+    focused = document.activeElement?.closest?.('#app button, .quizwrap button'),
+    focusKey = !focused
+      ? null
+      : focused.dataset.answer !== undefined
+        ? `[data-answer="${focused.dataset.answer}"]`
+        : focused.id
+          ? '#' + focused.id
+          : null,
     revealed = s.revealed.includes(i),
     c = cats.find(c => c.id === q.cat);
-  app.innerHTML = `<div class="quizwrap"><div class="quiztop"><a href="#home">← Genel bakış</a><span>${s.name}${s.mode === 'exam' ? '' : ' · ' + ['', 'Orta', 'Zor', 'İleri'][s.level]}</span><span class="clock" id="clock">${s.deadline ? fmt((s.deadline - Date.now()) / 1000) : 'Süresiz'}</span></div>${s.graded ? `<div class="coachPhaseNote"><b>${q.level}. aşama · ${['', 'Temel ilişkiler', 'Birleşik kurallar', 'Yoğun kısıtlar'][q.level]}</b><span>Sınavın tamamında geri dönebilir, işaretleyebilir ve cevap değiştirebilirsin.</span></div>` : s.discovery ? discoveryBanner(s, q) : s.coach ? coachBanner(s, q) : ''}<div class="progressline"><span style="width:${((i + 1) / s.questions.length) * 100}%"></span></div><section class="questionbox"><div style="display:flex;justify-content:space-between;gap:10px"><span class="tag" style="color:${c.color}">${c.name}</span><span class="subtle">${s.coach ? 'Oturumda ' + (i + 1) + '. soru' : i + 1 + ' / ' + s.questions.length} ${s.mode === 'speed' ? '· en çok 60' : ''}</span></div><h2>${q.q}</h2>${q.visual}${s.coach ? signalPanel(s, i, q, revealed) : ''}<div class="answers" ${s.coach && Coach.signalRequired(q) && !s.signals?.[i] ? 'hidden' : ''}>${q.options.map((a, j) => `<button class="answer ${answer === a ? 'selected' : ''} ${revealed ? (a === q.answer ? 'correct' : a === answer ? 'wrong' : '') : ''}" data-answer="${j}" ${revealed ? 'disabled' : ''}><span class="letter">${String.fromCharCode(65 + j)}</span><span>${a}</span></button>`).join('')}</div><div id="feedback" aria-live="polite">${revealed ? feedback(q, answer) : hintPanel(s, i, q)}</div>${s.mode === 'learn' && !revealed ? hintButton(s, i, q) : ''}<div class="quizactions" style="margin-top:22px">${s.mode === 'exam' ? `<button class="btn ghost" id="prev" ${i === 0 ? 'disabled' : ''}>← Önceki</button><button class="btn ghost" id="flag">${s.flags.includes(i) ? '★ İşaretlendi' : '☆ Sonra bak'}</button><button class="btn" id="next">${i === s.questions.length - 1 ? 'Sonuca git' : 'Sonraki →'}</button>` : s.mode === 'learn' ? `<button class="btn ghost stop" id="finish">Turu bitir</button><button class="btn" id="check" ${answer === undefined ? 'disabled' : ''} ${revealed ? 'style="display:none"' : ''}>Cevabı kontrol et</button>${revealed ? `<button class="btn" id="next">${s.coach ? 'Devam et →' : i === s.questions.length - 1 ? 'Sonuçları gör' : 'Sonraki soru →'}</button>` : ''}` : `<button class="btn ghost stop" id="finish">Turu bitir</button><small>Cevap seçince sıradaki soru açılır.</small>`}</div></section>${s.mode === 'exam' ? `<div class="navigator">${s.questions.map((q, j) => `<button data-jump="${j}" aria-label="${j + 1}. soru" class="${s.responses[j] !== undefined ? 'done' : ''} ${i === j ? 'current' : ''} ${s.flags.includes(j) ? 'flagged' : ''}">${j + 1}</button>`).join('')}</div><div style="margin-top:20px;text-align:right"><button class="btn ghost stop" id="finish">Sınavı bitir</button></div>` : ''}</div>`;
+  app.innerHTML = `<div class="quizwrap"><div class="quiztop"><a href="#home">← Genel bakış</a><span>${s.name}${s.mode === 'exam' ? '' : ' · ' + ['', 'Orta', 'Zor', 'İleri'][s.level]}</span><span class="clock" id="clock">${s.deadline ? fmt((s.deadline - Date.now()) / 1000) : 'Süresiz'}</span></div>${s.graded ? `<div class="coachPhaseNote"><b>${q.level}. aşama · ${['', 'Temel ilişkiler', 'Birleşik kurallar', 'Yoğun kısıtlar'][q.level]}</b><span>Sınavın tamamında geri dönebilir, işaretleyebilir ve cevap değiştirebilirsin.</span></div>` : s.discovery ? discoveryBanner(s, q) : s.coach ? coachBanner(s, q) : ''}<div class="progressline"><span style="width:${((i + 1) / s.questions.length) * 100}%"></span></div><section class="questionbox"><div style="display:flex;justify-content:space-between;gap:10px"><span class="tag" style="color:${c.color}">${c.name}</span><span class="subtle">${s.coach ? 'Oturumda ' + (i + 1) + '. soru' : i + 1 + ' / ' + s.questions.length} ${s.mode === 'speed' ? '· en çok 60' : ''}</span></div><h2>${q.q}</h2>${q.visual}${s.coach ? signalPanel(s, i, q, revealed) : ''}<div class="answers" ${s.coach && Coach.signalRequired(q) && !s.signals?.[i] ? 'hidden' : ''}>${q.options.map((a, j) => `<button class="answer ${answer === a ? 'selected' : ''} ${revealed ? (a === q.answer ? 'correct' : a === answer ? 'wrong' : '') : ''}" data-answer="${j}" aria-pressed="${answer === a}" ${revealed ? 'disabled' : ''}><span class="letter">${String.fromCharCode(65 + j)}</span><span>${a}</span></button>`).join('')}</div><div id="feedback" aria-live="polite">${revealed ? feedback(q, answer) : hintPanel(s, i, q)}</div>${s.mode === 'learn' && !revealed ? hintButton(s, i, q) : ''}<div class="quizactions" style="margin-top:22px">${s.mode === 'exam' ? `<button class="btn ghost" id="prev" ${i === 0 ? 'disabled' : ''}>← Önceki</button><button class="btn ghost" id="flag">${s.flags.includes(i) ? '★ İşaretlendi' : '☆ Sonra bak'}</button><button class="btn" id="next">${i === s.questions.length - 1 ? 'Sonuca git' : 'Sonraki →'}</button>` : s.mode === 'learn' ? `<button class="btn ghost stop" id="finish">Turu bitir</button><button class="btn" id="check" ${answer === undefined ? 'disabled' : ''} ${revealed ? 'style="display:none"' : ''}>Cevabı kontrol et</button>${revealed ? `<button class="btn" id="next">${s.coach ? 'Devam et →' : i === s.questions.length - 1 ? 'Sonuçları gör' : 'Sonraki soru →'}</button>` : ''}` : `<button class="btn ghost stop" id="finish">Turu bitir</button><small>Cevap seçince sıradaki soru açılır.</small>`}</div></section>${s.mode === 'exam' ? `<div class="navigator">${s.questions.map((q, j) => `<button data-jump="${j}" aria-label="${j + 1}. soru" class="${s.responses[j] !== undefined ? 'done' : ''} ${i === j ? 'current' : ''} ${s.flags.includes(j) ? 'flagged' : ''}">${j + 1}</button>`).join('')}</div><div style="margin-top:20px;text-align:right"><button class="btn ghost stop" id="finish">Sınavı bitir</button></div>` : ''}</div>`;
+  if (focusKey) app.querySelector(focusKey + ':not([disabled])')?.focus({ preventScroll: true });
   startTimer();
 }
 function feedback(q, a) {
@@ -409,7 +439,7 @@ function finish(auto = false) {
       ? Assessment.analyze(rows, {
           name: s.name,
           graded: s.graded,
-          elapsed: Math.round((Date.now() - s.started) / 1000),
+          elapsed: elapsedSeconds(s),
           budget: s.budgetSeconds,
           visited: s.visited,
           changes: s.changes,
@@ -470,7 +500,7 @@ function finish(auto = false) {
     mode: s.mode,
     rows,
     at: Date.now(),
-    elapsed: Math.round((Date.now() - s.started) / 1000),
+    elapsed: elapsedSeconds(s),
     right: right.length,
     coachSummary: s.coachSummary,
     total: s.mode === 'speed' ? answered.length : s.mode === 'learn' ? answered.length : s.questions.length,
@@ -485,6 +515,7 @@ function finish(auto = false) {
     at: result.at,
     right: result.right,
     total: result.total,
+    answered: result.answered,
     elapsed: result.elapsed,
   });
   data.sessions = data.sessions.slice(-100);
@@ -493,6 +524,11 @@ function finish(auto = false) {
   save();
   location.hash = 'result';
   render();
+}
+// Sekme kapalıyken süre dolduysa açılıştaki gecikme sınav süresine eklenmez.
+function elapsedSeconds(s) {
+  const end = s.deadline ? Math.min(Date.now(), s.deadline) : Date.now();
+  return Math.round((end - s.started) / 1000);
 }
 function result() {
   if (!lastResult) {
@@ -957,7 +993,14 @@ function pilotPage() {
       return;
     }
     try {
-      let runs = Pilot.validate(JSON.parse(await file.text()));
+      const text = await file.text();
+      let parsed;
+      try {
+        parsed = JSON.parse(text);
+      } catch {
+        throw Error('Dosya okunamadı ya da yarım kalmış.');
+      }
+      let runs = Pilot.validate(parsed);
       Pilot.add(state, runs);
       save();
       toast(runs.length + ' oturum içe aktarıldı.');
@@ -1146,6 +1189,7 @@ function render() {
     ({
       mistakes: () =>
         ErrorNotebook.view(data, app, () => {
+          if (wiped()) return false;
           try {
             localStorage.setItem('zp-data-v1', JSON.stringify(data));
             return true;
@@ -1224,8 +1268,23 @@ app.addEventListener('click', e => {
   if (el.id === 'beginExam') {
     let p = { ...profiles.find(x => x.id === $('#profile').value) };
     if (p.id === 'custom') {
-      p.count = Math.max(6, Math.min(60, Number($('#qcount').value) || 24));
-      p.minutes = Math.max(1, Math.min(90, Number($('#minutes').value) || 20));
+      const count = Number($('#qcount').value),
+        minutes = Number($('#minutes').value),
+        bad = [
+          [$('#qcount'), Number.isInteger(count) && count >= 6 && count <= 60],
+          [$('#minutes'), Number.isInteger(minutes) && minutes >= 1 && minutes <= 90],
+        ];
+      bad.forEach(([field, ok]) => field.setAttribute('aria-invalid', String(!ok)));
+      const first = bad.find(([, ok]) => !ok);
+      $('#examError').textContent = first
+        ? 'Soru sayısı 6–60, süre 1–90 dakika arasında tam sayı olmalı. Sınav başlatılmadı.'
+        : '';
+      if (first) {
+        first[0].focus();
+        return;
+      }
+      p.count = count;
+      p.minutes = minutes;
       p.level = Number($('#examlevel').value);
       if ($('#examcat').value !== 'all') p.pattern = [$('#examcat').value];
     }
@@ -1363,14 +1422,24 @@ app.addEventListener('click', e => {
   }
   if (el.id === 'finish') finish();
 });
+// Sayfayı kaydırırken odaktaki sayı alanı fark edilmeden değişmesin.
+document.addEventListener(
+  'wheel',
+  () => document.activeElement?.type === 'number' && document.activeElement.blur(),
+  { passive: true }
+);
 document.addEventListener('keydown', e => {
-  if (location.hash !== '#quiz' || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  const on = document.activeElement;
+  if (location.hash !== '#quiz' || /INPUT|SELECT|TEXTAREA/.test(on.tagName)) return;
   let n = Number(e.key);
   if (n >= 1 && n <= 6) {
     let b = app.querySelector(`[data-answer="${n - 1}"]`);
     if (b && !b.disabled) b.click();
   }
-  if (e.key === 'Enter') ($('#check:not([style])') || $('#next'))?.click();
+  // Enter odaktaki düğmeyi çalıştırır. Yalnız boş alanda ya da zaten seçili şıkta ilerletir.
+  if (e.key !== 'Enter' || (on.matches('button, a, summary') && !on.matches('.answer.selected'))) return;
+  e.preventDefault();
+  ($('#check:not([style])') || $('#next'))?.click();
 });
 document.addEventListener('visibilitychange', () => {
   if (session) {

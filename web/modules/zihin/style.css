@@ -1489,8 +1489,11 @@ details a {
     min-width: 33px;
     font-size: 15px;
   }
-  nav a {
-    min-width: 48px;
+  .sidebar nav a {
+    min-width: 0;
+    flex: 1 1 0;
+    padding: 7px 1px;
+    text-align: center;
   }
   nav a span {
     font-size: 7.5px;
@@ -1843,4 +1846,11 @@ details a {
 }
 #error-selection {
   max-width: 100%;
+}
+
+.exam-error {
+  color: #a33a22;
+}
+.exam-error:empty {
+  display: none;
 }

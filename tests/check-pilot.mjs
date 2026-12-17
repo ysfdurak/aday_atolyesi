@@ -72,9 +72,9 @@ const blank = {
     'aa-state-v1': JSON.stringify({ schema: 1, examples: [], checks: {}, cv: { text: 'PRIVATE CV' } }),
   },
 };
-r = await request('a', 'save', { revision: 0, payload: blank }, 'PUT');
+r = await request('a', 'save', { revision: 0, userId: 'a', payload: blank }, 'PUT');
 assert.equal(r.status, 200);
-assert.equal((await request('a', 'save', { revision: 0, payload: blank }, 'PUT')).status, 409);
+assert.equal((await request('a', 'save', { revision: 0, userId: 'a', payload: blank }, 'PUT')).status, 409);
 assert.equal((await (await request('b', 'save')).json()).payload, null);
 assert.deepEqual(
   JSON.parse((await (await request('a', 'save')).json()).payload.values['aa-state-v1']).cv,

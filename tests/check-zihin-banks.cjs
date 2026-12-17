@@ -32,15 +32,19 @@ for (let t = 0; t < 6; t++)
       assert(q.options.length >= 3);
       templates.add(q.templateId);
       if (p.kind === 'verbal-policy') {
-        let result =
-          p.mode === 0
-            ? (p.age <= p.limit || !!p.risk) && !!p.approval
-            : p.mode === 1
-              ? !!p.complete && !!p.approval && !p.blocked
-              : p.mode === 2
-                ? (!!p.risk || !!p.complete) && !p.blocked
-                : ((!!p.risk && !!p.approval) || !!p.complete) && !p.blocked;
-        assert.equal(q.answer, result ? 'Doğru' : 'Yanlış');
+        const solve = x =>
+          x.mode === 0
+            ? (x.age <= x.limit || !!x.risk) && !!x.approval
+            : x.mode === 1
+              ? !!x.complete && !!x.approval && !x.blocked
+              : x.mode === 2
+                ? (!!x.risk || !!x.complete) && !x.blocked
+                : ((!!x.risk && !!x.approval) || !!x.complete) && !x.blocked;
+        const results = new Set(
+          (p.unknown ? [0, 1] : [0]).map(v => solve(p.unknown ? { ...p, [p.unknown]: v } : p))
+        );
+        assert.equal(q.answer, results.size > 1 ? 'Belirlenemez' : results.has(true) ? 'Doğru' : 'Yanlış');
+        assert.equal(q.visual.includes('bilgi yok'), !!p.unknown);
       }
       if (p.kind === 'verbal-models') {
         let worlds = Array.from({ length: 255 }, (_, i) => i + 1).filter(w =>

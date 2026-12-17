@@ -1,13 +1,13 @@
 # Doğrulama kaydı
 
 <!-- otomatik:başla (scripts/verification-report.mjs üretir; elle düzenleme) -->
-## Otomatik doğrulama: 0.24.2
+## Otomatik doğrulama: 0.25.0
 
-Sürüm **0.24.2** · commit `f0d0f99` (+ gönderilmemiş değişiklikler) · 15 Aralık 2026 · Node 22.23.5
+Sürüm **0.25.0** · commit `acc90ff` (+ gönderilmemiş değişiklikler) · 17 Aralık 2026 · Node 22.23.5
 
 | Kontrol | Sonuç |
 | --- | --- |
-| Node kontrol paketi (`npm test`) | ✅ 42 kontrol betiği geçti |
+| Node kontrol paketi (`npm test`) | ✅ 47 kontrol betiği geçti |
 | Lint (`npm run lint -- --max-warnings=0`) | ✅ 0 hata, 0 uyarı |
 | Office paketleri (`python3 tests/check-office-packs.py`) | ✅ geçti |
 

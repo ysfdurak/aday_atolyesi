@@ -23,6 +23,15 @@ jobs:
       - run: npm test
       - run: python tests/check-office-packs.py
       - run: npm run build
+      - name: Ekran testleri (kaydedilen sıra, hesap kaydı koruması, geçersiz giriş, taslak, telefon düzeni)
+        run: |
+          pip install 'playwright==1.*'
+          python -m playwright install --with-deps chromium
+          ADAY_DEMO_PORT=5190 npm run demo > ekran.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs -o /dev/null http://127.0.0.1:5190/workspace.html && break; sleep 1; done
+          python tests/ekran/ekran_testleri.py --adres http://127.0.0.1:5190/ --ayar tests/ekran/ekran.json
+      - if: failure()
+        run: tail -n 40 ekran.log || true
   docker:
     # Kurulum kiti Yol B: imaj kaynak koddan derlenir ve AĞSIZ, salt okunur başlatılarak denenir (kurulum/duman-testi.sh).
     runs-on: ubuntu-24.04

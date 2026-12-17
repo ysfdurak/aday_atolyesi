@@ -99,6 +99,13 @@
       ? [...ds].sort((a, b) => a.correct / a.total - b.correct / b.total)[0].id
       : roles[p?.role]?.focus || 'num';
   }
+  // Hiç yanıtlanmadan bitirilen deneme başlangıç denemesi sayılmaz (eski kayıtlarda yanıt sayısı yoktur).
+  const examTaken = s => (s.z.sessions || []).some(x => x.mode === 'exam' && x.answered !== 0);
+  /** Bir kez yapılan iş önceki bir günde işaretlendiyse bugünün planına yeniden girmez. Eski kayıtlarda değer true'dur. */
+  const doneBefore = (state, prefix, date) =>
+    Object.entries(state.checks || {}).some(
+      ([id, v]) => id.startsWith(prefix) && v && v !== date && (v === true ? id !== prefix + date : v < date)
+    );
   function tasks(state, s, date = today()) {
     const p = state.profile;
     if (!p) return [];
@@ -106,7 +113,7 @@
       lead = roles[p.role].lead || p.people,
       cat = focus(s, p),
       tasks = [];
-    if (!(s.z.sessions || []).some(x => x.mode === 'exam') && p.minutes < 40 && !state.checks.orientation)
+    if (!examTaken(s) && p.minutes < 40 && (!state.checks.orientation || state.checks.orientation === date))
       tasks.push({
         id: 'orientation',
         title: 'Sınav yönergesini ve örnekleri incele',
@@ -115,7 +122,7 @@
         minutes: 10,
         done: false,
       });
-    else if (!(s.z.sessions || []).some(x => x.mode === 'exam') && p.minutes >= 40)
+    else if (!examTaken(s) && p.minutes >= 40 && !doneBefore(state, 'baseline', date))
       tasks.push({
         id: 'baseline',
         title: 'Başlangıç denemeni çöz',
@@ -128,14 +135,14 @@
       tasks.push({
         id: 'practice-' + date,
         title: names[cat] + ' çalış',
-        detail: s.report
+        detail: s.report?.domains?.some(d => d.answered >= 3)
           ? 'Son denemede yeterli yanıt bulunan alanlar arasındaki daha düşük doğru/toplam oranına göre.'
           : 'Hedef rolüne göre başlangıç önerisi; henüz bir zayıflık tespiti değil.',
         href: '/modules/zihin/index.html#train/' + cat,
         minutes: 15,
         done: (s.z.answers || []).filter(a => a.cat === cat && today(new Date(a.at)) === date).length >= 6,
       });
-    if (!s.m.complete)
+    if (!s.m.complete && !doneBefore(state, 'preferences', date))
       tasks.push({
         id: 'preferences',
         title: 'Çalışma tercihlerini keşfet',
@@ -154,7 +161,7 @@
         minutes: 15,
         done: state.examples.some(e => e.date === date && e.situation && e.action && e.result),
       });
-    if (lead)
+    if (lead && !doneBefore(state, 'role-', date))
       tasks.push({
         id: 'role-' + date,
         title: 'Liderlik kararlarını çalış',
@@ -221,6 +228,70 @@
     'rol-atolyesi-v1',
     'rol-atolyesi-profile-events-v1',
   ];
+  // Hesaba hiç gönderilmeyen kayıt: Mizaç ekranı "sunucuya gönderilmez" der. CV metni de ayrıca boşaltılır.
+  const deviceOnly = ['mizac-v2'];
+  const filled = v =>
+    Array.isArray(v)
+      ? v.length > 0
+      : v && typeof v === 'object'
+        ? Object.values(v).some(filled)
+        : typeof v === 'string'
+          ? !!v.trim()
+          : v === true;
+  const keyed = v => !!v && typeof v === 'object' && Object.keys(v).length > 0;
+  /** Kayıtta kaybedilecek bir çalışma var mı? Yalnız açılmış ekranların boş kayıtları çalışma sayılmaz.
+   *  Sunucudaki server/save-guard.mjs aynı kuralı uygular (tests/check-save-guard.mjs ikisini karşılaştırır). */
+  function hasWork(values) {
+    const get = k => {
+      try {
+        return JSON.parse(values?.[k] ?? 'null') || {};
+      } catch {
+        return { okunamadi: true };
+      }
+    };
+    const st = get(KEY),
+      z = get('zp-data-v1'),
+      s = get('zp-session-v1'),
+      m = get('mizac-v2'),
+      r = get('rol-atolyesi-v1');
+    return (
+      [
+        st.profile,
+        st.examples,
+        st.checks,
+        st.assessments,
+        st.drafts,
+        st.fileEvidence,
+        st.rehearsal,
+        st.growth,
+        st.cv,
+        z.answers,
+        z.sessions,
+        z.reports,
+        z.errorReviews,
+        s.questions,
+      ].some(filled) ||
+      [m.answers, m.scenarios, m.motives, m.preferenceEvidence, r.answers, r.reasoning].some(keyed) ||
+      [st, z, s, m, r].some(x => x.okunamadi === true)
+    );
+  }
+  const when = v => {
+    const d = new Date(v);
+    return v && Number.isFinite(d.getTime())
+      ? d.toLocaleString('tr-TR', {
+          timeZone: 'Europe/Istanbul',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+        })
+      : 'Tarih yok';
+  };
+  const day = v =>
+    /^\d{4}-\d{2}-\d{2}$/.test(String(v)) ? String(v).split('-').reverse().join('.') : when(v).slice(0, 10);
+  const records = storage =>
+    Object.fromEntries(keys.filter(k => storage.getItem(k) !== null).map(k => [k, storage.getItem(k)]));
   function validateBackup(b) {
     if (
       !b ||
@@ -510,9 +581,16 @@
     snapshot,
     focus,
     tasks,
+    examTaken,
+    doneBefore,
     validProfile,
     keys,
     validateBackup,
+    deviceOnly,
+    hasWork,
+    records,
+    when,
+    day,
   };
   if (typeof module !== 'undefined') module.exports = root.AA;
 })(typeof window === 'undefined' ? globalThis : window);

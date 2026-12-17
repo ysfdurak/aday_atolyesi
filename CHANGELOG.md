@@ -1,5 +1,19 @@
 # Sürüm geçmişi
 
+## 0.25.0 · 17 Aralık 2026
+
+Çok gözlü tarama düzeltmeleri.
+
+- **Hesap kaydı korunur:** Elle kayıt da artık hesaptaki yeni kaydı sormadan ezmez. Boş cihaz dolu hesabın yerine geçemez; sunucu da bunu reddeder. Cihazdaki çalışmanın sahibi bilinmiyorsa (girişsiz ya da eski sürümde yapılmışsa) hiçbir şey kendiliğinden gönderilmez, sorulur; otomatik kayıt onayı hesaba bağlıdır. Eski sürümde açılmış otomatik kayıt bu yüzden bir kez kapanır ve yeniden açman istenir. Yanıtı kaybolan kendi kaydın başka cihazın sanılmaz. Ana sayfa, yeni cihazda hesapta kayıt olduğunu söyler.
+- **Ortak bilgisayar:** Çıkışta cihazdaki çalışmanın kalıp kalmayacağı sorulur. Başka hesapla yapılmış çalışma girişli hesaba gönderilmez. Silinen kayıt, açık kalmış atölye sekmesinden geri yazılmaz.
+- **Mizaç yanıtları hesaba gönderilmez:** Ekrandaki söz böyleydi, kayıt ise gönderiyordu. Başka cihaza taşımak için cihaz yedeği kullanılır.
+- **Rol Atölyesi:** Sıralama sorusunda kaydedilen sıra ekranda görülen sıradır; oklar yalnız taslağı değiştirir, taslak soru değişince ve yenileyince durur.
+- **Zihin Parkuru:** Görsel sorularda iki doğru cevap üretilmez. Politika sorularında "Belirlenemez" gerçekten çıkar, veri yeterliliği 4 yerine 12 kalıptan gelir, sözel sorularda en uzun şık artık hep doğru değildir, kayıt sayısında eksi şık yoktur. Özel sınavın sınırları yazar ve sessizce değiştirilmez. Enter odaktaki düğmeyi çalıştırır.
+- **Plan:** Yapılan iş ertesi gün yinelenmez, başlangıç tarihi plana yansır, hedef tarihi geçince yeni tarih istenir, son iki gün deneyim örneği ve mülakat dosyası öne geçer, boş bırakılan deneme başlangıç denemesi sayılmaz.
+- **Kör değerlendirme:** İndirilen kopyada dosya özellikleri (yazar, başlık, konu, açıklama, anahtar sözcük) ve yorum yazarları silinir; sınırı yönetici ekranında yazar.
+- **Diğer:** Gelişim raporu en düşük ölçütleri öne alır, öz inceleme ve İK ölçeği aynı sözcükleri kullanır, saatler Türkiye saatidir, düzey süzgecine "Temel" geldi, telefonda seçili sekme ve "Kim görür?" bilgisi görünür.
+- **Testler:** Ekran testleri her PR'da, hoyrat kullanıcı testi her hafta koşar (`tests/ekran`).
+
 ## 0.24.2 · 15 Aralık 2026
 
 - **Güvenlik: Next.js 16.5.1 → 16.5.2** (`next`, `eslint-config-next`): 15 Aralık 2026 güvenlik yaması. Next.js ön duyurusunda sekiz yüksek, bir orta ve bir düşük önemli açık bildirilmişti ([ön duyuru](https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026)). Uygulama kodunda değişiklik gerekmedi. Kendi sunucusunda Docker ile kuranlar imajı yeniden derlemeli ya da yeni imajı çekmeli.

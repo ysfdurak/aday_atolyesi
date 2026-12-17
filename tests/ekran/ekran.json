@@ -359,7 +359,7 @@
     "ad": "Cihaz yedeği",
     "sayfa": "workspace.html#settings",
     "adimlar": [],
-    "sec": "#restore",
+    "sec": "label:has(#restore)",
     "kabul": "json"
    }
   ]

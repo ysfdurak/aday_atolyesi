@@ -1031,3 +1031,7 @@ h2.paper-title {
   font-size: 20px;
   letter-spacing: 0;
 }
+
+input[type='file'] {
+  max-width: 100%;
+}

@@ -94,7 +94,7 @@ function shell(body) {
     .map(([id, label]) => `<a href="#${id}" ${current === id ? 'aria-current="page"' : ''}>${label}</a>`)
     .join('')}</nav>`;
 }
-const AA_VERSION = '0.24.2';
+const AA_VERSION = '0.25.0';
 function home() {
   return WorkspaceUX.home(state, AA.snapshot(localStorage));
 }
@@ -492,7 +492,12 @@ async function restore(e) {
     const file = e.target.files[0];
     if (!file) return;
     if (file.size > 16000000) throw Error('Yedek 16 MB sınırını aşıyor.');
-    const payload = JSON.parse(await file.text());
+    let payload;
+    try {
+      payload = JSON.parse(await file.text());
+    } catch {
+      throw Error('Dosya okunamadı ya da yarım kalmış. Uygulamadan indirdiğin yedeği seç.');
+    }
     await Promise.all([CaseContent.load(), ResponseContent.load()]);
     const values = AA.validateBackup(payload);
     if (

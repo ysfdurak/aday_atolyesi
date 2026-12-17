@@ -2265,7 +2265,7 @@ html[data-olcum] .feedback-link {
     overflow-wrap: anywhere;
   }
   .stack-table td::before {
-    content: attr(data-label) ': ';
+    content: attr(data-label) ' ';
     font-weight: 700;
   }
 }

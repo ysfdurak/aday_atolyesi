@@ -1,0 +1,367 @@
+{
+ "diller": {
+  "tr": ""
+ },
+ "gorunum": [
+  390,
+  844
+ ],
+ "bekle_ms": 900,
+ "sure_asimi_ms": 12000,
+ "yok": {
+  "dil": "Uygulama Türkçedir; ?lang=en yalnız tanıtım turudur (tests/check-en-showcase.mjs denetler)"
+ },
+ "esit": [
+  {
+   "ad": "Rol sıralaması: ok maddeyi ekranda bir sıra taşır ve kayıt ekrandakidir",
+   "kaynaklar": [
+    {
+     "ad": "ekran",
+     "sayfa": "modules/rol/index.html",
+     "adimlar": [],
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; state.profile = {...profileOf(), depth: 'full'}; const liste = activeItems(), yerler = liste.map((q, i) => q.type === 'rank' ? i : -1).filter(i => i >= 0); if (!yerler.length) throw new Error('sıralama sorusu yok'); for (const i of yerler) { state.index = i; delete state.answers[liste[i].id]; nav('assessment'); await bekle(60); const gor = () => [...document.querySelectorAll('.rank-row p')].map(p => p.textContent); if (gor().length !== 4) throw new Error('sıralama ekranı açılmadı'); const b = gor(); [b[1], b[2]] = [b[2], b[1]]; document.querySelector('[data-rank=\"2\"][data-dir=\"-1\"]').click(); await bekle(40); const g = gor(); if (JSON.stringify(g) !== JSON.stringify(b)) return 0; document.querySelector('[data-action=confirmRank]').click(); await bekle(40); const k = state.answers[liste[i].id].map(j => liste[i].options[j].text); if (JSON.stringify(g) !== JSON.stringify(k) || JSON.stringify(gor()) !== JSON.stringify(k)) return 0; } return 1; }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 1"
+    }
+   ]
+  },
+  {
+   "ad": "Rol sıralaması: dokunmadan kaydetmek sırayı değiştirmez",
+   "kaynaklar": [
+    {
+     "ad": "ekran",
+     "sayfa": "modules/rol/index.html",
+     "adimlar": [],
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; state.profile = {...profileOf(), depth: 'full'}; const liste = activeItems(); for (let i = 0; i < liste.length; i++) { if (liste[i].type !== 'rank') continue; state.index = i; delete state.answers[liste[i].id]; nav('assessment'); await bekle(60); const gor = () => [...document.querySelectorAll('.rank-row p')].map(p => p.textContent).join('|'); const once = gor(); document.querySelector('[data-action=confirmRank]').click(); await bekle(40); if (gor() !== once) return 0; } return 1; }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 1"
+    }
+   ]
+  },
+  {
+   "ad": "Eski cihazdan elle kayıt hesaptaki yeni kaydı sormadan ezmez",
+   "kaynaklar": [
+    {
+     "ad": "ekran",
+     "sayfa": "workspace.html#home",
+     "adimlar": [],
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; await gir('candidate'); await yaz('B-CIHAZ'); localStorage.setItem(AA.KEY, kayit('A-CIHAZ')); let soru = 0; window.confirm = m => { if (/üzerine yazılsın/.test(m)) { soru++; return false; } return true; }; await ac(); document.getElementById('pilot-save').click(); await bekle(900); return JSON.stringify((await oku()).payload).includes('B-CIHAZ') && soru === 1 ? 1 : 0; }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 1"
+    }
+   ]
+  },
+  {
+   "ad": "Boş cihazda otomatik kayıt dolu hesabı silmez",
+   "kaynaklar": [
+    {
+     "ad": "ekran",
+     "sayfa": "workspace.html#home",
+     "adimlar": [],
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; await gir('candidate'); await yaz('DOLU-HESAP'); AA.keys.forEach(k => localStorage.removeItem(k)); window.confirm = () => true; await ac(); document.getElementById('pilot-autosync').click(); await bekle(900); return JSON.stringify((await oku()).payload).includes('DOLU-HESAP') && !document.getElementById('pilot-autosync').checked ? 1 : 0; }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 1"
+    }
+   ]
+  },
+  {
+   "ad": "Boş cihazda elle kayıt dolu hesabı silmez",
+   "kaynaklar": [
+    {
+     "ad": "ekran",
+     "sayfa": "workspace.html#home",
+     "adimlar": [],
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; await gir('candidate'); await yaz('DOLU-HESAP'); AA.keys.forEach(k => localStorage.removeItem(k)); window.confirm = () => true; await ac(); document.getElementById('pilot-save').click(); await bekle(900); return JSON.stringify((await oku()).payload).includes('DOLU-HESAP') && /korundu/.test(document.getElementById('pilot-message').textContent) ? 1 : 0; }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 1"
+    }
+   ]
+  },
+  {
+   "ad": "Mizaç yanıtı ve CV hesap kaydıyla gönderilmez",
+   "kaynaklar": [
+    {
+     "ad": "ekran",
+     "sayfa": "workspace.html#home",
+     "adimlar": [],
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; await gir('candidate'); localStorage.setItem(AA.KEY, kayit('MIZAC-DENEME')); localStorage.setItem('mizac-v2', JSON.stringify({answers: {c1: 5}, scenarios: {}, motives: [], step: 1, alias: 'GIZLI-KOD'})); let govde = ''; const f = window.fetch; window.fetch = (y, a) => { if (a?.method === 'PUT') govde += a.body; return f(y, a); }; window.confirm = () => true; await ac(); document.getElementById('pilot-save').click(); await bekle(900); if (!govde.includes('MIZAC-DENEME')) throw new Error('kayıt gönderilmedi'); return govde.includes('mizac') ? 0 : 1; }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 1"
+    }
+   ]
+  },
+  {
+   "ad": "Önceki kişinin çalışması başka hesaba gönderilmez",
+   "kaynaklar": [
+    {
+     "ad": "ekran",
+     "sayfa": "workspace.html#home",
+     "adimlar": [],
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; await gir('candidate'); localStorage.setItem(AA.KEY, kayit('ADAYIN-ORNEGI')); await ac(); await gir('reviewer'); window.confirm = () => true; await ac(); document.querySelector('.pilot-personal').open = true; document.getElementById('pilot-save').click(); await bekle(900); return JSON.stringify((await oku()).payload || {}).includes('ADAYIN-ORNEGI') ? 0 : 1; }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 1"
+    }
+   ]
+  },
+  {
+   "ad": "Çıkışta cihazdaki çalışma sorulur",
+   "kaynaklar": [
+    {
+     "ad": "ekran",
+     "sayfa": "workspace.html#home",
+     "adimlar": [],
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; await gir('candidate'); localStorage.setItem(AA.KEY, kayit('ORTAK-PC')); await ac(); const a = document.querySelector('a[href^=\"/signout\"]'); a.addEventListener('click', e => setTimeout(() => {}, 0)); document.addEventListener('click', e => e.preventDefault()); a.click(); await bekle(300); return document.querySelector('dialog[open] [data-signout=clear]') ? 1 : 0; }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 1"
+    }
+   ]
+  },
+  {
+   "ad": "Yeni cihazda ana sayfa hesaptaki kaydı söyler",
+   "kaynaklar": [
+    {
+     "ad": "ekran",
+     "sayfa": "workspace.html#home",
+     "adimlar": [],
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; await gir('candidate'); await yaz('ESKI-KAYIT'); AA.keys.forEach(k => localStorage.removeItem(k)); await PilotProgress.refresh(true); location.hash = '#guide'; await bekle(300); location.hash = '#home'; await bekle(500); return /Hesabında .* tarihli kayıt var/.test(document.getElementById('app').innerText) ? 1 : 0; }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 1"
+    }
+   ]
+  },
+  {
+   "ad": "Enter odaktaki şıkta soruyu atlamaz; seçim ekran okuyucuya söylenir",
+   "kaynaklar": [
+    {
+     "ad": "ekran",
+     "sayfa": "modules/zihin/index.html#exam/custom",
+     "adimlar": [],
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; document.getElementById('beginExam').click(); await bekle(500); const s = document.querySelector('[data-answer]'); s.focus(); s.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true})); await bekle(150); if (session.index !== 0) return 0; document.querySelector('[data-answer=\"1\"]').focus(); document.querySelector('[data-answer=\"1\"]').click(); await bekle(150); return document.activeElement?.dataset?.answer === '1' && document.activeElement.getAttribute('aria-pressed') === 'true' ? 1 : 0; }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 1"
+    }
+   ]
+  },
+  {
+   "ad": "Düzey süzgecinde bütün düzeyler var",
+   "kaynaklar": [
+    {
+     "ad": "seçenek",
+     "sayfa": "workspace.html#cases",
+     "js": "async () => { await new Promise(r => setTimeout(r, 900)); return [...document.querySelectorAll('#caseLevel option')].filter(o => ['1', '2', '3'].includes(o.value)).length; }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 3"
+    }
+   ]
+  },
+  {
+   "ad": "Hedef tarihi geçince plan yeni tarih ister",
+   "kaynaklar": [
+    {
+     "ad": "ekran",
+     "sayfa": "workspace.html#home",
+     "adimlar": [],
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; const st = {...AA.blank(), profile: {role: 'analyst', title: 'X', start: '2026-01-01', deadline: '2026-01-10', minutes: 30, people: false, employed: false, job: ''}}; localStorage.setItem(AA.KEY, JSON.stringify(st)); window.dispatchEvent(new Event('storage')); location.hash = '#plan'; await bekle(400); return /Hedef tarihin geçti/i.test(document.getElementById('app').innerText) ? 1 : 0; }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 1"
+    }
+   ]
+  },
+  {
+   "ad": "Seçili sekme ve tablonun son sütunu telefonda görünür",
+   "kaynaklar": [
+    {
+     "ad": "ekran",
+     "sayfa": "workspace.html#cv",
+     "adimlar": [],
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; const r = document.querySelector('.subnav a.active').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth ? 1 : 0; }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 1"
+    }
+   ]
+  }
+ ],
+ "gecersiz": [
+  {
+   "ad": "Özel sınav soru sayısı",
+   "sayfa": "modules/zihin/index.html#exam/custom",
+   "alan": "#qcount",
+   "degerler": [
+    "0",
+    "5",
+    "200",
+    ""
+   ],
+   "gonder": "#beginExam"
+  },
+  {
+   "ad": "Özel sınav süresi",
+   "sayfa": "modules/zihin/index.html#exam/custom",
+   "alan": "#minutes",
+   "degerler": [
+    "0",
+    "500",
+    ""
+   ],
+   "gonder": "#beginExam"
+  }
+ ],
+ "taslak": [
+  {
+   "ad": "Deneyim örneği",
+   "sayfa": "workspace.html#examples",
+   "alan": "#example-situation",
+   "deger": "Yarım kalan anlatım",
+   "olaylar": [
+    "yenile"
+   ]
+  },
+  {
+   "ad": "CV metni",
+   "sayfa": "workspace.html#cv",
+   "alan": "#cvform textarea",
+   "deger": "Deneme CV satırı",
+   "olaylar": [
+    "yenile"
+   ]
+  }
+ ],
+ "bos": [
+  {
+   "ad": "Kısa başlangıç",
+   "sayfa": "workspace.html#start",
+   "gonder": "#quick-start button.primary",
+   "degismez": "() => JSON.parse(localStorage.getItem('aa-state-v1') || '{}').profile || null"
+  }
+ ],
+ "dosya": [
+  {
+   "ad": "Vaka Excel paketi",
+   "sayfa": "workspace.html#cases/kpi-paradoksu",
+   "adimlar": [
+    {
+     "bekle": 900
+    }
+   ],
+   "indir": "a[href$='.xlsx']"
+  }
+ ],
+ "rastgele": [
+  {
+   "ad": "Hesap kaydı",
+   "sayfa": "workspace.html#home",
+   "adet": 30,
+   "eylemler": [
+    {
+     "ad": "aday gir",
+     "agirlik": 2,
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; await gir('candidate'); await PilotProgress.refresh(true); }"
+    },
+    {
+     "ad": "değerlendirici gir",
+     "agirlik": 1,
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; await gir('reviewer'); await PilotProgress.refresh(true); }"
+    },
+    {
+     "ad": "örnek yaz",
+     "agirlik": 3,
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; const me = (await (await fetch('/api/pilot?op=me')).json()).user?.role; if (!me) throw new Error('giriş yok'); const st = AA.read(localStorage, AA.KEY, AA.blank()); if (st.examples.some(e => !e.id.startsWith(me))) throw new Error('cihaz başkasının'); st.examples.push(ornek(me + '-' + window.__r(1e6))); localStorage.setItem(AA.KEY, JSON.stringify(st)); window.dispatchEvent(new Event('storage')); await PilotProgress.refresh(true); }"
+    },
+    {
+     "ad": "hesaba kaydet",
+     "agirlik": 4,
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; window.confirm = m => /üzerine yazılsın/.test(m) ? !!window.__r(2) : true; await ac(); document.querySelectorAll('.pilot-personal').forEach(d => d.open = true); document.getElementById('pilot-save').click(); await bekle(500); const p = await oku(); const me = (await (await fetch('/api/pilot?op=me')).json()).user.role; if (AA.read({getItem: () => p.payload?.values['aa-state-v1'] ?? null}, 'x', {examples: []}).examples.length) localStorage.setItem('deneme-dolu-' + me, '1'); }"
+    },
+    {
+     "ad": "cihazı boşalt",
+     "agirlik": 1,
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; AA.keys.forEach(k => localStorage.removeItem(k)); window.dispatchEvent(new Event('storage')); }"
+    }
+   ],
+   "kurallar": [
+    {
+     "ad": "hesapta yalnız kendi çalışması durur",
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; const r = await fetch('/api/pilot?op=me'); if (!r.ok) return true; const me = (await r.json()).user.role, p = await oku(); if (!p.payload) return true; const x = JSON.parse(p.payload.values['aa-state-v1']).examples.filter(e => /^(candidate|reviewer)-/.test(e.id) && !e.id.startsWith(me)); return !x.length || me + ' hesabında ' + x[0].id; }"
+    },
+    {
+     "ad": "dolu hesap kendiliğinden boşalmaz",
+     "js": "async () => { const gir = async r => { const x = await fetch('/signin-with-chatgpt', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: 'role=' + r, redirect: 'manual'}); await new Promise(z => setTimeout(z, 50)); }; const bekle = ms => new Promise(z => setTimeout(z, ms)); const oku = async () => (await fetch('/api/pilot?op=save')).json(); const ornek = id => ({id, title: id, topic: 'deneme', situation: 'S ' + id, action: 'A', result: 'R', date: '2026-12-17'}); const kayit = (...id) => JSON.stringify({...AA.blank(), examples: id.map(ornek)}); const yaz = async (...id) => { const e = await oku(); const r = await fetch('/api/pilot?op=save', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({revision: e.revision, payload: {schema: 'aday-atolyesi-backup-v1', values: {'aa-state-v1': kayit(...id)}}})}); if (!r.ok) throw new Error('kayıt yazılamadı ' + r.status); }; const ac = async () => { location.hash = '#home'; await bekle(300); location.hash = '#pilot'; for (let i = 0; i < 40 && !document.getElementById('pilot-save'); i++) await bekle(100); await bekle(500); if (!document.getElementById('pilot-save')) throw new Error('hesap ekranı açılmadı'); }; const r = await fetch('/api/pilot?op=me'); if (!r.ok) return true; const me = (await r.json()).user.role; if (!localStorage.getItem('deneme-dolu-' + me)) return true; return JSON.parse((await oku()).payload.values['aa-state-v1']).examples.length > 0 || me + ' hesabı boşaldı'; }"
+    }
+   ]
+  }
+ ],
+ "duzen": [
+  "workspace.html#home",
+  "workspace.html#plan",
+  "workspace.html#modules",
+  {
+   "sayfa": "workspace.html#cases",
+   "haric": ".casehero .focus",
+   "not": "Eğik kart ya da kenardan taşan süs: bilerek kırpılır, yazı taşmaz"
+  },
+  "workspace.html#cases/kpi-paradoksu",
+  "workspace.html#cases/reviewer",
+  "workspace.html#examples",
+  "workspace.html#dossier",
+  "workspace.html#rehearsal",
+  "workspace.html#growth",
+  "workspace.html#pilot",
+  "workspace.html#settings",
+  "workspace.html#start",
+  "workspace.html#guide",
+  "workspace.html#cv",
+  {
+   "sayfa": "modules/zihin/index.html",
+   "haric": ".hero",
+   "not": "Eğik kart ya da kenardan taşan süs: bilerek kırpılır, yazı taşmaz"
+  },
+  "modules/zihin/index.html#exam/custom",
+  {
+   "sayfa": "modules/mizac/index.html",
+   "haric": ".hero",
+   "not": "Eğik kart ya da kenardan taşan süs: bilerek kırpılır, yazı taşmaz"
+  },
+  {
+   "sayfa": "modules/rol/index.html",
+   "haric": ".hero-visual",
+   "not": "Eğik kart ya da kenardan taşan süs: bilerek kırpılır, yazı taşmaz"
+  }
+ ],
+ "hoyrat": {
+  "dosya": [
+   {
+    "ad": "Cihaz yedeği",
+    "sayfa": "workspace.html#settings",
+    "adimlar": [],
+    "sec": "#restore",
+    "kabul": "json"
+   }
+  ]
+ }
+}

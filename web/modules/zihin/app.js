@@ -1399,6 +1399,12 @@ app.addEventListener('click', e => {
   }
   if (el.id === 'finish') finish();
 });
+// Sayfayı kaydırırken odaktaki sayı alanı fark edilmeden değişmesin.
+document.addEventListener(
+  'wheel',
+  () => document.activeElement?.type === 'number' && document.activeElement.blur(),
+  { passive: true }
+);
 document.addEventListener('keydown', e => {
   const on = document.activeElement;
   if (location.hash !== '#quiz' || /INPUT|SELECT|TEXTAREA/.test(on.tagName)) return;

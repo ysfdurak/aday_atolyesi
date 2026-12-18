@@ -228,8 +228,29 @@ async function blindReview(db, scope = '') {
     .first();
   return row?.value === '1';
 }
-async function pseudonym(id) {
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('aday-atolyesi:' + id));
+// Takma ad, kurulumun kendi gizli anahtarıyla (HMAC) üretilir. Tur 2 (19 Aralık 2026): eskiden yalnız sabit bir önekle
+// SHA-256 alınıyordu; kurum kurulumunda kullanıcı kimliği e-postadır (AUTH_USER_ID_HEADER varsayılanı), değerlendirici
+// şirket rehberindeki e-postaların takma adını kendisi hesaplayıp kör değerlendirmedeki adayı bulabiliyordu.
+// Anahtar ilk kullanımda rastgele üretilir ve pilot_settings'te durur; istemciye hiç gitmez.
+async function loadPseudonymKey(db) {
+  const random = [...crypto.getRandomValues(new Uint8Array(32))]
+    .map(b => b.toString(16).padStart(2, '0'))
+    .join('');
+  await db
+    .prepare('INSERT INTO pilot_settings(key,value,updated) VALUES (?,?,?) ON CONFLICT(key) DO NOTHING')
+    .bind('pseudonym_key', random, new Date().toISOString())
+    .run();
+  const row = await db.prepare('SELECT value FROM pilot_settings WHERE key=?').bind('pseudonym_key').first();
+  return crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(row.value),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+}
+async function pseudonym(key, id) {
+  const digest = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('aday-atolyesi:' + id));
   return (
     'A-' +
     [...new Uint8Array(digest).slice(0, 3)]
@@ -665,7 +686,8 @@ export async function handlePilot(request, env) {
         )
         .bind(scope, ...(admin ? [] : [uid, uid, canReview ? 1 : 0]))
         .all();
-      const blind = !admin && (await blindReview(db, scope));
+      const blind = !admin && (await blindReview(db, scope)),
+        key = blind ? await loadPseudonymKey(db) : null;
       return reply(
         await Promise.all(
           rows.results.map(async r => {
@@ -675,7 +697,7 @@ export async function handlePilot(request, env) {
               feedback: r.feedback ? JSON.parse(r.feedback) : null,
             };
             if (!blind || r.user_id === uid) return out;
-            const alias = await pseudonym(r.user_id);
+            const alias = await pseudonym(key, r.user_id);
             return { ...out, user_id: alias, email: 'Aday ' + alias, name: maskedName(r.name), blind: true };
           })
         )
@@ -788,7 +810,10 @@ export async function handlePilot(request, env) {
       if (!file) fail('Dosya bulunamadı.', 404);
       const blind = !admin && row.user_id !== uid && (await blindReview(db, scope)),
         downloadName = blind
-          ? maskedName(row.name).replace('teslim.', 'teslim-' + (await pseudonym(row.user_id)) + '.')
+          ? maskedName(row.name).replace(
+              'teslim.',
+              'teslim-' + (await pseudonym(await loadPseudonymKey(db), row.user_id)) + '.'
+            )
           : row.name;
       // Kör değerlendirmede dosyanın özelliklerindeki yazar adı da gitmez; saklanan özgün dosya değişmez.
       const body = blind

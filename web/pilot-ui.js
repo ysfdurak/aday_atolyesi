@@ -68,7 +68,7 @@
     heroFor(me.user.role);
     const list = canReview ? root.ReviewUI.sortQueue(rows) : rows,
       pending = rows.filter(r => !r.feedback),
-      unassigned = pending.filter(r => !r.reviewer_id),
+      unassigned = pending.filter(r => root.ReviewUI.needsReviewer(r)),
       mine = pending.filter(r => r.reviewer_id === me.user.id),
       late = (admin ? pending : mine).filter(r => root.ReviewUI.ageDays(r) >= root.ReviewUI.TARGET_DAYS);
     const vitrinNote = me.vitrin
@@ -109,7 +109,7 @@ ${canReview ? '</details>' : ''}${
               r =>
                 `<article class="pilot-delivery" data-queue-text="${e((r.name + ' ' + r.email + ' ' + (me.cases.find(c => c.id === r.case_id)?.title || r.case_id)).toLocaleLowerCase('tr-TR'))}" data-reviewed="${r.feedback ? 'yes' : 'no'}"><h3>${e(me.cases.find(c => c.id === r.case_id)?.title || r.case_id)}</h3><p>${e(r.email)} · ${e(AA.when(r.created))} · ${e(r.version)}${r.parent_id ? ' · Revizyon' : ''} ${canReview ? root.ReviewUI.waitLabel(r) : ''}</p><p>Teslim kodu: <code>${e(r.id)}</code></p><button type="button" data-preview="${e(r.id)}">Ekranda aç</button><a class="btn" href="/api/pilot?op=file&id=${encodeURIComponent(r.id)}">${e(r.name)} · İndir</a>${`<a class="btn" href="#file-work/${e(r.id)}">${r.user_id === me.user.id ? 'Dosya karşılaştırması ve görüşme özeti' : 'Teslim zincirini ve ölçütleri incele'} →</a>`}${r.revision_note ? `<p>Değişiklik notu: ${e(r.revision_note)}</p>` : ''}${feedback(r)}${r.user_id === me.user.id && !rows.some(n => n.user_id === r.user_id && n.case_id === r.case_id && n.version === r.version && (n.created > r.created || (n.created === r.created && ((n.sequence || 0) > (r.sequence || 0) || ((n.sequence || 0) === (r.sequence || 0) && n.id > r.id))))) ? `<details data-cycle="${e(r.case_id)}" data-version="${e(r.version)}"><summary>Gelişim adımlarım</summary><div data-cycle-content>Yüklemek için aç.</div></details>` : ''}${
                   admin && !r.feedback
-                    ? `<form data-assignment="${e(r.id)}"><label class="field">Değerlendirici<select name="reviewer">${members
+                    ? `<form data-assignment="${e(r.id)}">${r.reviewer_id && root.ReviewUI.needsReviewer(r) ? '<p class="late-text">Atanan kişi artık değerlendirici değil; bu teslim yeni bir değerlendirici bekliyor.</p>' : ''}<label class="field">Değerlendirici<select name="reviewer">${root.ReviewUI.needsReviewer(r) ? '<option value="" selected disabled>Değerlendirici seç</option>' : ''}${members
                         .filter(m => ['reviewer', 'admin'].includes(m.role))
                         .map(
                           m =>
@@ -320,7 +320,7 @@ ${canReview ? '</details>' : ''}${
             load = Object.fromEntries(
               pool.map(m => [m.id, rows.filter(r => !r.feedback && r.reviewer_id === m.id).length])
             ),
-            targets = root.ReviewUI.sortQueue(rows.filter(r => !r.feedback && !r.reviewer_id));
+            targets = root.ReviewUI.sortQueue(rows.filter(r => root.ReviewUI.needsReviewer(r)));
           if (!pool.length) throw Error('Önce bir kullanıcıya değerlendirici rolü ver.');
           for (const r of targets) {
             // Eşit dağıtımda en az bekleyen işi olan değerlendirici seçilir.
@@ -584,9 +584,23 @@ ${canReview ? '</details>' : ''}${
         (form.onsubmit = ev => {
           ev.preventDefault();
           job(async () => {
-            await api('role', { id: form.dataset.role, role: new FormData(form).get('role') });
+            const role = new FormData(form).get('role'),
+              waiting = rows.filter(r => !r.feedback && r.reviewer_id === form.dataset.role).length;
+            if (
+              role === 'candidate' &&
+              waiting &&
+              !confirm(
+                `Bu kişiye atanmış, geri bildirim bekleyen ${waiting} teslim var. Rolü değişirse bu teslimler atanmamış listesine düşer ve yeniden atanmaları gerekir. Devam edilsin mi?`
+              )
+            )
+              return;
+            const r = await api('role', { id: form.dataset.role, role });
             await refresh();
-            message('Kullanıcı rolü kaydedildi.');
+            message(
+              r.pending
+                ? `Kullanıcı rolü kaydedildi. ${r.pending} bekleyen teslim yeniden atanmayı bekliyor.`
+                : 'Kullanıcı rolü kaydedildi.'
+            );
           });
         })
     );

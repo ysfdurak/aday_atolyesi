@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## Yayımlanmamış · 18 Aralık 2026 (gece ön testi)
+
+- **Değerlendiricinin rolü değişince bekleyen teslimler sahipsiz kalmaz:** Rolü adaya düşürülen değerlendiriciye atanmış, geri bildirimi verilmemiş teslimler yönetici ekranında "atanmamış" sayılır, toplu atamaya girer ve teslimin üstünde "Atanan kişi artık değerlendirici değil" yazar. Rol değiştirilmeden önce bekleyen teslim sayısı sorulur. Eskiden seçim kutusu başka bir değerlendiriciyi seçili gösteriyor, aday geri bildirimi süresiz bekliyordu (`tests/check-reviewer-role-change.mjs`).
+- **Rol Atölyesi:** Boşluksuz uzun oturum kodu soru ekranının yan panelini taşırmıyor (hoyrat testi, tohum 20261218; ekran testi).
+
 ## 0.25.0 · 17 Aralık 2026
 
 Çok gözlü tarama düzeltmeleri.

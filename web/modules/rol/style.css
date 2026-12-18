@@ -589,6 +589,8 @@ form .grid2 {
   position: sticky;
   top: 25px;
   align-self: start;
+  /* Oturum kodu kullanıcının yazdığı metindir; boşluksuz uzun kod paneli taşırmaz. */
+  overflow-wrap: anywhere;
 }
 .feedback {
   margin-top: 20px;

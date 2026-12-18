@@ -626,11 +626,24 @@ export async function handlePilot(request, env) {
         .filter(Boolean);
       if (protectedIds.includes(b.id) && b.role !== 'reviewer')
         fail('Bu demo hesabının rolü değiştirilemez.');
+      // Değerlendiriciliği biten kişiye atanmış, geri bildirimi verilmemiş teslimler sayılır: ekran yöneticiye
+      // bunları söyler ve atanmamış listesine alır (atama kaydı silinmez, kimin üzerindeydi izi kalır).
+      const pending =
+        b.role === 'candidate'
+          ? (
+              await db
+                .prepare(
+                  "SELECT COUNT(*) AS n FROM pilot_submissions s LEFT JOIN pilot_reviews r ON r.submission_id=s.id WHERE s.reviewer_id=? AND r.id IS NULL AND s.user_id LIKE '%' || ?"
+                )
+                .bind(text(b.id, 200), scope)
+                .first()
+            ).n
+          : 0;
       await db
         .prepare("UPDATE pilot_members SET role=? WHERE id=? AND role<>'admin' AND id LIKE '%' || ?")
         .bind(b.role, text(b.id, 200), scope)
         .run();
-      return reply({ ok: true });
+      return reply({ ok: true, pending });
     }
     // This endpoint is always own-only, including administrators and reviewers.
     if (op === 'my-feedback' && method === 'GET') {
@@ -648,7 +661,7 @@ export async function handlePilot(request, env) {
     if (op === 'submissions' && method === 'GET') {
       const rows = await db
         .prepare(
-          `SELECT s.rowid AS sequence,s.id,s.user_id,s.case_id,s.version,s.name,s.size,s.created,s.parent_id,s.revision_note,s.reviewer_id,s.outputs,m.email,r.payload AS feedback,r.created AS reviewed FROM pilot_submissions s JOIN pilot_members m ON m.id=s.user_id LEFT JOIN pilot_reviews r ON r.submission_id=s.id WHERE s.user_id LIKE '%' || ? ${admin ? '' : 'AND (s.user_id=? OR (s.reviewer_id=? AND ?=1))'} ORDER BY s.created DESC,s.rowid DESC LIMIT 200`
+          `SELECT s.rowid AS sequence,s.id,s.user_id,s.case_id,s.version,s.name,s.size,s.created,s.parent_id,s.revision_note,s.reviewer_id,rv.role AS reviewer_role,s.outputs,m.email,r.payload AS feedback,r.created AS reviewed FROM pilot_submissions s JOIN pilot_members m ON m.id=s.user_id LEFT JOIN pilot_members rv ON rv.id=s.reviewer_id LEFT JOIN pilot_reviews r ON r.submission_id=s.id WHERE s.user_id LIKE '%' || ? ${admin ? '' : 'AND (s.user_id=? OR (s.reviewer_id=? AND ?=1))'} ORDER BY s.created DESC,s.rowid DESC LIMIT 200`
         )
         .bind(scope, ...(admin ? [] : [uid, uid, canReview ? 1 : 0]))
         .all();

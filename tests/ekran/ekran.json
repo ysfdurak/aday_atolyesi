@@ -311,6 +311,21 @@
      "js": "() => 1"
     }
    ]
+  },
+  {
+   "ad": "Rol Atölyesi: boşluksuz uzun oturum kodu yan paneli taşırmaz (hoyrat, tohum 20261218)",
+   "kaynaklar": [
+    {
+     "ad": "ekran",
+     "sayfa": "modules/rol/index.html",
+     "adimlar": [],
+     "js": "async () => { const bekle = ms => new Promise(z => setTimeout(z, ms)); state.profile = {...profileOf(), depth: 'standard'}; state.context = {...state.context, code: 'W'.repeat(90)}; state.index = 0; nav('assessment'); await bekle(150); const p = document.querySelector('.sticky-panel'); if (!p) throw new Error('soru ekranı açılmadı'); const b = p.querySelector('b.small'); if (!b || !b.textContent.includes('WWWW')) throw new Error('oturum kodu panelde yok'); const r = b.getBoundingClientRect(), q = p.getBoundingClientRect(); return r.right <= q.right + 1 && document.documentElement.scrollWidth <= innerWidth + 1 ? 1 : 0; }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 1"
+    }
+   ]
   }
  ],
  "gecersiz": [

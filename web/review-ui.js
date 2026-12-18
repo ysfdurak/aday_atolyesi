@@ -126,6 +126,11 @@
       late = d >= TARGET_DAYS;
     return `<span class="tag ${late ? 'late' : ''}">${d === 0 ? 'Bugün geldi' : d + ' gündür bekliyor'}${late ? ' · hedef süre aşıldı' : ''}</span>`;
   }
+  // Geri bildirimi bekleyen teslimin bugün değerlendirebilecek bir sahibi var mı? Atanan kişinin rolü
+  // sonradan adaya düşürüldüyse teslim sahipsiz kalır; yönetici ekranı bunu atanmamış sayar.
+  function needsReviewer(r) {
+    return !r.feedback && (!r.reviewer_id || !['reviewer', 'admin'].includes(r.reviewer_role));
+  }
   // Bekleyenler en eskiden yeniye, ardından geri bildirimi verilenler yeniden eskiye.
   function sortQueue(rows) {
     return rows.slice().sort((a, b) => {
@@ -300,6 +305,7 @@
     feedback,
     waitLabel,
     sortQueue,
+    needsReviewer,
     ageDays,
     preview,
     xlsxHtml,

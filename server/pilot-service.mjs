@@ -292,6 +292,37 @@ export async function handlePilot(request, env) {
     member.scope = scope;
     const admin = member.role === 'admin',
       canReview = ['reviewer', 'admin'].includes(member.role);
+    /**
+     * Değerlendirme kapısı (karar 19 Aralık 2026): kişi kendi teslimini değerlendiremez (kör değerlendirme ve kalibrasyon
+     * bozulmasın); değerlendirici yalnız kendine atananı, yönetici atanmamış ya da kendine atanmış teslimi değerlendirir.
+     * Başkasına atanmış teslimi yönetici önce kendine atar: "başkası adına onay yok, önce devral" (atama izi kalır).
+     */
+    const reviewGate = row => {
+      if (!row) fail('Bu teslim için yetkin yok.', 403);
+      if (row.user_id === uid)
+        fail(
+          'Kendi teslimini değerlendiremezsin; başka bir değerlendiriciye atanmalı.',
+          403,
+          'own_submission'
+        );
+      if (!canReview) fail('Değerlendirme yetkin yok.', 403);
+      if (row.reviewer_id === uid) return;
+      if (admin && !row.reviewer_id) return;
+      if (admin)
+        fail(
+          'Bu teslim başka bir değerlendiriciye atanmış. Değerlendirmek için önce kendine ata.',
+          409,
+          'assign_first'
+        );
+      fail('Bu teslim için yetkin yok.', 403);
+    };
+    const logAssignment = (submissionId, reviewerId, previous) =>
+      db
+        .prepare(
+          'INSERT INTO pilot_assignments(id,submission_id,reviewer_id,previous_reviewer_id,assigned_by,created) VALUES (?,?,?,?,?,?)'
+        )
+        .bind(crypto.randomUUID(), submissionId, reviewerId, previous || null, uid, now)
+        .run();
     if (op === 'file-workspace')
       return await fileWorkspace(
         request,
@@ -578,7 +609,7 @@ export async function handlePilot(request, env) {
           .prepare("SELECT * FROM pilot_submissions WHERE id=? AND user_id LIKE '%' || ?")
           .bind(text(b.id, 100), scope)
           .first();
-      if (!row || !canReview || (!admin && row.reviewer_id !== uid)) fail('Bu taslak için yetkin yok.', 403);
+      reviewGate(row);
       const key = uid + '/' + row.id;
       if (method === 'GET') {
         const draft = await db
@@ -682,7 +713,7 @@ export async function handlePilot(request, env) {
     if (op === 'submissions' && method === 'GET') {
       const rows = await db
         .prepare(
-          `SELECT s.rowid AS sequence,s.id,s.user_id,s.case_id,s.version,s.name,s.size,s.created,s.parent_id,s.revision_note,s.reviewer_id,rv.role AS reviewer_role,s.outputs,m.email,r.payload AS feedback,r.created AS reviewed FROM pilot_submissions s JOIN pilot_members m ON m.id=s.user_id LEFT JOIN pilot_members rv ON rv.id=s.reviewer_id LEFT JOIN pilot_reviews r ON r.submission_id=s.id WHERE s.user_id LIKE '%' || ? ${admin ? '' : 'AND (s.user_id=? OR (s.reviewer_id=? AND ?=1))'} ORDER BY s.created DESC,s.rowid DESC LIMIT 200`
+          `SELECT s.rowid AS sequence,s.id,s.user_id,s.case_id,s.version,s.name,s.size,s.created,s.parent_id,s.revision_note,s.reviewer_id,rv.role AS reviewer_role,s.outputs,m.email,r.payload AS feedback,r.created AS reviewed${admin ? ',(SELECT pm.email FROM pilot_assignments a LEFT JOIN pilot_members pm ON pm.id=a.previous_reviewer_id WHERE a.submission_id=s.id AND a.previous_reviewer_id IS NOT NULL ORDER BY a.created DESC,a.rowid DESC LIMIT 1) AS previous_reviewer_email' : ''} FROM pilot_submissions s JOIN pilot_members m ON m.id=s.user_id LEFT JOIN pilot_members rv ON rv.id=s.reviewer_id LEFT JOIN pilot_reviews r ON r.submission_id=s.id WHERE s.user_id LIKE '%' || ? ${admin ? '' : 'AND (s.user_id=? OR (s.reviewer_id=? AND ?=1))'} ORDER BY s.created DESC,s.rowid DESC LIMIT 200`
         )
         .bind(scope, ...(admin ? [] : [uid, uid, canReview ? 1 : 0]))
         .all();
@@ -838,16 +869,23 @@ export async function handlePilot(request, env) {
           .bind(text(b.reviewer, 200), scope)
           .first();
       if (!target) fail('Değerlendirici bulunamadı.');
-      const has = await db
-        .prepare('SELECT id FROM pilot_reviews WHERE submission_id=?')
-        .bind(text(b.id, 100))
+      const sub = await db
+        .prepare("SELECT id,user_id,reviewer_id FROM pilot_submissions WHERE id=? AND user_id LIKE '%' || ?")
+        .bind(text(b.id, 100), scope)
         .first();
+      if (!sub) fail('Teslim bulunamadı.', 404);
+      // Teslimin sahibi kendi teslimine değerlendirici olamaz (yönetici de).
+      if (sub.user_id === target.id)
+        fail('Teslimin sahibi kendi teslimine değerlendirici atanamaz.', 400, 'own_submission');
+      const has = await db.prepare('SELECT id FROM pilot_reviews WHERE submission_id=?').bind(sub.id).first();
       if (has) fail('Geri bildirim verilmiş teslimin değerlendiricisi değiştirilemez.');
+      if (sub.reviewer_id === target.id) return reply({ ok: true });
       const moved = await db
         .prepare("UPDATE pilot_submissions SET reviewer_id=? WHERE id=? AND user_id LIKE '%' || ?")
-        .bind(target.id, b.id, scope)
+        .bind(target.id, sub.id, scope)
         .run();
       if (!moved.meta.changes) fail('Teslim bulunamadı.', 404);
+      await logAssignment(sub.id, target.id, sub.reviewer_id);
       return reply({ ok: true });
     }
     if (op === 'review' && method === 'POST') {
@@ -856,8 +894,7 @@ export async function handlePilot(request, env) {
           .prepare("SELECT * FROM pilot_submissions WHERE id=? AND user_id LIKE '%' || ?")
           .bind(text(b.id, 100), scope)
           .first();
-      if (!row || (!admin && row.reviewer_id !== uid)) fail('Bu teslim için yetkin yok.', 403);
-      if (!['reviewer', 'admin'].includes(member.role)) fail('Değerlendirme yetkin yok.', 403);
+      reviewGate(row);
       const outputs = JSON.parse(row.outputs);
       if (!Array.isArray(b.items) || b.items.length !== outputs.length)
         fail('Her çıktı için geri bildirim yaz.');
@@ -890,6 +927,14 @@ export async function handlePilot(request, env) {
           )
           .bind(crypto.randomUUID(), row.id, uid, JSON.stringify(feedback), now)
           .run();
+        // Yönetici atanmamış teslimi değerlendirdiyse atama da ona yazılır: değerlendiren ile atanan aynı kişi kalır.
+        if (!row.reviewer_id) {
+          await db
+            .prepare('UPDATE pilot_submissions SET reviewer_id=? WHERE id=? AND reviewer_id IS NULL')
+            .bind(uid, row.id)
+            .run();
+          await logAssignment(row.id, uid, null);
+        }
       } catch (e) {
         if (/UNIQUE/.test(e.message)) fail('Bu teslim zaten değerlendirildi.', 409);
         throw e;

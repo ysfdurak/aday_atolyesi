@@ -34,5 +34,11 @@ export const MIGRATIONS = [
     "statements": [
       "CREATE TABLE `pilot_settings` (\n\t`key` text PRIMARY KEY NOT NULL,\n\t`value` text NOT NULL,\n\t`updated` text NOT NULL\n)"
     ]
+  },
+  {
+    "tag": "0005_assignment_log",
+    "statements": [
+      "CREATE TABLE `pilot_assignments` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`submission_id` text NOT NULL,\n\t`reviewer_id` text NOT NULL,\n\t`previous_reviewer_id` text,\n\t`assigned_by` text NOT NULL,\n\t`created` text NOT NULL\n)"
+    ]
   }
 ];

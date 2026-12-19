@@ -11,6 +11,7 @@ Tarayıcıdaki hazırlık alanı, vaka motorları ve modüller `web/` dizininded
 | Adayın özel dosya karşılaştırması ve görüşme özeti | D1 | Teslim sahibi |
 | Değerlendirici taslağı (ölçüt seviyeleri dahil) | D1 ve sekme taslağı | Taslağın yazarı ve geçerli atama |
 | Pilot ayarları (kör değerlendirme) | D1 `pilot_settings` | Yönetici değiştirir; değerlendiriciler etkisini görür |
+| Değerlendirici atama izi | D1 `pilot_assignments` | Yönetici atar; kim, kimden kime, ne zaman (yalnız eklenir) |
 
 CV metni ve Mizaç yanıtları (`mizac-v2`) hesap kaydına girmez; sunucu eski sekmelerden gelse de saklamaz. 0.25.0 öncesi kayıtlarda Mizaç yanıtı bulunabilir; kullanıcının sonraki kaydında silinir.
 
@@ -70,7 +71,9 @@ Rol sorusu düzenlemek için `content/` kaynaklarını güncelle ve `node tools/
 
 ## Değerlendirme modeli
 
-Ölçütler `server/pilot-review-catalog.json` içinde vaka sürümüne bağlıdır ve `scripts/prepare-workspace.mjs` tarafından vaka verisinden üretilir. Değerlendirici her ölçüt için 0–3 seviye seçer; doğrulama `server/review-model.mjs` içindedir. Seviyeler toplanıp puana dönüştürülmez. Kör değerlendirme açıkken `submissions`, `file` ve `file-workspace` yanıtlarında değerlendiriciye (yönetici hariç) aday kimliği yerine kararlı bir takma ad ve gizlenmiş dosya adı döner. Yeni bir kurulumda `drizzle/0004_blind_review_settings.sql` dahil bütün migration dosyalarını sırayla uygula.
+Ölçütler `server/pilot-review-catalog.json` içinde vaka sürümüne bağlıdır ve `scripts/prepare-workspace.mjs` tarafından vaka verisinden üretilir. Değerlendirici her ölçüt için 0–3 seviye seçer; doğrulama `server/review-model.mjs` içindedir. Seviyeler toplanıp puana dönüştürülmez. Kör değerlendirme açıkken `submissions`, `file` ve `file-workspace` yanıtlarında değerlendiriciye (yönetici hariç) aday kimliği yerine kararlı bir takma ad ve gizlenmiş dosya adı döner. Yeni bir kurulumda `drizzle/0005_assignment_log.sql` dahil bütün migration dosyalarını sırayla uygula.
+
+Değerlendirme kapısı (karar 19 Aralık 2026, `reviewGate`): kişi kendi teslimine değerlendirici atanamaz ve kendi teslimini değerlendiremez (taslak dahil; `own_submission`). Değerlendirici yalnız kendine atanmış teslimi, yönetici atanmamış ya da kendine atanmış teslimi değerlendirir; başkasına atanmış teslim için yönetici önce "Kendime ata" der (`assign_first`), atama `pilot_assignments`'a yazılır ve yönetici ekranında "Atama izi" olarak görünür. Yönetici atanmamış teslimi değerlendirirse atama ona yazılır.
 
 ### Örnek cevaplar ve kalibrasyon (0.22.0)
 

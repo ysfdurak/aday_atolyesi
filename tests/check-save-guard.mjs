@@ -191,12 +191,21 @@ const core = `<cp:coreProperties><dc:title>${NAME} teslim</dc:title><dc:subject>
     'xl/comments/comment1.xml': `<comments><authors><author>${NAME}</author></authors></comments>`,
     'xl/persons/person.xml': `<personList><person displayName="${NAME}" id="1"/></personList>`,
     'xl/worksheets/sheet1.xml': '<worksheet><v>42</v></worksheet>',
+    // Tur 2 (19 Aralık 2026): dış bağlantının yolunda Windows kullanıcı klasörü kalıyordu.
+    'xl/externalLinks/_rels/externalLink1.xml.rels': `<Relationships><Relationship Id="rId1" Target="file:///C:\\Users\\${NAME}\\Desktop\\kaynak.xlsx" TargetMode="External"/></Relationships>`,
+    'xl/_rels/workbook.xml.rels':
+      '<Relationships><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>',
   }),
   docx = zip({
     '[Content_Types].xml': 'wordprocessingml.document.main+xml',
     'docProps/core.xml': core,
     'word/document.xml': `<w:document><w:ins w:id="1" w:author="${NAME}"><w:t>Cevap</w:t></w:ins></w:document>`,
     'word/comments.xml': `<w:comments><w:comment w:author="${NAME}" w:initials="AY"/></w:comments>`,
+    // Tur 2: iliştirilmiş şablonun yolu ve SharePoint'in customXml'indeki düzenleyen adı kalıyordu.
+    'word/_rels/settings.xml.rels': `<Relationships><Relationship Id="rId1" Type="attachedTemplate" Target="file:///C:\\Users\\${NAME}\\Documents\\Rapor.dotx" TargetMode="External"/></Relationships>`,
+    'customXml/item1.xml': `<p:properties><Editor><UserInfo><DisplayName>${NAME}</DisplayName><AccountId>12</AccountId></UserInfo></Editor></p:properties>`,
+    'word/_rels/document.xml.rels':
+      '<Relationships><Relationship Id="rId1" Target="styles.xml"/></Relationships>',
   }),
   pdfFile = new TextEncoder().encode(
     `%PDF-1.4\n11 0 obj<</Title (Ayse (aday\\) Yilmaz) vaka)/Subject <4179736520596c6d617a>/Author (Ayse (A) Yilmaz)/Keywords (Yilmaz)>>endobj\n2 0 obj<</Title (1. Karar)/Parent 3 0 R>>endobj\n<dc:creator><rdf:Seq><rdf:li>Ayse Yilmaz</rdf:li></rdf:Seq></dc:creator><dc:title><rdf:Alt><rdf:li xml:lang="x-default">Ayse Yilmaz</rdf:li></rdf:Alt></dc:title>\n<rdf:Description pdf:Keywords="Yilmaz"/>\ntrailer<</Info 11 0 R>>\n%%EOF`
@@ -211,6 +220,7 @@ for (const [bytes, name, text] of [
   assert.equal(validateFile(out, name), mime, name + ' geçerli kalmalı');
   assert(!names(out).includes('Ayşe'), name + ' yazar adı taşımamalı');
   assert(names(out).includes(text) && names(out).includes('<cp:revision>7'), name + ' içeriği değişmemeli');
+  assert(/Target="(worksheets\/sheet1|styles)\.xml"/.test(names(out)), name + ' iç ilişkiler değişmez');
 }
 const pdfOut = anonymizeFile(pdfFile, 'application/pdf');
 assert.equal(pdfOut.length, pdfFile.length, 'PDF bayt konumları değişmez');

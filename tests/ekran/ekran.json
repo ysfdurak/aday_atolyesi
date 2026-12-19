@@ -326,6 +326,66 @@
      "js": "() => 1"
     }
    ]
+  },
+  {
+   "ad": "Rol Atölyesi: boşluksuz uzun rol adı ve oturum kodu raporu telefonda yana taşırmaz (ek tur, tohum 1912)",
+   "kaynaklar": [
+    {
+     "ad": "ekran",
+     "sayfa": "modules/rol/index.html",
+     "adimlar": [],
+     "js": "async () => { const bekle = ms => new Promise(z => setTimeout(z, ms)); state.profile = {...profileOf(), depth: 'standard', roleTitle: 'W'.repeat(80)}; state.context = {...state.context, code: 'W'.repeat(50)}; for (const q of activeItems()) state.answers[q.id] = q.type === 'plan' ? [0, 1] : q.type === 'rank' ? q.options.map((_, i) => i) : 0; nav('report'); await bekle(250); const e = document.querySelector('.title-row .eyebrow'); if (!e || !e.textContent.includes('WWWW')) throw new Error('rapor başlığı açılmadı'); return document.documentElement.scrollWidth <= innerWidth + 1 ? 1 : 0; }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 1"
+    }
+   ]
+  },
+  {
+   "ad": "Rol Atölyesi: eski sekmede verilen yanıt öbür sekmenin yanıtlarını silmez (ek tur, iki sekme)",
+   "kaynaklar": [
+    {
+     "ad": "ekran",
+     "sayfa": "workspace.html#home",
+     "adimlar": [],
+     "js": "async () => { const bekle = ms => new Promise(z => setTimeout(z, ms)); const cerceve = async y => { const f = document.createElement('iframe'); f.src = y; document.body.appendChild(f); await new Promise(r => { f.onload = r; }); await bekle(400); return f; }; const hazir = async f => { await bekle(900); for (let i = 0; i < 40 && f.contentDocument?.readyState !== 'complete'; i++) await bekle(100); await bekle(300); }; localStorage.removeItem('rol-atolyesi-v1'); const a = await cerceve('/modules/rol/index.html'), b = await cerceve('/modules/rol/index.html'); a.contentWindow.eval(\"const c = q => q.type === 'plan' ? [0, 1] : q.type === 'rank' ? q.options.map((_, i) => i) : 0; for (const q of activeItems().slice(0, 8)) state.answers[q.id] = c(q); save()\"); await hazir(b); b.contentWindow.eval(\"const c = q => q.type === 'plan' ? [0, 1] : q.type === 'rank' ? q.options.map((_, i) => i) : 0; const q = activeItems()[9]; state.answers[q.id] = c(q); save()\"); return Object.keys(JSON.parse(localStorage.getItem('rol-atolyesi-v1')).answers).length; }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 9"
+    }
+   ]
+  },
+  {
+   "ad": "Mizaç: eski sekmede verilen yanıt öbür sekmenin yanıtlarını silmez (ek tur, iki sekme)",
+   "kaynaklar": [
+    {
+     "ad": "ekran",
+     "sayfa": "workspace.html#home",
+     "adimlar": [],
+     "js": "async () => { const bekle = ms => new Promise(z => setTimeout(z, ms)); const cerceve = async y => { const f = document.createElement('iframe'); f.src = y; document.body.appendChild(f); await new Promise(r => { f.onload = r; }); await bekle(400); return f; }; const hazir = async f => { await bekle(900); for (let i = 0; i < 40 && f.contentDocument?.readyState !== 'complete'; i++) await bekle(100); await bekle(300); }; localStorage.removeItem('mizac-v2'); const a = await cerceve('/modules/mizac/index.html'), b = await cerceve('/modules/mizac/index.html'); a.contentWindow.eval(\"for (const q of ITEMS.slice(0, 8)) state.answers[q.id] = 3; save()\"); await hazir(b); b.contentWindow.eval(\"state.answers[ITEMS[9].id] = 2; save()\"); return Object.keys(JSON.parse(localStorage.getItem('mizac-v2')).answers).length; }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 9"
+    }
+   ]
+  },
+  {
+   "ad": "Zihin Parkuru: eski sekmenin kaydı öbür sekmenin geçmişini silmez (ek tur, iki sekme)",
+   "kaynaklar": [
+    {
+     "ad": "ekran",
+     "sayfa": "workspace.html#home",
+     "adimlar": [],
+     "js": "async () => { const bekle = ms => new Promise(z => setTimeout(z, ms)); const cerceve = async y => { const f = document.createElement('iframe'); f.src = y; document.body.appendChild(f); await new Promise(r => { f.onload = r; }); await bekle(500); return f; }; localStorage.removeItem('zp-data-v1'); localStorage.removeItem('zp-session-v1'); const a = await cerceve('/modules/zihin/index.html'), b = await cerceve('/modules/zihin/index.html'); a.contentWindow.eval(\"for (let i = 0; i < 5; i++) data.answers.push({id: 'A' + i}); data.xp += 50; save()\"); await bekle(1200); for (let i = 0; i < 40 && b.contentDocument?.readyState !== 'complete'; i++) await bekle(100); await bekle(400); b.contentWindow.eval(\"data.answers.push({id: 'B'}); data.xp += 1; save()\"); const d = JSON.parse(localStorage.getItem('zp-data-v1')); return d.answers.length * 1000 + d.xp; }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 6051"
+    }
+   ]
   }
  ],
  "gecersiz": [

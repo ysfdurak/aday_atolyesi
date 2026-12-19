@@ -4,6 +4,8 @@
 
 - **Değerlendiricinin rolü değişince bekleyen teslimler sahipsiz kalmaz:** Rolü adaya düşürülen değerlendiriciye atanmış, geri bildirimi verilmemiş teslimler yönetici ekranında "atanmamış" sayılır, toplu atamaya girer ve teslimin üstünde "Atanan kişi artık değerlendirici değil" yazar. Rol değiştirilmeden önce bekleyen teslim sayısı sorulur. Eskiden seçim kutusu başka bir değerlendiriciyi seçili gösteriyor, aday geri bildirimi süresiz bekliyordu (`tests/check-reviewer-role-change.mjs`).
 - **Rol Atölyesi:** Boşluksuz uzun oturum kodu soru ekranının yan panelini taşırmıyor (hoyrat testi, tohum 20261218; ekran testi).
+- **İki sekmede yanıtlar silinmez (19 Aralık, ek tur):** Rol Atölyesi, Mizaç ya da Zihin Parkuru iki sekmede açıkken eski sekmede verilen tek yanıt öbür sekmedeki bütün yanıtların (Zihin'de geçmiş ve XP'nin) üzerine yazılıyordu. Başka sekme kaydı değiştirince sekme kaydı yeniden okur (ekran testi, `esit` bölümü).
+- **Rol Atölyesi raporu:** Boşluksuz uzun rol adı ve oturum kodu raporu telefonda yana taşırmıyor (ek tur, tohum 1912).
 
 ## 0.25.0 · 17 Aralık 2026
 

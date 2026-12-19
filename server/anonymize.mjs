@@ -14,7 +14,17 @@ const crc32 = bytes => {
 // silinir: adaylar dosyaya kendi adını başlık olarak yazar. Belgenin gövdesine yazılmış ad kalır.
 const PROPS =
   /<((?:[\w-]+:)?(?:creator|lastModifiedBy|title|subject|description|keywords|category|contentStatus|identifier|Manager|Company|HyperlinkBase))(\s[^>]*)?>(?<!\/>)[\s\S]*?<\/\1>/g;
+// Dışarıya bağlanan ilişkilerde (Word'ün iliştirilmiş şablonu, Excel'in dış bağlantısı) Windows kullanıcı klasörünün yolu
+// durur: file:///C:\\Users\\ali.yilmaz\\… SharePoint'ten gelen dosyada customXml'de düzenleyenin adı ve hesabı yazar.
+// Tur 2 (19 Aralık 2026): ikisi de kör değerlendirme kopyasında kalıyordu.
+const FILE_TARGET = /\bTarget=("|')file:[^"']*\1/gi;
 const clean = (path, xml) => {
+  if (path.endsWith('.rels')) return xml.replace(FILE_TARGET, (_, q) => `Target=${q}file:///gizlendi${q}`);
+  if (path.startsWith('customXml/'))
+    return xml.replace(
+      /<((?:[\w-]+:)?(?:DisplayName|AccountId|AccountType|LookupValue|Email|UserInfo\w*))(\s[^>]*)?>(?<!\/>)[^<]*<\/\1>/g,
+      '<$1$2></$1>'
+    );
   if (path === 'docProps/custom.xml') return xml.replace(/<property\b[\s\S]*<\/property>/, '');
   if (path.startsWith('docProps/')) return xml.replace(PROPS, '<$1$2></$1>');
   if (path.startsWith('word/'))
@@ -28,6 +38,8 @@ const clean = (path, xml) => {
 };
 const wanted = path =>
   /^docProps\/(core|app|custom)\.xml$/.test(path) ||
+  /^(word|xl)\/(.+\/)?_rels\/[^/]+\.rels$/.test(path) ||
+  /^customXml\/item\d+\.xml$/.test(path) ||
   /^word\/[^/]+\.xml$/.test(path) ||
   // Yorumların yolu programa göre değişir (xl/comments1.xml, xl/comments/comment1.xml).
   /^xl\/(workbook\.xml|(.+\/)?comments?\d*\.xml|persons\/[^/]+\.xml|revisions\/[^/]+\.xml)$/.test(path);

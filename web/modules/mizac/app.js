@@ -21,8 +21,10 @@ const esc = s =>
 // Kayıt başka sekmede silindiyse (ör. “Sil ve çık”) bu sekme eski yanıtları geri yazmaz.
 let kept = !!localStorage.getItem('mizac-v2'),
   discarded = false;
+// Başka sekme kaydı değiştirdiyse bu sekme eski kopyasını yazmaz, kaydı yeniden okur (ek tur, 19 Aralık 2026: eski sekmede
+// verilen tek yanıt öbür sekmedeki bütün yanıtları siliyordu).
 window.addEventListener?.('storage', e => {
-  if (e.key !== null && !(e.key === 'mizac-v2' && e.newValue === null)) return;
+  if (e.key !== null && e.key !== 'mizac-v2') return;
   discarded = true;
   location.reload();
 });

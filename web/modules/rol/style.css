@@ -611,6 +611,14 @@ form .grid2 {
 .title-row h1 {
   font-size: 34px;
 }
+/* Rol adı ve oturum kodu kullanıcının yazdığı metindir; boşluksuz uzun değer raporu telefonda yana taşırmaz (ek tur, 19 Aralık 2026). */
+.title-row > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.report-stats + .card {
+  overflow-wrap: anywhere;
+}
 .report-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

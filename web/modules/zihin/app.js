@@ -121,7 +121,9 @@ function wiped() {
   return discarded;
 }
 window.addEventListener('storage', e => {
-  if (e.key !== null && !(e.key === 'zp-data-v1' && e.newValue === null)) return;
+  // Başka sekme kaydı değiştirdiyse bu sekme eski kopyasını yazmaz, kaydı yeniden okur (ek tur, 19 Aralık 2026: eski sekmedeki
+  // tek yanıt öbür sekmedeki bütün geçmişi ve XP'yi siliyordu).
+  if (e.key !== null && e.key !== 'zp-data-v1') return;
   discarded = true;
   session = null;
   location.reload();

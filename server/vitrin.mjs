@@ -40,6 +40,7 @@ const TABLES = [
   'pilot_reviews',
   'pilot_learning',
   'pilot_file_work',
+  'pilot_assignments',
   'pilot_saves',
   'pilot_submissions',
   'pilot_settings',

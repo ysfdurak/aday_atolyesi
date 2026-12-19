@@ -71,3 +71,14 @@ export const settings = sqliteTable('pilot_settings', {
   value: text('value').notNull(),
   updated: text('updated').notNull(),
 });
+
+// Değerlendirici atama izi (karar 19 Aralık 2026): yönetici başkasına atanmış teslimi değerlendirmeden önce kendine atar;
+// kim kimden kime atadı burada kalır (pilot_submissions.reviewer_id yalnız son durumu tutar).
+export const assignments = sqliteTable('pilot_assignments', {
+  id: text('id').primaryKey(),
+  submissionId: text('submission_id').notNull(),
+  reviewerId: text('reviewer_id').notNull(),
+  previousReviewerId: text('previous_reviewer_id'),
+  assignedBy: text('assigned_by').notNull(),
+  created: text('created').notNull(),
+});

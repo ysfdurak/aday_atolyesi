@@ -110,14 +110,16 @@ ${canReview ? '</details>' : ''}${
                 `<article class="pilot-delivery" data-queue-text="${e((r.name + ' ' + r.email + ' ' + (me.cases.find(c => c.id === r.case_id)?.title || r.case_id)).toLocaleLowerCase('tr-TR'))}" data-reviewed="${r.feedback ? 'yes' : 'no'}"><h3>${e(me.cases.find(c => c.id === r.case_id)?.title || r.case_id)}</h3><p>${e(r.email)} · ${e(AA.when(r.created))} · ${e(r.version)}${r.parent_id ? ' · Revizyon' : ''} ${canReview ? root.ReviewUI.waitLabel(r) : ''}</p><p>Teslim kodu: <code>${e(r.id)}</code></p><button type="button" data-preview="${e(r.id)}">Ekranda aç</button><a class="btn" href="/api/pilot?op=file&id=${encodeURIComponent(r.id)}">${e(r.name)} · İndir</a>${`<a class="btn" href="#file-work/${e(r.id)}">${r.user_id === me.user.id ? 'Dosya karşılaştırması ve görüşme özeti' : 'Teslim zincirini ve ölçütleri incele'} →</a>`}${r.revision_note ? `<p>Değişiklik notu: ${e(r.revision_note)}</p>` : ''}${feedback(r)}${r.user_id === me.user.id && !rows.some(n => n.user_id === r.user_id && n.case_id === r.case_id && n.version === r.version && (n.created > r.created || (n.created === r.created && ((n.sequence || 0) > (r.sequence || 0) || ((n.sequence || 0) === (r.sequence || 0) && n.id > r.id))))) ? `<details data-cycle="${e(r.case_id)}" data-version="${e(r.version)}"><summary>Gelişim adımlarım</summary><div data-cycle-content>Yüklemek için aç.</div></details>` : ''}${
                   admin && !r.feedback
                     ? `<form data-assignment="${e(r.id)}">${r.reviewer_id && root.ReviewUI.needsReviewer(r) ? '<p class="late-text">Atanan kişi artık değerlendirici değil; bu teslim yeni bir değerlendirici bekliyor.</p>' : ''}<label class="field">Değerlendirici<select name="reviewer">${root.ReviewUI.needsReviewer(r) ? '<option value="" selected disabled>Değerlendirici seç</option>' : ''}${members
-                        .filter(m => ['reviewer', 'admin'].includes(m.role))
+                        .filter(m => ['reviewer', 'admin'].includes(m.role) && m.id !== r.user_id)
                         .map(
                           m =>
                             `<option value="${e(m.id)}" ${m.id === r.reviewer_id ? 'selected' : ''}>${e(m.email)}</option>`
                         )
-                        .join('')}</select></label><button>Değerlendirici ata</button></form>`
+                        .join(
+                          ''
+                        )}</select></label><button>Değerlendirici ata</button>${r.previous_reviewer_email ? `<p class="muted">Atama izi: önceki değerlendirici ${e(r.previous_reviewer_email)}</p>` : ''}</form>`
                     : ''
-                }${canReview && !r.feedback && (admin || r.reviewer_id === me.user.id) ? `<details class="review-details"><summary>Geri bildirim hazırla</summary><p class="muted">Önce dosyayı “Ekranda aç” ile incele. Ölçüt seviyeleri ve çıktı notları adaya açılır; tek bir uygunluk puanı oluşmaz.</p>${root.ReviewUI.form(r, me)}</details>` : ''}<div class="preview-box" data-preview-box="${e(r.id)}"></div></article>`
+                }${canReview && !r.feedback && r.user_id !== me.user.id && admin && r.reviewer_id && r.reviewer_id !== me.user.id ? `<p class="muted">Bu teslim başka bir değerlendiriciye atanmış. Onun yerine değerlendirmek için önce kendine ata; atama izi kalır. <button type="button" data-self-assign="${e(r.id)}">Kendime ata</button></p>` : ''}${canReview && !r.feedback && r.user_id !== me.user.id && (r.reviewer_id === me.user.id || (admin && !r.reviewer_id)) ? `<details class="review-details"><summary>Geri bildirim hazırla</summary><p class="muted">Önce dosyayı “Ekranda aç” ile incele. Ölçüt seviyeleri ve çıktı notları adaya açılır; tek bir uygunluk puanı oluşmaz.</p>${root.ReviewUI.form(r, me)}</details>` : ''}<div class="preview-box" data-preview-box="${e(r.id)}"></div></article>`
             )
             .join('')
         : '<p>Henüz teslim yok.</p>'
@@ -322,15 +324,25 @@ ${canReview ? '</details>' : ''}${
             ),
             targets = root.ReviewUI.sortQueue(rows.filter(r => root.ReviewUI.needsReviewer(r)));
           if (!pool.length) throw Error('Önce bir kullanıcıya değerlendirici rolü ver.');
+          let skipped = 0;
           for (const r of targets) {
-            // Eşit dağıtımda en az bekleyen işi olan değerlendirici seçilir.
-            const id =
-              choice === '__balance' ? Object.entries(load).sort((a, b) => a[1] - b[1])[0][0] : choice;
+            // Eşit dağıtımda en az bekleyen işi olan değerlendirici seçilir; teslimin sahibi kendi teslimine atanmaz.
+            const free = Object.entries(load).filter(([id]) => id !== r.user_id);
+            const id = choice === '__balance' ? free.sort((a, b) => a[1] - b[1])[0]?.[0] : choice;
+            if (!id || id === r.user_id) {
+              skipped++;
+              continue;
+            }
             await api('assign', { id: r.id, reviewer: id });
             if (id in load) load[id]++;
           }
           await refresh();
-          message(targets.length + ' teslim atandı.');
+          message(
+            targets.length -
+              skipped +
+              ' teslim atandı.' +
+              (skipped ? ' ' + skipped + ' teslim seçilen kişinin kendi teslimi olduğu için atanmadı.' : '')
+          );
         });
       };
     document.getElementById('pilot-refresh').onclick = () =>
@@ -617,6 +629,17 @@ ${canReview ? '</details>' : ''}${
             message('Değerlendirici atandı.');
           });
         })
+    );
+    document.querySelectorAll('[data-self-assign]').forEach(
+      button =>
+        (button.onclick = () =>
+          job(async () => {
+            if (!confirm('Bu teslim sana atanacak; önceki değerlendirici izde kalır. Devam edilsin mi?'))
+              return;
+            await api('assign', { id: button.dataset.selfAssign, reviewer: me.user.id });
+            await refresh();
+            message('Teslim sana atandı; geri bildirimi hazırlayabilirsin.');
+          }))
     );
     document.querySelectorAll('[data-review]').forEach(
       form =>

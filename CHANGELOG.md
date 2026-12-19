@@ -2,6 +2,9 @@
 
 ## Yayımlanmamış · 18 Aralık 2026 (gece ön testi)
 
+- **Kendi teslimini değerlendirme yok (karar 19 Aralık 2026):** Değerlendirici ya da yönetici kendi vaka teslimine atanamaz ve kendi teslimine geri bildirim (taslak dahil) yazamaz; sunucu reddeder, atama listesinde teslimin sahibi görünmez, toplu atama onu atlar.
+- **Başkası adına değerlendirme yok (karar 19 Aralık 2026):** Yönetici başka değerlendiriciye atanmış teslimi değerlendirmeden önce "Kendime ata" der; atama izi yeni `pilot_assignments` tablosunda kalır (kim, kimden kime, ne zaman) ve yönetici ekranında görünür. Önceki değerlendirici artık o teslime yayımlayamaz. Veritabanı göçü: `drizzle/0005_assignment_log.sql` (`tests/check-kararlar-19.mjs`).
+
 - **Değerlendiricinin rolü değişince bekleyen teslimler sahipsiz kalmaz:** Rolü adaya düşürülen değerlendiriciye atanmış, geri bildirimi verilmemiş teslimler yönetici ekranında "atanmamış" sayılır, toplu atamaya girer ve teslimin üstünde "Atanan kişi artık değerlendirici değil" yazar. Rol değiştirilmeden önce bekleyen teslim sayısı sorulur. Eskiden seçim kutusu başka bir değerlendiriciyi seçili gösteriyor, aday geri bildirimi süresiz bekliyordu (`tests/check-reviewer-role-change.mjs`).
 - **Rol Atölyesi:** Boşluksuz uzun oturum kodu soru ekranının yan panelini taşırmıyor (hoyrat testi, tohum 20261218; ekran testi).
 - **İki sekmede yanıtlar silinmez (19 Aralık, ek tur):** Rol Atölyesi, Mizaç ya da Zihin Parkuru iki sekmede açıkken eski sekmede verilen tek yanıt öbür sekmedeki bütün yanıtların (Zihin'de geçmiş ve XP'nin) üzerine yazılıyordu. Başka sekme kaydı değiştirince sekme kaydı yeniden okur (ekran testi, `esit` bölümü).

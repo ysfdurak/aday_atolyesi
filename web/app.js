@@ -76,7 +76,11 @@ function subnav() {
     )
     .join('')}</nav>`;
 }
+// Geri bildirim düğmesi (geri-bildirim.js) üst çubuktaki yer tutucuya girer; kabuk her çizimde baştan yazıldığı için
+// düğme çizimden önce alınır, çizimden sonra yeni yer tutucuya taşınır (bindNavigation).
+let geriBildirimDugme = null;
 function shell(body) {
+  geriBildirimDugme = document.querySelector('[data-geri-bildirim-dugme]') || geriBildirimDugme;
   const p = state.profile,
     current = navGroup(route).id;
   return `<a href="#main-content" class="skip-link" data-skip>İçeriğe geç</a><header class="mobile-toolbar"><a href="#home" class="mobile-title">↗ aday atölyesi</a><button type="button" id="menu-toggle" aria-controls="workspace-menu" aria-expanded="false">Diğer <span aria-hidden="true">☰</span></button></header><div class="shell"><aside id="workspace-menu" class="side"><a class="brand" href="#home"><i>↗</i><span>aday atölyesi<small>BAŞVURUDAN GÖRÜŞMEYE</small></span></a><nav aria-label="Ana gezinme">${NAV.map(
@@ -84,7 +88,7 @@ function shell(body) {
       `<a href="#${id}" class="${current === id ? 'active' : ''}" ${current === id ? 'aria-current="page"' : ''}><span>${icon}</span>${name}</a>`
   ).join(
     ''
-  )}</nav><div class="bottom"><a class="guide-link ${route === 'guide' ? 'active' : ''}" href="#guide">? Nasıl çalışır?</a><a class="guide-link" href="/mulakat-sorulari/">Mülakat soruları</a><a class="guide-link feedback-link" href="#" data-geri-bildirim>✎ Geri bildirim ver</a><span class="tag">Sürüm ${AA_VERSION}</span></div></aside><main class="main" id="main-content" tabindex="-1"><div class="top"><span>${p ? esc(Positions.get(Positions.load(localStorage)?.positionId)?.name || p.title) : 'Kendi başlangıç noktanı bul.'}</span><span class="tag">${esc(PilotProgress.label())}</span></div>${window.AA_STATIC ? '<div class="static-banner" role="note"><b>Statik demo:</b> hesap, dosya teslimi ve İK değerlendirmesi bu sürümde kapalı. Çalışmaların bu tarayıcıda saklanır. <a href="#pilot">Ayrıntılar</a></div>' : ''}${subnav()}${body}<footer>Hazırlık amaçlıdır; işe alınma olasılığı hesaplanmaz. <a href="#guide">Verilerin nerede saklanır?</a><span class="feedback-link"> · <a href="#" data-geri-bildirim>Geri bildirim ver</a> · <a href="https://ysfdurak.com/tr/gizlilik/" rel="noopener">Gizlilik</a></span></footer></main></div><nav class="mobile-dock" aria-label="Hızlı gezinme">${[
+  )}</nav><div class="bottom"><a class="guide-link ${route === 'guide' ? 'active' : ''}" href="#guide">? Nasıl çalışır?</a><a class="guide-link" href="/mulakat-sorulari/">Mülakat soruları</a><a class="guide-link feedback-link" href="#" data-geri-bildirim>✎ Geri bildirim ver</a><span class="tag">Sürüm ${AA_VERSION}</span></div></aside><main class="main" id="main-content" tabindex="-1"><div class="top"><span>${p ? esc(Positions.get(Positions.load(localStorage)?.positionId)?.name || p.title) : 'Kendi başlangıç noktanı bul.'}</span><span class="tag">${esc(PilotProgress.label())}</span><span data-geri-bildirim-yer></span></div>${window.AA_STATIC ? '<div class="static-banner" role="note"><b>Statik demo:</b> hesap, dosya teslimi ve İK değerlendirmesi bu sürümde kapalı. Çalışmaların bu tarayıcıda saklanır. <a href="#pilot">Ayrıntılar</a></div>' : ''}${subnav()}${body}<footer>Hazırlık amaçlıdır; işe alınma olasılığı hesaplanmaz. <a href="#guide">Verilerin nerede saklanır?</a><span class="feedback-link"> · <a href="#" data-geri-bildirim>Geri bildirim ver</a> · <a href="https://ysfdurak.com/tr/gizlilik/" rel="noopener">Gizlilik</a></span></footer></main></div><nav class="mobile-dock" aria-label="Hızlı gezinme">${[
     ['home', 'Alanım'],
     ['plan', 'Plan'],
     ['modules', 'Atölyeler'],
@@ -322,6 +326,9 @@ async function render(options = {}) {
   lastRoute = hash;
 }
 function bindNavigation() {
+  const gbYer = $('[data-geri-bildirim-yer]');
+  if (gbYer && geriBildirimDugme?.getAttribute('data-yer') === 'yuva' && !gbYer.contains(geriBildirimDugme))
+    gbYer.appendChild(geriBildirimDugme);
   // Telefonda sekmeler yana kayar; seçili sekme ekran dışında kalmasın.
   const nav = $('.subnav'),
     current = nav?.querySelector('a.active');

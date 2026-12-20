@@ -2,6 +2,7 @@
 
 ## Yayımlanmamış · 18 Aralık 2026 (gece ön testi)
 
+- **Geri bildirim düğmesine yer tutucu (20 Aralık 2026):** Resmî adres dışındaki kopyalarda düğme telefonda açılıştan sonra üst çubuğa girip yanındakileri kaydırıyordu; artık üst çubuktaki yer tutucuya beklemeden girer, sayfa değişince de orada kalır (ortak ekran testi `kayma`).
 - **Kendi teslimini değerlendirme yok (karar 19 Aralık 2026):** Değerlendirici ya da yönetici kendi vaka teslimine atanamaz ve kendi teslimine geri bildirim (taslak dahil) yazamaz; sunucu reddeder, atama listesinde teslimin sahibi görünmez, toplu atama onu atlar.
 - **Başkası adına değerlendirme yok (karar 19 Aralık 2026):** Yönetici başka değerlendiriciye atanmış teslimi değerlendirmeden önce "Kendime ata" der; atama izi yeni `pilot_assignments` tablosunda kalır (kim, kimden kime, ne zaman) ve yönetici ekranında görünür. Önceki değerlendirici artık o teslime yayımlayamaz. Veritabanı göçü: `drizzle/0005_assignment_log.sql` (`tests/check-kararlar-19.mjs`).
 

@@ -2281,3 +2281,18 @@ dd,
 li {
   overflow-wrap: anywhere;
 }
+
+/* Geri bildirim düğmesinin üst çubuktaki yeri: açılışta yer ayrılır, düğme gelince hiçbir şey kaymaz */
+[data-geri-bildirim-yer] {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.top .tag {
+  margin-left: auto;
+}
+[data-geri-bildirim-yer][hidden],
+html[data-olcum-resmi] [data-geri-bildirim-yer] {
+  display: none;
+}

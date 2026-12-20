@@ -77,7 +77,8 @@ function subnav() {
     .join('')}</nav>`;
 }
 // Geri bildirim düğmesi (geri-bildirim.js) üst çubuktaki yer tutucuya girer; kabuk her çizimde baştan yazıldığı için
-// düğme çizimden önce alınır, çizimden sonra yeni yer tutucuya taşınır (bindNavigation).
+// düğme çizimden önce alınır, çizimden sonra yeni yer tutucuya taşınır (bindNavigation). Şablon (sürüm 5) yeni yer
+// tutucuyu kendisi de bulur ama 500 ms sonra; bu taşıma olmazsa düğme her sayfa geçişinde o kadar görünmez kalır.
 let geriBildirimDugme = null;
 function shell(body) {
   geriBildirimDugme = document.querySelector('[data-geri-bildirim-dugme]') || geriBildirimDugme;

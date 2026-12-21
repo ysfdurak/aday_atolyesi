@@ -271,16 +271,21 @@ async function render(options = {}) {
   const needsCases =
       ['cases', 'pilot', 'growth', 'rehearsal', 'file-work', 'kalibrasyon', 'ornek-teslim'].includes(route) &&
       !CaseContent.ready(),
-    needsFeedback = route === 'growth' && !ResponseContent.ready();
-  if (needsCases || needsFeedback) {
+    needsFeedback = route === 'growth' && !ResponseContent.ready(),
+    // Açılış ekranı dışındaki ekranların betikleri ilk çizimden sonra iner (content-loader.js → WorkspaceModules)
+    needsModules = route !== 'home' && !!window.WorkspaceModules && !WorkspaceModules.ready();
+  if (needsCases || needsFeedback || needsModules) {
     $('#app').innerHTML = shell(
-      '<section class="card loading-state" role="status"><span class="loading-dot" aria-hidden="true"></span><h1>Çalışma dosyası açılıyor…</h1><p>Vaka belgelerini hazırlıyoruz.</p></section>'
+      needsCases || needsFeedback
+        ? '<section class="card loading-state" role="status"><span class="loading-dot" aria-hidden="true"></span><h1>Çalışma dosyası açılıyor…</h1><p>Vaka belgelerini hazırlıyoruz.</p></section>'
+        : '<section class="card loading-state" role="status"><span class="loading-dot" aria-hidden="true"></span><h1>Ekran açılıyor…</h1><p>Çalışma araçlarını hazırlıyoruz.</p></section>'
     );
     bindNavigation();
     try {
       await Promise.all([
         needsCases ? CaseContent.load() : Promise.resolve(),
         needsFeedback ? ResponseContent.load() : Promise.resolve(),
+        needsModules ? WorkspaceModules.load() : Promise.resolve(),
       ]);
     } catch (err) {
       if (ticket !== renderTicket) return;
@@ -310,10 +315,10 @@ async function render(options = {}) {
       growth: window.GrowthUI?.view,
       rehearsal: window.RehearsalUI?.view,
       'file-work': window.FileWorkUI?.view,
-      pilot: PilotUI.view,
+      pilot: window.PilotUI?.view,
       kalibrasyon: window.CalibrationUI?.view,
       'ornek-teslim': window.CalibrationUI?.sampleView,
-      cases: CaseUI.view,
+      cases: window.CaseUI?.view,
     }[route] || home
   )();
   $('#app').innerHTML = shell(body);
@@ -325,6 +330,23 @@ async function render(options = {}) {
     if (lastRoute !== hash) document.querySelector('h1')?.focus({ preventScroll: true });
   }
   lastRoute = hash;
+  // Açılış ekranı çizildi: öteki ekranların betikleri şimdi iner; inince bu çizime onların bağları eklenir (yeniden
+  // çizilmez: İngilizce turun karşılıkları silinip yeniden eklenirken ekran kayıyordu). Arada yeni çizim olduysa o bağlar.
+  if (route === 'home' && window.WorkspaceModules && !WorkspaceModules.ready())
+    WorkspaceModules.load()
+      .then(() => {
+        if (ticket === renderTicket) bindScreens();
+      })
+      .catch(() => {}); // başka ekran açılınca yeniden denenir ve hata orada gösterilir
+}
+// Ekran betiklerinin bağları. Bu betikler açılışta ilk çizimden sonra iner (content-loader.js → WorkspaceModules); açılış
+// ekranında inince yalnız bu kısım çalışır (render sonu).
+function bindScreens() {
+  window.GrowthUI?.bind();
+  window.RehearsalUI?.bind();
+  window.FileWorkUI?.bind();
+  if (CaseContent.ready()) window.CaseUI?.bind();
+  window.PilotUI?.bind();
 }
 function bindNavigation() {
   const gbYer = $('[data-geri-bildirim-yer]');
@@ -358,11 +380,7 @@ function bindNavigation() {
 function bind() {
   bindNavigation();
   WorkspaceUX.bind();
-  window.GrowthUI?.bind();
-  window.RehearsalUI?.bind();
-  window.FileWorkUI?.bind();
-  if (CaseContent.ready()) CaseUI.bind();
-  PilotUI.bind();
+  bindScreens();
   if (route === 'kalibrasyon') window.CalibrationUI?.bind($('#app'));
   PilotProgress.refresh();
   $('#profile')?.addEventListener('submit', e => {

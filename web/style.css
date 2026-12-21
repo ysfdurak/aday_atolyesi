@@ -2296,3 +2296,15 @@ li {
 html[data-olcum-resmi] [data-geri-bildirim-yer] {
   display: none;
 }
+
+/* İlk açılışın önceden çizimi (index.html .ilk-cizim, tools/build-first-paint.cjs; gösterme kararı ilk-cizim.js).
+   display: contents: çizim #app'in doğrudan çocukları gibi yerleşir, app.js aynı çizimi yazınca hiçbir şey kaymaz. */
+.ilk-cizim {
+  display: none;
+}
+html[data-ilk-cizim] .ilk-cizim {
+  display: contents;
+}
+html[data-ilk-cizim] #app > .acilis-yer {
+  display: none;
+}

@@ -2,6 +2,7 @@
 
 ## Yayımlanmamış · 18 Aralık 2026 (gece ön testi)
 
+- **Açılış hızı (21 Aralık 2026):** İlk kez gelen ziyaretçinin açılış ekranı sayfayla birlikte önceden çizilmiş gelir (`tools/build-first-paint.cjs`, `web/ilk-cizim.js`); açılışta kullanılmayan dokuz ekran betiği (~210 KB) ilk çizimden sonra iner (`content-loader.js` → `WorkspaceModules`). Telefonda yavaş ağda ilk ekran 3,8 sn'den 0,8 sn'ye (kaydı olan ziyaretçide ~2,6 sn'ye) indi; ekran testindeki gevşek LCP sınırı kalktı.
 - **Güvenlik: Docker imajı Node.js 26.15.1'e sabitlendi (21 Aralık 2026):** `node:26-bookworm-slim` yerine `node:26.15.1-bookworm-slim` (derleme ve çalışma aşaması). CVE-2026-143945, `JSON.parse` açığı; 26.15.0 ve öncesi etkilenir. Genel `26` etiketi sunucudaki derleme önbelleğinde eski 26.x ile kalabiliyordu. Uygulama kodu değişmedi.
 - **Geri bildirim düğmesine yer tutucu (20 Aralık 2026):** Resmî adres dışındaki kopyalarda düğme telefonda açılıştan sonra üst çubuğa girip yanındakileri kaydırıyordu; artık üst çubuktaki yer tutucuya beklemeden girer, sayfa değişince de orada kalır (ortak ekran testi `kayma`).
 - **Kendi teslimini değerlendirme yok (karar 19 Aralık 2026):** Değerlendirici ya da yönetici kendi vaka teslimine atanamaz ve kendi teslimine geri bildirim (taslak dahil) yazamaz; sunucu reddeder, atama listesinde teslimin sahibi görünmez, toplu atama onu atlar.

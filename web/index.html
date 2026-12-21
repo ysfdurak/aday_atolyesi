@@ -29,10 +29,18 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css" />
+    <!-- İlk kez gelen ziyaretçide önceden çizilmiş açılış ekranı gösterilsin mi (stilden sonra, gövdeden önce) -->
+    <script src="ilk-cizim.js"></script>
   </head>
   <body>
     <div id="app">
-      <main class="narrow" style="margin: 0 auto; padding: calc(10vh + 24px) 24px 24px">
+      <!-- İlk kez gelen ziyaretçinin açılış ekranı önceden çizilmiş hâliyle (tools/build-first-paint.cjs üretir, elle
+           değiştirme). ilk-cizim.js yalnız kaydı olmayan ziyaretçide gösterir; app.js açılınca #app'i aynı çizimle değiştirir. -->
+      <!-- ilk-cizim:basla --><div class="ilk-cizim"><a href="#main-content" class="skip-link" data-skip>İçeriğe geç</a><header class="mobile-toolbar"><a href="#home" class="mobile-title">↗ aday atölyesi</a><button type="button" id="menu-toggle" aria-controls="workspace-menu" aria-expanded="false">Diğer <span aria-hidden="true">☰</span></button></header><div class="shell"><aside id="workspace-menu" class="side"><a class="brand" href="#home"><i>↗</i><span>aday atölyesi<small>BAŞVURUDAN GÖRÜŞMEYE</small></span></a><nav aria-label="Ana gezinme"><a href="#home" class="active" aria-current="page"><span>◈</span>Çalışma alanım</a><a href="#plan" class="" ><span>◷</span>Hazırlık planım</a><a href="#modules" class="" ><span>▦</span>Atölyeler</a><a href="#cases" class="" ><span>◇</span>Vaka Atölyesi</a><a href="#examples" class="" ><span>◎</span>Mülakat hazırlığı</a><a href="#growth" class="" ><span>↗</span>Gelişimim</a><a href="#pilot" class="" ><span>⚙</span>Hesap ve ayarlar</a></nav><div class="bottom"><a class="guide-link " href="#guide">? Nasıl çalışır?</a><a class="guide-link" href="/mulakat-sorulari/">Mülakat soruları</a><a class="guide-link feedback-link" href="#" data-geri-bildirim>✎ Geri bildirim ver</a><span class="tag">Sürüm 0.25.0</span></div></aside><main class="main" id="main-content" tabindex="-1"><div class="top"><span>Kendi başlangıç noktanı bul.</span><span class="tag">Hesap kontrol ediliyor · çalışma kaydı bu cihazda</span><span data-geri-bildirim-yer></span></div><div id="dashboard-account"></div><section class="dashboard-hero"><div><span class="eyebrow">Hazırlığına buradan başla</span><h1>Hedefin belli olsun.<br><em>İlk adımın da.</em></h1><p class="muted">Pozisyonunu seç; sınav pratiği, rol kararları ve şirket vakaları için bir çalışma sırası oluştur.</p><div class="pillrow"><span>Sınav, deneyim ve vaka hazırlığı tek yerde</span></div></div><article class="next-action" id="dashboard-next"><span class="eyebrow">İlk adım · yaklaşık 2 dakika</span><h2>Önce hedefini belirle</h2><p>Pozisyonunu, tarihini ve günlük zamanını seç.</p><div class="actions"><a class="btn primary" href="#start">Hedefimi belirle <span aria-hidden="true">→</span></a></div><small>2 dk çalışma bloğu</small></article></section>
+<section class="card how-it-works"><h2>Nasıl ilerlersin?</h2><ol class="steps-list"><li><b>Hedefini belirle.</b> Pozisyonu, tarihi ve günlük süreni seç; uygulama sana günlük bir plan çıkarır.</li><li><b>Her gün tek adımı yap.</b> Plan seni sırasıyla sınav pratiğine, rol sorularına ve şirket vakalarına götürür. Vakada belgeleri inceler, kararını gerekçesiyle yazarsın.</li><li><b>Deneyimini görüşmeye taşı.</b> Kendi yaşadığın olayları deneyim örneği olarak yaz, mülakat dosyanda topla ve prova et.</li></ol><p class="muted">Ayrıntılar ve kullanılan terimler: <a class="btn " href="#guide">Nasıl çalışır? <span aria-hidden="true">→</span></a></p></section><div class="workspace-overview"><h2>Çalışmaların bir bakışta</h2><p class="muted">Tamamladığın çalışmaların sayısı.</p><a class="card sample-entry" href="#ornek-teslim"><span class="num">HENÜZ ÇALIŞMA YOK</span><strong>Değerlendirilmiş örnek teslimi incele</strong><span>Bir vakaya verilmiş örnek cevabın her yetkinlikte hangi düzeyi, neden aldığını gör.</span><b aria-hidden="true">↗</b></a><div class="grid status-cards"><a class="card status-card" href="/modules/zihin/index.html#orientation"><span class="num">Sınav pratiği</span><strong>Deneme henüz yok</strong><span>Gerçek denemenin kendi sonucu</span><b aria-hidden="true">↗</b></a><a class="card status-card" href="/modules/mizac/index.html"><span class="num">Çalışma tercihleri</span><strong>0/96 ifade</strong><span>Öz bildirim · bölerek tamamlayabilirsin</span><b aria-hidden="true">↗</b></a><a class="card status-card" href="/modules/rol/index.html"><span class="num">Rol kararları</span><strong>Paketini seç</strong><span>Pozisyonunu ve yetkinliklerini belirle</span><b aria-hidden="true">↗</b></a></div></div>
+<div class="grid2" style="margin-top:20px"><section class="card"><span class="num">UYGULAMAYA TAŞI</span><h2>Şirket vakalarında karar ver</h2><p id="dashboard-case-progress">0 başlanan · 0 teslimi olan · 0 insan incelemesi bulunan vaka.</p><a class="btn " href="#cases">İlk şirket dosyasını keşfet <span aria-hidden="true">→</span></a></section><section class="card"><span class="num">GÖRÜŞMEYE HAZIRLAN</span><h2>Deneyimini dayanağıyla anlat</h2><p>0 deneyim kaydı. Kendi katkını, alternatifini ve sonucunu seçtiğin örneklerle görünür kıl.</p><div class="actions"><a class="btn " href="#examples">Deneyim örneği yaz <span aria-hidden="true">→</span></a><a class="btn " href="#dossier">Mülakat dosyam <span aria-hidden="true">→</span></a><a class="btn " href="#rehearsal">Mülakat provam <span aria-hidden="true">→</span></a></div></section></div>
+<div id="dashboard-save"><section class="save-strip"><div><b>Çalışman şu an yalnız bu cihazda.</b><p>Tarayıcı verisi silinirse kaybolabilir. Hesabında otomatik kaydı açarak koruyabilirsin.</p></div><a class="btn " href="#pilot">Otomatik kaydı aç <span aria-hidden="true">→</span></a></section></div><footer>Hazırlık amaçlıdır; işe alınma olasılığı hesaplanmaz. <a href="#guide">Verilerin nerede saklanır?</a><span class="feedback-link"> · <a href="#" data-geri-bildirim>Geri bildirim ver</a> · <a href="https://ysfdurak.com/tr/gizlilik/" rel="noopener">Gizlilik</a></span></footer></main></div><nav class="mobile-dock" aria-label="Hızlı gezinme"><a href="#home" aria-current="page">Alanım</a><a href="#plan" >Plan</a><a href="#modules" >Atölyeler</a><a href="#cases" >Vakalar</a><a href="#examples" >Mülakat</a></nav></div><!-- ilk-cizim:bitir -->
+      <main class="narrow acilis-yer" style="margin: 0 auto; padding: calc(10vh + 24px) 24px 24px">
         <h1>Hazırlık alanın açılıyor…</h1>
         <p>Çalışma araçlarını hazırlıyoruz.</p>
         <noscript><p>Bu çalışma alanı için tarayıcında JavaScript açık olmalı.</p></noscript>
@@ -49,26 +57,18 @@
     <script defer src="en-tour.js"></script>
     <script defer src="case-engine.js"></script>
     <script defer src="learning-engine.js"></script>
-    <script defer src="case-ui.js"></script>
-    <script defer src="learning-ui.js"></script>
     <script defer src="module-contracts.js"></script>
     <script defer src="core.js"></script>
     <script defer src="preparation-plan.js"></script>
     <script defer src="pilot-progress.js"></script>
     <script defer src="account-sync.js"></script>
     <script defer src="reliability.js"></script>
-    <script defer src="rubric-examples.js"></script>
-    <script defer src="review-ui.js"></script>
-    <script defer src="calibration-ui.js"></script>
-    <script defer src="pilot-ui.js"></script>
     <script defer src="evidence-engine.js"></script>
     <script defer src="workspace-ux.js"></script>
     <script defer src="position-paths.js"></script>
     <script defer src="growth-engine.js"></script>
-    <script defer src="growth-ui.js"></script>
     <script defer src="rehearsal-engine.js"></script>
-    <script defer src="rehearsal-ui.js"></script>
-    <script defer src="file-work-ui.js"></script>
+    <!-- Öteki ekranların betikleri (case-ui, pilot-ui, growth-ui…) ilk çizimden sonra iner: content-loader.js → WorkspaceModules -->
     <script defer src="app.js"></script>
   </body>
 </html>

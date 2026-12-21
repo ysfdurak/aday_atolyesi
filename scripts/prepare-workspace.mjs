@@ -6,6 +6,7 @@ execFileSync(process.execPath, ['tools/build-role-bank.cjs']);
 execFileSync(process.execPath, ['tools/build-module-contracts.cjs']);
 execFileSync(process.execPath, ['tools/build-case-index.cjs']);
 execFileSync(process.execPath, ['tools/build-feedback.cjs']);
+execFileSync(process.execPath, ['tools/build-first-paint.cjs']); // ilk açılışın önceden çizimi (web/index.html)
 const context = { window: {} };
 vm.runInNewContext(readFileSync('web/case-data.js', 'utf8'), context);
 writeFileSync(

@@ -613,9 +613,5 @@
    ],
    "kontrol": "() => { const s = JSON.parse(localStorage.getItem('aa-state-v1') || '{}'); const ids = (s.examples || []).map(e => e.id); return ids.includes('iki-sekme-a') && ids.includes('iki-sekme-b') || ('kayıtta: ' + (ids.join(', ') || 'örnek yok')) }"
   }
- ],
- "kayma": {
-  "lcp": 5000,
-  "gerekce": "İlk ekran (#dashboard-next) 29 ertelenmiş betiğin hepsi gelince çiziliyor; yerel demo sunucusu sıkıştırmadan ~590 KB gönderiyor (canlıda Cloudflare sıkıştırıyor). Telefonda 3,7–4,2 sn. Düzeltme ilk ekranı HTML'de çizmek ya da betikleri birleştirmek: büyük iş, ayrı ele alınacak."
- }
+ ]
 }

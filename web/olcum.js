@@ -15,6 +15,8 @@
     document.head.appendChild(g);
     return;
   }
+  // Resmî demoda köşe düğmesi yok (geri bildirim kenar menüsünden açılır): üst çubuktaki yer tutucu boş yer kaplamasın.
+  document.documentElement.setAttribute('data-olcum-resmi', '');
   // Atölye modülleri (/modules/zihin|mizac|rol/) ayrı sayfadır: ekran adına modül adı önek olarak eklenir
   // (ör. "zihin", "zihin-exam", "mizac"); yoksa modül içindeki "home" ana uygulamanın "home"u ile karışırdı.
   var modul = (location.pathname.match(/\/modules\/([a-z]+)\//) || [])[1] || '';

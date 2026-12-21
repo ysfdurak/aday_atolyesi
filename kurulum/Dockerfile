@@ -5,7 +5,7 @@
 # Çalışma zamanı: Cloudflare'in açık kaynak Workers çalışma zamanı workerd, wrangler'ın yerel kipiyle (İvme ile aynı yol).
 # Veritabanı D1 (SQLite) ve dosyalar R2 (dosya sistemi) /veri biriminde durur. Kimliği kurumun ters vekili doğrular.
 
-FROM node:26-bookworm-slim AS derleme
+FROM node:26.15.1-bookworm-slim AS derleme
 WORKDIR /kaynak
 ENV CI=true
 COPY package.json package-lock.json ./
@@ -16,7 +16,7 @@ COPY . .
 RUN CLOUDFLARE_ENV=kurum npm run build \
  && node -e "const w=require('./dist/server/wrangler.json');if(w.vars.AA_VITRIN!=='0'||(w.triggers?.crons||[]).length)throw Error('kurum ayarı değil')"
 
-FROM node:26-bookworm-slim
+FROM node:26.15.1-bookworm-slim
 LABEL org.opencontainers.image.title="Aday Atölyesi" \
       org.opencontainers.image.source="https://github.com/ysfdurak/aday_atolyesi" \
       org.opencontainers.image.licenses="LicenseRef-PolyForm-Shield-1.0.0" \

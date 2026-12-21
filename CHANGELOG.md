@@ -2,6 +2,7 @@
 
 ## Yayımlanmamış · 18 Aralık 2026 (gece ön testi)
 
+- **Güvenlik: Docker imajı Node.js 26.15.1'e sabitlendi (21 Aralık 2026):** `node:26-bookworm-slim` yerine `node:26.15.1-bookworm-slim` (derleme ve çalışma aşaması). CVE-2026-143945, `JSON.parse` açığı; 26.15.0 ve öncesi etkilenir. Genel `26` etiketi sunucudaki derleme önbelleğinde eski 26.x ile kalabiliyordu. Uygulama kodu değişmedi.
 - **Geri bildirim düğmesine yer tutucu (20 Aralık 2026):** Resmî adres dışındaki kopyalarda düğme telefonda açılıştan sonra üst çubuğa girip yanındakileri kaydırıyordu; artık üst çubuktaki yer tutucuya beklemeden girer, sayfa değişince de orada kalır (ortak ekran testi `kayma`).
 - **Kendi teslimini değerlendirme yok (karar 19 Aralık 2026):** Değerlendirici ya da yönetici kendi vaka teslimine atanamaz ve kendi teslimine geri bildirim (taslak dahil) yazamaz; sunucu reddeder, atama listesinde teslimin sahibi görünmez, toplu atama onu atlar.
 - **Başkası adına değerlendirme yok (karar 19 Aralık 2026):** Yönetici başka değerlendiriciye atanmış teslimi değerlendirmeden önce "Kendime ata" der; atama izi yeni `pilot_assignments` tablosunda kalır (kim, kimden kime, ne zaman) ve yönetici ekranında görünür. Önceki değerlendirici artık o teslime yayımlayamaz. Veritabanı göçü: `drizzle/0005_assignment_log.sql` (`tests/check-kararlar-19.mjs`).

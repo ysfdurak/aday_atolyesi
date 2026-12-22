@@ -27,6 +27,8 @@ const SCRIPTS = [
   'position-paths.js',
   'growth-engine.js',
   'rehearsal-engine.js',
+  'ortak-arayuz.js',
+  'ortak-metin.js',
   'app.js',
 ];
 const START = '<!-- ilk-cizim:basla -->',
@@ -50,7 +52,14 @@ function firstPaint() {
     store = new Map(),
     origin = 'https://aday.ysfdurak.com',
     w = {
-      location: { href: origin + '/workspace', origin, hostname: 'aday.ysfdurak.com', pathname: '/workspace', search: '', hash: '' },
+      location: {
+        href: origin + '/workspace',
+        origin,
+        hostname: 'aday.ysfdurak.com',
+        pathname: '/workspace',
+        search: '',
+        hash: '',
+      },
       localStorage: {
         getItem: k => (store.has(k) ? store.get(k) : null),
         setItem: (k, v) => store.set(k, String(v)),
@@ -113,9 +122,11 @@ function firstPaint() {
     if (f === 'site-base.js') w.document.currentScript = { src: origin + '/site-base.js', dataset: {} };
     vm.runInContext(fs.readFileSync('web/' + f, 'utf8'), w, { filename: 'web/' + f });
   }
-  if (!app.innerHTML.includes('id="dashboard-next"')) throw Error('İlk çizimde açılış ekranı yok: ' + app.innerHTML.slice(0, 200));
+  if (!app.innerHTML.includes('id="dashboard-next"'))
+    throw Error('İlk çizimde açılış ekranı yok: ' + app.innerHTML.slice(0, 200));
   // Tarihe bağlı metin olmamalı: önceden çizim derlendiği günden bağımsız aynı kalmalı.
-  if (/\d{1,2}\.\d{1,2}\.\d{4}|\b20\d\d-\d\d-\d\d\b/.test(app.innerHTML)) throw Error('İlk çizimde tarih var; önceden çizilemez.');
+  if (/\d{1,2}\.\d{1,2}\.\d{4}|\b20\d\d-\d\d-\d\d\b/.test(app.innerHTML))
+    throw Error('İlk çizimde tarih var; önceden çizilemez.');
   return app.innerHTML;
 }
 
@@ -123,7 +134,8 @@ const html = fs.readFileSync('web/index.html', 'utf8'),
   a = html.indexOf(START),
   b = html.indexOf(END);
 if (a < 0 || b < a) throw Error('web/index.html içinde ' + START + ' … ' + END + ' işaretleri yok.');
-const next = html.slice(0, a + START.length) + '<div class="ilk-cizim">' + firstPaint() + '</div>' + html.slice(b);
+const next =
+  html.slice(0, a + START.length) + '<div class="ilk-cizim">' + firstPaint() + '</div>' + html.slice(b);
 if (process.argv.includes('--check')) {
   if (next !== html) {
     console.error('web/index.html içindeki ilk çizim güncel değil: node tools/build-first-paint.cjs');

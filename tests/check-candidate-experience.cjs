@@ -241,6 +241,7 @@ c.document = {
 };
 c.location = { hash: '#cases' };
 c.state = st;
+vm.runInContext(fs.readFileSync('web/ortak-metin.js', 'utf8'), c);
 vm.runInContext(fs.readFileSync('web/case-ui.js', 'utf8'), c);
 c.CaseUI.bind();
 filterNodes.get('caseSearch').value = 'ŞUBE'.toLocaleLowerCase('tr-TR');

@@ -2,10 +2,12 @@ name: Yük testi ve ajan
 # Aralık 2026 kararı: 1000 eşzamanlı ziyaretçi (k6, tools/yuk-testi/senaryo.js) ve kullanıcı gibi gezen ortak ajan
 # (ysfdurak.com/sablonlar/kurum-paketi/yuk/ajan.py, tests/yuk/senaryo.py). Uygulama yerel Workers çalışma zamanında
 # (wrangler dev, yerel D1 + R2, vitrin ayarlarıyla) koşar; canlı demoya dokunulmaz.
-# Pazartesi 05:53 TR = 02:53 UTC; elle: Actions → Yük testi ve ajan → Run workflow.
+# Her gece 05:53 TR (ysfdurak.com/sunucu/tetik/takvim.txt; aşağıdaki haftalık cron yedektir); elle: Actions → Yük testi ve ajan → Run workflow.
 on:
   schedule:
     - cron: '53 2 * * 1'   # Pazartesi 05:53 TR
+  pull_request:
+    paths: ['tools/yuk-testi/**', '.github/workflows/yuk-testi.yml']
   workflow_dispatch:
     inputs:
       kisi:
@@ -40,7 +42,7 @@ jobs:
           curl -sSL https://github.com/grafana/k6/releases/download/v1.4.2/k6-v1.4.2-linux-amd64.tar.gz | tar xz
           sudo mv k6-v1.4.2-linux-amd64/k6 /usr/local/bin/k6
       - name: Yük testi
-        # Eşik aşılırsa iş kırmızı olur ama ajan yine çalışır; sonuç dosyası artefakt olarak kalır.
+        # Eşik aşılsa da ajan çalışır; kırmızı kararı sondaki "Sonuç sınırı" adımında, sonuç dosyası artefakt olarak kalır.
         continue-on-error: true
         run: mkdir -p sonuc && k6 run -q -e HEDEF=http://127.0.0.1:8787 -e KISI=${{ inputs.kisi || '1000' }} -e ARTIS=60s -e SURE=120s --summary-export sonuc/k6.json tools/yuk-testi/senaryo.js | tee sonuc/k6.txt
       - name: Ortak ajan
@@ -55,6 +57,9 @@ jobs:
           AXE_JS=/tmp/axe/node_modules/axe-core/axe.min.js python /tmp/ysf/sablonlar/kurum-paketi/yuk/ajan.py \
             --adres http://127.0.0.1:8787/ --senaryo tests/yuk/senaryo.py --cikti sonuc/ajan --sure 1500 \
             --personalar gezgin,form,telefon,baglanti,kotu_niyet,erisim
+      - name: Sonuç sınırı (1000 kişide en çok %1 hata; ajanın bulgusu kendi adımını kırmızı yapar)
+        if: always()
+        run: node tools/yuk-testi/sinir.mjs sonuc/k6.json
       - uses: actions/upload-artifact@v7
         if: always()
         with:

@@ -143,7 +143,7 @@
     };
   }
   function filter() {
-    const q = document.getElementById('caseSearch')?.value.trim().toLocaleLowerCase('tr-TR') || '',
+    const q = document.getElementById('caseSearch')?.value || '',
       status = document.getElementById('caseStatus')?.value || '',
       l = document.getElementById('caseLevel').value,
       k = document.getElementById('caseKind').value,
@@ -151,7 +151,7 @@
     let n = 0;
     document.querySelectorAll('[data-case-card]').forEach(el => {
       const show =
-        (!q || el.dataset.search.includes(q)) &&
+        OrtakMetin.ara(q, el.dataset.search) &&
         (!status || el.dataset.status === status) &&
         (!l || el.dataset.level === l) &&
         (!k || el.dataset.kind === k) &&

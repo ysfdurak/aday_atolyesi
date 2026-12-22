@@ -552,6 +552,7 @@ async function restore(e) {
   }
 }
 window.addEventListener('hashchange', () => render());
+OrtakArayuz.sayiAlaniKoru(); // sayfayı kaydırmak odaktaki sayı alanını değiştirmesin
 window.addEventListener('pageshow', () => {
   state = AA.read(localStorage, AA.KEY, AA.blank());
   render();

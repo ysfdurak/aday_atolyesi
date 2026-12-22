@@ -66,7 +66,6 @@ ev('var perfect=Array.from({length:5},(_,i)=>Object.fromEntries(ITEMS.map(q=>[q.
 assert(ev('analyzeMatrix(perfect).every(d=>Math.abs(d.alpha-1)<1e-10)'));
 ev('var constant=Array.from({length:5},()=>Object.fromEntries(ITEMS.map(q=>[q.id,3])));');
 assert(ev('analyzeMatrix(constant).every(d=>d.alpha===null)'));
-assert.equal(ev('parseCSV(\'a,b\\n"x,y","z"\\n\')[1][0]'), 'x,y');
 ev(
   `var header=['participant_id','form_version',...ITEMS.map(q=>q.id)];var row=['P1','0.2',...ITEMS.map(q=>3)];var imported=pilotRows([header,row,row,['P2','0.1',...ITEMS.map(q=>3)],['P3','0.2',...ITEMS.map(q=>'')]]);`
 );
@@ -75,6 +74,12 @@ assert.equal(ev('imported.duplicate'), 1);
 assert.equal(ev('imported.wrongVersion'), 1);
 assert.equal(ev('imported.invalid'), 1);
 assert.throws(() => ev("pilotRows([['extra']])"));
+// Türkçe Excel sürümü 0,2 yazar: aynı sürüm sayılır (22 Aralık 2026; eski kodda bütün kayıtlar "sürüm dışı" idi)
+assert.equal(ev("pilotRows([header,['P1','0,2',...ITEMS.map(q=>3)]]).matrix.length"), 1);
+// CSV okuma ortak pakette: modülde ikinci bir CSV çözücü yok, File.text() ile okunmaz
+const arastirma = fs.readFileSync('web/modules/mizac/research.js', 'utf8');
+assert(!/file\.text\(\)|function parseCSV/.test(arastirma));
+assert(arastirma.includes("import('../../ice-aktarma.js')"));
 ev('research()');
 assert(elements.app.innerHTML.includes('Pilot veri laboratuvarı'));
 console.log(

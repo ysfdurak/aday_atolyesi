@@ -100,7 +100,8 @@ kullanıyorsanız aynı iki başlığı ekleyen bir kural yeterlidir.
 | Soru | Cevap |
 |---|---|
 | Veri nerede? | Docker birimi `aday-veri` → konteynerde `/veri` (SQLite ve dosyalar). |
-| Yedek | `docker run --rm -v aday_aday-veri:/veri:ro -v "$PWD":/yedek busybox tar czf /yedek/aday-$(date +%F).tar.gz -C /veri .` (çalışırken alınabilir; tutarlı kopya için önce `docker compose stop`). |
+| Yedek | Önce durdurun, sonra kopyalayın, sonra başlatın (birkaç saniye): `docker compose stop && docker run --rm -v aday_aday-veri:/veri:ro -v "$PWD":/yedek busybox tar czf /yedek/aday-$(date +%F).tar.gz -C /veri . ; docker compose start`. Çalışırken alınan kopya bozuk çıkabilir: veritabanı kopyalama sırasında yazmaya devam eder. |
+| Geri yükleme | `docker compose stop` → birimdeki dosyaları başka yere alın → `docker run --rm -v aday_aday-veri:/veri -v "$PWD":/yedek busybox sh -c "find /veri -mindepth 1 -delete && tar xzf /yedek/aday-<tarih>.tar.gz -C /veri"` → `docker compose start`. Yılda birkaç kez ayrı bir makinede deneyin. |
 | Güncelleme | `.env`'de `ADAY_SURUM`'u yeni sürüm yapın → `docker compose pull && docker compose up -d`; tablolar açılışta güncellenir, veri korunur. |
 | İnternetsiz kurulum | Release'teki `aday_atolyesi-<sürüm>-docker-imaji.tar.gz` → `docker load -i …` |
 | Dışarıya ne gider? | Hiçbir şey. Çalışma zamanının istatistik, sürüm sorgusu ve veritabanı gezgini kapalıdır; imaj CI'da ağsız (`--network none`) denenir (`kurulum/duman-testi.sh`). |

@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 3 · Yaklaşık 75 dakika
 
-Vera Uzmanlık Hizmetleri’nde dört kişilik ekibin gelecek hafta planı hazırlanıyor. Bölüm yöneticisi iş dağılımını ve ekip görüşmesini senden devralmanı istedi. Ekip üyelerinden yazılı görüşler geldi.
+Vera Uzmanlık Hizmetleri’nde dört kişilik ekibin haftaya planı yapılıyor. Bölüm yöneticin işi dağıtmayı ve ekiple konuşmayı bu kez sana bıraktı. Herkes ne düşündüğünü yazıp göndermiş.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Vera Uzmanlık Hizmetleri
 
@@ -16,7 +16,7 @@ Haftalık çizelgede önce müşteri işi, sonra şirket içi görevler yer alı
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+İşi kim yürütüyor, kararı kim veriyor? Tablo bunun için. İsimler kurgu. Toplantı dosyası ve öneri senden, onay onlardan.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -46,7 +46,7 @@ Ece: “İyi yaptığım için her iş bana geliyor.” Deniz: “Mentorluk saat
 
 ## D06 / Ekip / altı haftalık toplam kayıt
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Aynı işin geçmiş kaydı. Öbür belgelerdeki tutar ve adetlerle toplanmaz, onlardan ayrı tutulmuş. Satırın hangi döneme ait olduğu tabloda belli.
 
 |Hafta|Ana iş saati|Destek/mentorluk saati|Onaylı net kapasite|
 |---|---|---|---|
@@ -59,7 +59,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / Bu haftaki ana işlerden seçilmiş liste
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+İşi yapan bölümün tuttuğu kayıtlar (kurgu). Açıklama sütununda kaydı açanın kendi notu var. Kesin sebep diye okuma, kimse doğrulamadı.
 
 |İş|Sahibi|Saat|Teslim|Başka yetkin kişi|
 |---|---|---|---|---|
@@ -74,13 +74,13 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-Ece: “Raporu devretsem bile son kontrolde tekrar bana dönüyor. Toplantılarımla teslimlerin aynı güne gelmesini plana yazarken konuşmak istiyorum.”
+Ece: “Raporu bıraksam da son kontrolde yine bana geliyor. Toplantılarımla teslimlerim aynı güne düşüyor, planı yaparken bunu konuşalım.”
 
-Deniz: “Yeni çalışanlara dört saat destek ayırdım. Bu sürenin sonradan boşluk gibi görülmemesini istiyorum. Raporu alabilirim; hangi çıktıdan sorumlu olduğum açık olsun.”
+Deniz: “Yeni gelenlere dört saat ayırdım. Sonra bana ‘boş saatin varmış’ denmesin. Raporu alırım, yalnız neyi teslim edeceğim açık olsun.”
 
-Can: “Haftalık 32 saatim belli. Rapor işini yapabiliyorum; müşteri toplantılarının hepsine katılmıyorum. Mert’in destek işlerine gerektiğinde yardımcı olabilirim.”
+Can: “Haftada 32 saatim var. Rapor yaparım, müşteri toplantılarının hepsine girmiyorum. Mert’in destek işlerinde sıkışırsa yardım ederim.”
 
-Bölüm yöneticisi: “Müşteri teslimleri için değişiklik gerekiyorsa toplantıda görmek istiyorum. Başka ekibin kaynaklarını onaylamadan çizelgeye yazmayalım.”
+Bölüm yöneticisi: “Müşteri teslimlerinden biri kayacaksa toplantıda duyayım. Başka ekibin adamını onlara sormadan çizelgeye yazmayalım.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 
@@ -88,7 +88,7 @@ Bölüm yöneticisi: “Müşteri teslimleri için değişiklik gerekiyorsa topl
 
 ## Beklenen çıktılar
 
-1. Gelecek haftanın görev ve kaynak planı. Mevcut durum, önerilen hedef/beklenti ve seçiminin gerekçesi bu çıktıda yer almalıdır.
+1. Gelecek haftanın görev ve kaynak planı. Şu anki durumu, hedefini ve neden bunu seçtiğini yaz.
 2. Ece ile bire bir görüşme akışı.
 3. Ekip toplantısında paylaşılacak bilgilendirme.
 4. Bölüm yöneticisine sunulacak bir sayfalık değerlendirme notu.

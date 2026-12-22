@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 2 · Yaklaşık 65 dakika
 
-Atlas Sistemler, iç raporlama aracını canlıya almak için proje takvimini kesinleştirecek. İş birimine dokuz iş günlük bir takvim iletilmiş. Proje koordinatörü olarak sponsor toplantısına dosya hazırlıyorsun.
+Atlas Sistemler iç raporlama aracını canlıya alacak, takvim kesinleşecek. İş birimine dokuz iş günü denmiş. Proje koordinatörü sensin, sponsor toplantısının dosyasını hazırlıyorsun.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Atlas Sistemler
 
@@ -16,7 +16,7 @@ Atlas Sistemler, 120 çalışanlı bir iş yazılımı şirketidir. İç raporla
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+Kimin neye yetkisi var, aşağıda. Kişiler uydurma. Sen hazırlar ve önerirsin; imzayı kimin atacağı son sütunda.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -47,7 +47,7 @@ B ve C mevcut kabul kapsamındadır. Kısmi teslim ve kapsam değişikliği ür�
 
 ## D06 / Önceki küçük projeler / gerçekleşen süre
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Dosyaya sonradan eklenen kayıt. Ayrı bir tablodur; buradaki sayıları öbür belgelerdekilerin üstüne ekleme. Hangi satır neyi kapsıyor, sütun başlıklarında yazıyor.
 
 |Proje|Gereksinim gün|Geliştirme gün|Test gün|Kabul notu|
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / İş birimi talepleri
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+Bölümün kendi kayıtlarından bir parça, kurgudur. Notları kaydı giren kişi o sırada yazmış; sebep gerçekten bu mu, yönetim doğrulamış değil.
 
 |Talep|Kaynak|Mevcut durum|Kayıt|
 |---|---|---|---|
@@ -75,11 +75,11 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-Sponsor: “Dokuz gün bilgisi paylaşıldı. Müşteriye dış teslim değil, şirket içi taahhüt; yeni bilgi varsa toplantıda açıkça görmek istiyorum. Dış ekip için ek bütçe ayrılabilir ama sözleşme süresini teyit etmedik.”
+Sponsor: “Dokuz gün dedik bir kere. Müşteriye değil, içeriye verilmiş bir söz bu. Yeni bir şey çıktıysa toplantıda açık açık duyayım. Dışarıdan ekip için ek para bulunur ama ne kadar süreyle, onu sormadık.”
 
-Geliştirici: “B ve C aynı geliştirme ortamını kullanıyor. B bitmeden C’ye teknik olarak başlanabilir; ancak ikisini de ben yapacağım. Tahminler, görevler üzerinde tam gün çalışabileceğim varsayımına dayanıyor.”
+Geliştirici: “B de C de aynı ortamda yapılıyor. B bitmeden C’ye başlanır, teknik bir engel yok. Ama ikisini de ben yapacağım. Süreleri de bütün gün bu işteyim diye verdim.”
 
-Test uzmanı: “Kabul kriterlerinin son listesi ürün sahibinde. Veri bağlantısı ile ekran aynı sürümde gelirse test başlayabilir. Sonraki sürümde yapılacak talepleri bu teslimden ayıran listeyi görmek istiyorum.”
+Test uzmanı: “Kabul kriterlerinin son hâli ürün sahibinde. Veri bağlantısı ve ekran aynı sürümde gelsin, teste başlarım. Bu teslimde ne var, ne sonraya kaldı, listesini görmek istiyorum.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 
@@ -87,7 +87,7 @@ Ana görev süreleri bu vaka için planlama taahhüdüdür; geçmiş proje liste
 
 ## Beklenen çıktılar
 
-1. Proje takvimi ve kaynak çizelgesi. Mevcut durum, önerilen hedef/beklenti ve seçiminin gerekçesi bu çıktıda yer almalıdır.
+1. Proje takvimi ve kaynak çizelgesi. Şu anki durumu, hedefini ve neden bunu seçtiğini yaz.
 2. Sponsorun karar vereceği seçenekler dosyası.
 3. Önerilen teslim kapsamına ait kabul ve devir belgesi.
 4. İş birimine gönderilecek proje durumu mesajı.

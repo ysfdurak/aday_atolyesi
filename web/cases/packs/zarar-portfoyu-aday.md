@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 3 · Yaklaşık 80 dakika
 
-Bora Endüstriyel Ürünler’de üç hattın geleceği strateji toplantısına alındı. Ürün yöneticileri kendi portföylerini korumak istiyor. Finans direktörü kapanış raporunu dağıttı; yönetim senden karar önerisi bekliyor.
+Bora Endüstriyel Ürünler’in üç ürün hattı var, hangisi kalacak konuşulacak. Her ürün yöneticisi kendi hattını savunuyor. Finans direktörü kapanış raporunu dağıttı. Yönetim senden bir öneri bekliyor.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Bora Endüstriyel Ürünler
 
@@ -16,7 +16,7 @@ Merkez giderleri yıllık planla maliyet merkezlerine dağıtılır. Kapanış r
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+Kimin neye yetkisi var, aşağıda. Kişiler uydurma. Sen hazırlar ve önerirsin; imzayı kimin atacağı son sütunda.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -45,7 +45,7 @@ C ürün yöneticisinin fiyat teklifi%10 artış ve%20 hacim kaybı varsayımın
 
 ## D06 / Son altı ay / hat satışları
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Dosyaya sonradan eklenen kayıt. Ayrı bir tablodur; buradaki sayıları öbür belgelerdekilerin üstüne ekleme. Hangi satır neyi kapsıyor, sütun başlıklarında yazıyor.
 
 |Ay|A TL|B TL|C TL|
 |---|---|---|---|
@@ -58,7 +58,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / Doğrudan sabit gider sözleşmeleri
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+Bölümün kendi kayıtlarından bir parça, kurgudur. Notları kaydı giren kişi o sırada yazmış; sebep gerçekten bu mu, yönetim doğrulamış değil.
 
 |Hat|Kalem|Aylık TL|Kapanıştan sonra sona erme|
 |---|---|---|---|
@@ -71,13 +71,13 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-C ürün yöneticisi: “Müşterilerimizin bir bölümü A hattını da alıyor. C olmadan aynı sipariş paketini devam ettirip ettirmeyecekleri için satış ekibinin görüşü dosyada var. Fiyat değişikliği teklifimde ise ürün aynı kalıyor.”
+C ürün yöneticisi: “C alan müşterinin bir kısmı A’yı da bizden alıyor. C’yi kapatırsak A’yı almaya devam ederler mi? Satışın ne dediği dosyada var. Ben ürüne dokunmadan fiyatı değiştirelim diyorum.”
 
-Finans: “Merkez gideri toplam 300.000 TL. Dağıtım anahtarı bu raporda eşit. Giderin kendisini azaltacak imzalı bir sözleşme değişikliği yok.”
+Finans: “Merkez gideri toplam 300.000 TL, raporda üçe eşit böldük. Bu gideri gerçekten düşürecek imzalı bir şey yok elimizde.”
 
-Satış: “Bir müşteri grubu C ile birlikte A’dan 80.000 TL aylık alım yapıyor. Kapanış halinde bu A alımının da duracağını bildirdi. Bunlar mevcut A satışının içinde. Fiyat teklifi müşterilere henüz gönderilmedi.”
+Satış: “Bir müşteri grubu C ile birlikte A’dan da ayda 80.000 TL’lik alıyor. C kapanırsa A’yı da almayız dediler. Bu para şu anki A satışının içinde. Yeni fiyatı müşteriye daha söylemedik.”
 
-Operasyon: “Hat sözleşmelerinin çıkış sürelerini ilgili tabloya yazdık. C için son sevk ve kayıt kapatma işlerinin toplam 50.000 TL tutacağı teklif edildi.”
+Operasyon: “Hangi hattan kaç ayda çıkılır, tabloya yazdık. C için son sevkiyat ve kapanış işleri toplam 50.000 TL tutar diye teklif geldi.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 
@@ -96,7 +96,7 @@ Toplam 300.000 TL ana kapanıştaki merkez gideridir.
 
 ## Beklenen çıktılar
 
-1. Ürün portföyü için karar önerisi. Mevcut durum, önerilen hedef/beklenti ve seçiminin gerekçesi bu çıktıda yer almalıdır.
+1. Ürün portföyü için karar önerisi. Bugün durum ne, nereye varmak istiyorsun, neden bunu seçtin? Üçü de yazsın.
 2. Karşılaştırmalı çalışma tabloları ve hesap eki.
 3. Önerilen kararın ilk 60 günlük uygulama planı.
 4. Beş slaytlık yönetim sunumu içeriği.

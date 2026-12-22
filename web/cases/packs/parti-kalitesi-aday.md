@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 3 · Yaklaşık 80 dakika
 
-Safir Tüketim Ürünleri’nin günlük sevkiyat hazırlığı sürerken A partisine ilişkin bir uygunsuzluk kaydı açıldı. Kalite sorumlusu incelemede. Operasyon koordinatörü olarak yönetim ve müşteri dosyasını hazırlıyorsun.
+Safir Tüketim Ürünleri’nde sevkiyat hazırlanırken A partisi için uygunsuzluk kaydı açıldı. Kalite sorumlusu bakıyor. Operasyon koordinatörü olarak yönetime ve müşterilere gidecek dosya sende.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Safir Tüketim Ürünleri
 
@@ -16,7 +16,7 @@ Satış ekipleri teslim tarihini müşteriye, depo ekipleri sevk tarihini taşı
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+Şirketin bugünkü görev dağılımı bu. İsimler gerçek değil. Senin işin toplantıya dosya ve öneri götürmek, onay tablodaki kişilerde.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -50,7 +50,7 @@ Operasyon şüpheli stoğu ayrı alana alabilir ve parti sevkiyatını bekletebi
 
 ## D06 / Partilerin stok hareketi
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Bu kayıt ayrı tutuluyor. Başka belgedeki bir sayının içinde ya da üstünde saymadan önce dönemine ve kapsamına bak.
 
 |Parti|Giriş|Bölge 1 sevk|Bölge 2 sevk|Bölge 3 sevk|Depoda|
 |---|---|---|---|---|---|
@@ -59,7 +59,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / A partisinin sevk kayıtları
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+Kurgu kayıtlar, bölümün çalışma listesinden. Notu yazan gördüğünü yazmış, nedenini araştıran olmamış.
 
 |Sevk|Müşteri|Bölge|Adet|Tarih|
 |---|---|---|---|---|
@@ -72,11 +72,11 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-Kalite sorumlusu: “Beş uygunsuz numunenin teknik sınıflaması devam ediyor. Numunelerin kimler tarafından hangi aşamada alındığını kayıtlarla eşleştiriyorum. İlk incelemeyi dört saatte paylaşmayı hedefliyorum.”
+Kalite sorumlusu: “Beş numune uygun değil, ne tür bir hata olduğuna hâlâ bakıyoruz. Hangi numuneyi kim, nerede almış, kayıtlardan çıkarıyorum. İlk sonucu dört saat içinde söylemeye çalışacağım.”
 
-Satış: “O 1 müşterisinin bugün montaj ekibi bekliyor. O 2 müşterisi tam miktar istiyor; kısmi teslim için henüz görüşmedik. Müşterilere şu anda farklı açıklamalar gitmemesi gerekiyor.”
+Satış: “O 1 müşterisinin montaj ekibi bugün bekliyor. O 2 hepsini birden istiyor, bir kısmını yollasak olur mu diye sormadık. Müşteriye herkes ayrı bir şey söylemesin.”
 
-Depo: “A ve B aynı ürün kodunda görünüyor. B’nin ürün özellikleri onay ekranında var; kalite kararı olmadan tahsisleri değiştirmedik. A stoğunun tahsisli ve serbest kısmı aynı fiziksel bölgede.”
+Depo: “A ile B aynı ürün koduyla görünüyor. B’nin özellikleri onay ekranında var. Kaliteden cevap gelmeden kimsenin ayrılan malına dokunmadık. A’nın ayrılmışı da serbesti de aynı yerde duruyor.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 
@@ -84,7 +84,7 @@ Giriş ve sevk kayıtları adet bazındadır; ana tabloda 600 A sevk ve 400 A de
 
 ## Beklenen çıktılar
 
-1. İlk gün için olay ve operasyon planı. Mevcut durum, önerilen hedef/beklenti ve seçiminin gerekçesi bu çıktıda yer almalıdır.
+1. İlk gün için olay ve operasyon planı. İçinde üç şey olsun: bugünkü durum, önerdiğin hedef, seçiminin nedeni.
 2. Yönetimin karar vereceği dosya ve hesap eki.
 3. Müşterilere gönderilecek ara bilgilendirme taslağı.
 4. Bölümler arası toplantı için görev ve karar kaydı.

@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 3 · Yaklaşık 85 dakika
 
-Dora Hizmet yönetim kurulu yeni dönem için 90 günlük bir program istiyor. Bölüm yöneticileri altı farklı proje önerdi. Program yöneticisi olarak ilk karar dosyası ve uygulama planı senden bekleniyor.
+Dora Hizmet’in yönetim kurulu önündeki 90 gün için bir program istiyor. Altı bölümden altı ayrı proje geldi. Program yöneticisi sensin; önce hangisi, ne zaman, kiminle, bunu sen yazacaksın.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Dora Hizmet
 
@@ -16,7 +16,7 @@ Son iki çeyrekte yeni müşteriler alındı; hizmete başlama sırasında ek d�
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+Şirketin bugünkü görev dağılımı bu. İsimler gerçek değil. Senin işin toplantıya dosya ve öneri götürmek, onay tablodaki kişilerde.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -48,7 +48,7 @@ Tedarik standardı ve müşteri hizmet sözleşmesi yürürlükte. ERP teklifini
 
 ## D06 / Son altı ay kapanış
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Bu kayıt ayrı tutuluyor. Başka belgedeki bir sayının içinde ya da üstünde saymadan önce dönemine ve kapsamına bak.
 
 |Ay|Satış TL|Değişken gider TL|Sabit gider TL|
 |---|---|---|---|
@@ -61,7 +61,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / Proje sahipleri ve iş listesi
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+Kurgu kayıtlar, bölümün çalışma listesinden. Notu yazan gördüğünü yazmış, nedenini araştıran olmamış.
 
 |ID|Sahip|Başlamadan beklenen belge|İlk çıktının yeri|
 |---|---|---|---|
@@ -74,13 +74,13 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-Satış: “Fiyat önerisini mevcut müşterilere görüşebiliriz. Bazı sözleşmelerin yenileme tarihi gelecek ay. Hacim tepkisi için sahadan farklı görüşler geliyor; teklif sayfasındaki sabit hacim varsayımı henüz müşteri kabulü değildir.”
+Satış: “Yeni fiyatı müşterilerle konuşabiliriz. Bazılarının sözleşmesi gelecek ay yenileniyor. Fiyat artınca iş azalır mı, sahada herkes başka bir şey söylüyor. Teklifte iş aynı kalır yazdık ama müşteriye sorulmuş değil.”
 
-Kalite: “Yeniden işlem dosyaları farklı neden kodlarıyla açılıyor. Bazıları müşteri bilgi eksikliği, bazıları iç işlem. K projesinin başlangıcında süreç çalışanlarından zaman gerekecek.”
+Kalite: “Yeniden yapılan işler hep başka bir kodla açılıyor. Kiminde müşteri eksik bilgi vermiş, kiminde hata bizde. K projesi başlarken işi yapanlardan zaman isteyeceğiz.”
 
-BT: “ERP teklifinin kapsamı veri aktarımı ve eğitimle birlikte. İlk 30 günlük işe tek ekip ayrılması isteniyor. Daha küçük bir modül için yeni teklif alınabilir; mevcut bedel ve süreyi aynen kullanamayız.”
+BT: “ERP teklifinin içinde veri taşıma da var, eğitim de. İlk 30 gün bir ekip yalnız bu işe baksın istiyorlar. Daha küçük bir parça için yeni teklif alırız, ama bu fiyat ve bu süre ona uymaz.”
 
-Finans: “Projelerin nakit ve aylık sonuç etkisi farklı sayfalarda. Yönetimin onayından sonra gerçekleşme kaydını proje sahibiyle takip edeceğiz. Henüz kazanılmış bir tasarruf kaydı açılmadı.”
+Finans: “Projelerin nakdi bir sayfada, aylık etkisi başka sayfada. Yönetim onaylasın, gerçekleşeni proje sahibiyle takip ederiz. Şu ana kadar kazandık diyebileceğimiz bir para yok.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 
@@ -109,7 +109,7 @@ Bu takvim mevcut 10 milyon TL aylık satışın yenileme görünümüdür.
 
 ## Beklenen çıktılar
 
-1. 90 günlük program karar notu. Mevcut durum, önerilen hedef/beklenti ve seçiminin gerekçesi bu çıktıda yer almalıdır.
+1. 90 günlük program karar notu. Şu anki durumu, hedefini ve neden bunu seçtiğini yaz.
 2. Program bütçesi ve kaynak çizelgesi.
 3. 30/60/90 günlük uygulama takvimi.
 4. Yönetim kurulu için beş slaytlık sunum içeriği.

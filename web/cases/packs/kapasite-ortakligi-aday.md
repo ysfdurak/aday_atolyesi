@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 2 · Yaklaşık 70 dakika
 
-Ekin Sipariş Hizmetleri, mevcut işlerinin üzerine aylık 800 siparişlik talep aldı. Talep sahipleri henüz uzun dönem hacim garantisi vermedi. Ticari ve operasyon ekipleri üç modelle yönetim toplantısına geliyor.
+Ekin Sipariş Hizmetleri’ne eldeki işin üstüne ayda 800 sipariş daha teklif edildi. Müşteriler bunun kaç ay süreceğine söz vermiyor. Ticari ekiple operasyon toplantıya üç ayrı modelle geliyor.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Ekin Sipariş Hizmetleri
 
@@ -16,7 +16,7 @@ Ekin Sipariş Hizmetleri, kurumsal müşterilerin sipariş hazırlama ve teslim 
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+Kim neye bakıyor, neye onay veriyor, tabloda yazıyor. Kişiler kurgudur. Dosyayı ve öneriyi sen hazırlıyorsun; son kararı tablodaki yetkililer veriyor.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -45,7 +45,7 @@ Karma modelde 600 sipariş iş ortağı, 200 sipariş iç ekip üzerinden planla
 
 ## D06 / Ek talep / müşteri tahmini
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Ek tablo. Buradaki rakamlar başka belgelerde geçen rakamlara eklenmez. Dönemi ve kapsamı sütunlardan okuyabilirsin.
 
 |Ay|Müşteri X|Müşteri Y|Sipariş teyidi|
 |---|---|---|---|
@@ -58,7 +58,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / İş ortağı ön inceleme
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+Bölümün sisteminden alınan kurgu kayıtlar. Yanındaki notlar kişisel gözlem; doğruluğuna henüz bakılmadı.
 
 |Başlık|Kayıt|Teyit durumu|
 |---|---|---|
@@ -73,11 +73,11 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-Ticari ekip: “İlk ay 800 sipariş talebi yazılı geldi. Sonraki ayların rakamları müşteri kampanya taslağı. En yüksek tahmini yılın tamamında kullanmak için sözleşme henüz yok.”
+Ticari ekip: “İlk ay için 800 sipariş yazılı geldi. Sonraki ayların sayısı müşterinin kampanya taslağından. En yüksek rakam bütün yıl sürer diye bir sözleşme yok.”
 
-Operasyon: “Karma modeldeki 200 sipariş için ek çalışma sekiz haftalık geçiş planı olabilir. Aynı düzeni süresiz ekip kapasitesi gibi kullanacak bir atama yapılmadı. Kendi alanına geçişte eğitim zamanı gerekiyor.”
+Operasyon: “Karma modeldeki 200 siparişi sekiz hafta fazla çalışarak çıkarırız. Bunu hep böyle yapacak bir ekip atanmadı. Kendi alanımıza geçeceksek eğitim için de zaman lazım.”
 
-Kalite: “İş ortağının formu mevcut müşterilerimizin kabul standardıyla eşleşmeli. Saha ziyareti ve sistem testi yapılmadı. Sipariş verisinin kimde kalacağı sözleşme ekinde tamamlanacak.”
+Kalite: “İş ortağının formu bizim müşterilerin istediğiyle aynı olmalı. Daha yerlerine gitmedik, sistemi de denemedik. Sipariş verisi kimde kalacak, sözleşmenin ekinde yazacak.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 
@@ -85,7 +85,7 @@ Kalite: “İş ortağının formu mevcut müşterilerimizin kabul standardıyla
 
 ## Beklenen çıktılar
 
-1. Kapasite modeli karar notu. Mevcut durum, önerilen hedef/beklenti ve seçiminin gerekçesi bu çıktıda yer almalıdır.
+1. Kapasite modeli karar notu. İçinde üç şey olsun: bugünkü durum, önerdiğin hedef, seçiminin nedeni.
 2. Ticari ve operasyonel çalışma tabloları.
 3. İlk sekiz haftanın uygulama takvimi.
 4. Yönetim toplantısında kullanılacak dört slaytlık sunum içeriği.

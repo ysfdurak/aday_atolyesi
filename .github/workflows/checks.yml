@@ -1,6 +1,7 @@
 name: Uygulama kontrolleri
 on:
   push:
+    branches: [main]   # dal gönderimi PR koşusuyla aynı testi ikinci kez koşuyordu (22 Aralık 2026)
   pull_request:
 
 permissions:

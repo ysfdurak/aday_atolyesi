@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 3 · Yaklaşık 80 dakika
 
-Mavi İşlem Merkezi’nin yatırım komitesi iki otomasyon teklifini değerlendirecek. Operasyon ve finans ekipleri farklı sunumlar hazırladı. Komite raportörü olarak karar dosyasını birleştirmen istendi.
+Mavi İşlem Merkezi iki otomasyon teklifinden birini seçecek. Operasyon başka, finans başka bir sunum yapmış. Yatırım komitesinin raportörü sensin; ikisini tek dosyada toplaman isteniyor.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Mavi İşlem Merkezi
 
@@ -16,7 +16,7 @@ Yüklenmiş saat maliyeti ücret, dolaylı işçilik ve genel destek kalemlerind
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+Kim neye bakıyor, neye onay veriyor, tabloda yazıyor. Kişiler kurgudur. Dosyayı ve öneriyi sen hazırlıyorsun; son kararı tablodaki yetkililer veriyor.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -44,7 +44,7 @@ Komite 12 aylık değerlendirme dosyası istiyor. Vergi, finansman, iskonto ve h
 
 ## D06 / Son altı ay işlem hacmi
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Ek tablo. Buradaki rakamlar başka belgelerde geçen rakamlara eklenmez. Dönemi ve kapsamı sütunlardan okuyabilirsin.
 
 |Ay|İşlem|Fiili toplam iş saati|Müşteri ek talep kaydı|
 |---|---|---|---|
@@ -57,7 +57,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / İş adımı gözlem kaydı
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+Bölümün sisteminden alınan kurgu kayıtlar. Yanındaki notlar kişisel gözlem; doğruluğuna henüz bakılmadı.
 
 |Adım|Gözlem kapsamı|Mevcut dakika/işlem|A kapsamı|B kapsamı|
 |---|---|---|---|---|
@@ -70,11 +70,11 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-Operasyon: “Boşalan zaman için başka işlere destek verebiliriz. Hangi müşteri ek talebinin kesinleştiği henüz belli değil. İlk tanıtımda aynı formatlı dosyalar kullanıldı; bütün müşterilerin dosyaları aynı değil.”
+Operasyon: “Zaman boşalırsa başka işlere yardım ederiz. Müşterilerden hangisi gerçekten ek iş verecek, daha belli değil. Tanıtımda hep aynı biçimde dosya kullandılar, bizim müşterilerin dosyası öyle değil.”
 
-Finans: “220 TL’nin tamamı kısa dönemde nakit olarak azalmayabilir. Fazla mesai ve dış hizmet kalemlerini hesap ekstresinden ayıracağım. Yatırım tablosunda tam saat değeriyle hazırlanmış karşılaştırma da komite tarafından istendi.”
+Finans: “220 TL’nin hepsi hemen cebimizde kalmaz. Fazla mesaiyi ve dışarıya ödediğimizi ekstreden ayıracağım. Komite ayrıca saatin tam değeriyle yapılmış bir karşılaştırma da istiyor.”
 
-BT: “İki araç da mevcut erişim sürecine girecek. Eğitim ve kurulumda üretimden kimlerin ayrılacağı planlanmadı. Bakım saatleri ve hizmet kesintisi koşulları teklif ekinde netleştirilmeli.”
+BT: “İki araç da bizim giriş sisteminden geçecek. Eğitim ve kurulum sırasında işten kimleri çekeceğiz, konuşulmadı. Bakım saatleri ve kesinti şartları teklifin ekinde açık yazmalı.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 
@@ -84,7 +84,7 @@ Kurulum ön görüşmesinde iki iç personelin üç iş günü boyunca üretimde
 
 ## Beklenen çıktılar
 
-1. Yatırım komitesine karar notu. Mevcut durum, önerilen hedef/beklenti ve seçiminin gerekçesi bu çıktıda yer almalıdır.
+1. Yatırım komitesine karar notu. Bugün durum ne, nereye varmak istiyorsun, neden bunu seçtin? Üçü de yazsın.
 2. Karşılaştırmalı finansal çalışma dosyası.
 3. Uygulama ve izleme takvimi.
 4. Komite için beş slaytlık sunum içeriği.

@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 2 · Yaklaşık 65 dakika
 
-Ladin Teknoloji, uzman işe alım programının yeni dönem kaynak bütçesini görüşecek. İK direktörü süreç sonuçlarını ve gelecek dönem planını istedi. Dosyayı İK iş analisti olarak sen hazırlayacaksın.
+Ladin Teknoloji uzman alımı için yeni dönemin bütçesini konuşacak. İK direktörü iki şey istiyor: şimdiye kadar ne oldu, bundan sonra ne yapacağız? Dosyayı İK iş analisti olarak sen hazırlayacaksın.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Ladin Teknoloji
 
@@ -16,7 +16,7 @@ Ladin Teknoloji, kurumsal yazılım ve destek hizmeti veren 210 çalışanlı bi
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+İşi kim yürütüyor, kararı kim veriyor? Tablo bunun için. İsimler kurgu. Toplantı dosyası ve öneri senden, onay onlardan.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -45,7 +45,7 @@ Yeni dönem hedefi 24 teklif kabulüdür. Çalışan önerisi kanalına daha faz
 
 ## D06 / Son altı tamamlanmış dönem
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Aynı işin geçmiş kaydı. Öbür belgelerdeki tutar ve adetlerle toplanmaz, onlardan ayrı tutulmuş. Satırın hangi döneme ait olduğu tabloda belli.
 
 |Dönem|Toplam başvuru|Teklif|Kabul|
 |---|---|---|---|
@@ -58,7 +58,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / Aday süreçlerinden seçilmiş anonim zaman kayıtları
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+İşi yapan bölümün tuttuğu kayıtlar (kurgu). Açıklama sütununda kaydı açanın kendi notu var. Kesin sebep diye okuma, kimse doğrulamadı.
 
 |Kod|Kaynak|Başvuru→ön görüşme gün|Ön→teknik gün|Teknik→teklif gün|
 |---|---|---|---|---|
@@ -73,11 +73,11 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-İK: “Teklif reddi gerekçeleri serbest metin. Bazı adaylar gerekçe yazmadı. Başlangıç tarihlerinin bir kısmı gelecek ay; henüz bütün kaynaklar için aynı takip ufku yok.”
+İK: “Teklifi neden reddettiklerini serbest yazıyorlar, bazıları hiç yazmamış. Kimi gelecek ay başlıyor. O yüzden her kaynağı aynı süre izlemiş değiliz.”
 
-Teknik yönetici: “Görüşmeci kapasitesi gelecek ay proje teslimi nedeniyle azalacak. Daha fazla başvuru gelirse aynı hafta daha fazla teknik görüşme açabileceğimizi söyleyemem. Kıdem seviyeleri arasında kullanılan görevler farklı.”
+Teknik yönetici: “Gelecek ay proje teslimi var, görüşmeye daha az kişi ayırabilirim. Başvuru artsa da aynı hafta daha çok görüşme açarız diyemem. Kıdeme göre verdiğimiz ödevler de aynı değil.”
 
-Kaynak sorumlusu: “Çalışan önerisi programı için üst limit var. Yeni bütçe kadar, çalışanların ağındaki uygun profil sayısı da önemli. Kampüs programında başlangıç tarihleri mezuniyet takvimine bağlı.”
+Kaynak sorumlusu: “Çalışan önerisinin bir tavanı var. Para kadar, çalışanların çevresinde uygun kaç kişi olduğu da önemli. Kampüsten gelenler mezun olunca başlayabiliyor.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 
@@ -85,7 +85,7 @@ Aday zaman kayıtları rastgele örneklem değildir, dosyayı açıklamak için 
 
 ## Beklenen çıktılar
 
-1. İşe alım programına ilişkin yönetim değerlendirme notu. Mevcut durum, önerilen hedef/beklenti ve seçiminin gerekçesi bu çıktıda yer almalıdır.
+1. İşe alım programına ilişkin yönetim değerlendirme notu. Bugün durum ne, nereye varmak istiyorsun, neden bunu seçtin? Üçü de yazsın.
 2. Analiz tabloları ve hesap eki.
 3. Yeni dönem kaynak programı önerisi.
 4. İK ve işe alım yöneticileriyle yapılacak toplantının gündemi.

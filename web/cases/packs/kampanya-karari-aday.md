@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 2 · Yaklaşık 65 dakika
 
-Meral E-Ticaret, gelecek dönemin pazarlama bütçesini onaylayacak. Pazarlama müdürü kanal sonuçlarını sundu; finans ekibi ek çalışma istedi. Bütçe komitesine sunulacak öneri dosyasının sorumlusu sensin.
+Meral E-Ticaret gelecek dönemin reklam bütçesini onaylayacak. Pazarlama müdürü kanalların sonucunu anlattı, finans ikna olmadı, bir daha bakılsın dedi. Bütçe komitesine gidecek öneri senden çıkacak.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Meral E-Ticaret
 
@@ -16,7 +16,7 @@ Meral E-Ticaret, ev yaşam ürünleri satan, 46 çalışanlı bir çevrim içi p
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+Kim neye bakıyor, neye onay veriyor, tabloda yazıyor. Kişiler kurgudur. Dosyayı ve öneriyi sen hazırlıyorsun; son kararı tablodaki yetkililer veriyor.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -45,7 +45,7 @@ Sabit işletme giderleri, finansman gideri, tekrar satın alma ve müşteri yaş
 
 ## D06 / Ücretli kanal / altı dönem
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Ek tablo. Buradaki rakamlar başka belgelerde geçen rakamlara eklenmez. Dönemi ve kapsamı sütunlardan okuyabilirsin.
 
 |Dönem|Kampanya gideri TL|Sipariş|Ortalama sepet TL|
 |---|---|---|---|
@@ -58,7 +58,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / Kampanya takvimi
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+Bölümün sisteminden alınan kurgu kayıtlar. Yanındaki notlar kişisel gözlem; doğruluğuna henüz bakılmadı.
 
 |Hafta|İçerik|Ücretli reklam|İş ortaklığı|Ürün notu|
 |---|---|---|---|---|
@@ -71,11 +71,11 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-Pazarlama: “Ücretli kanalda sipariş sayısı her dönem arttı. Ajans aynı bütçeyle yeni kitleye erişebileceğini söylüyor; teklifin ayrıntısı toplantıdan sonra gelecek. Bütçeyi kesmek öğrenme dönemini durdurabilir.”
+Pazarlama: “Ücretli kanalda sipariş her dönem arttı. Ajans aynı parayla yeni bir kitleye de ulaşırız diyor, teklifin detayı toplantıdan sonra gelecek. Bütçeyi şimdi kesersek öğrenme dönemi yarıda kalabilir.”
 
-Ürün ekibi: “İçerikte yüksek sepetli ürünler öne çıkıyor. Lansmanda aynı ürün karması olmayabilir. Sonraki dönem içerik kapasitesini%20’nin üzerine çıkarmak için ek üretici gerekir.”
+Ürün ekibi: “İçerik tarafında pahalı ürünler öne çıkıyor. Lansmanda aynı ürünler olmayabilir. Gelecek dönem içerik payını %20’nin üstüne çıkaracaksak bir içerik üreticisi daha lazım.”
 
-Müşteri hizmetleri: “İade nedenlerini ürün ve sipariş kaynağıyla eşleştirebiliyoruz. Son hafta oluşan siparişlerin bir kısmında iade süreci henüz bitmedi. Kampanya raporunda iade düşülmüş tutar yerine ilk sipariş tutarı görünüyor.”
+Müşteri hizmetleri: “Hangi iade hangi üründen, hangi kanaldan gelmiş, bakabiliyoruz. Son haftanın siparişlerinde iadeler daha bitmedi. Kampanya raporundaki tutar ilk sipariş tutarı, iade düşülmemiş.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 
@@ -83,7 +83,7 @@ Komite 15.000 TL ek dönem bütçesi için karar verecek. İlk 30 günlük kohor
 
 ## Beklenen çıktılar
 
-1. Yeni dönem pazarlama bütçesi için karar notu. Mevcut durum, önerilen hedef/beklenti ve seçiminin gerekçesi bu çıktıda yer almalıdır.
+1. Yeni dönem pazarlama bütçesi için karar notu. İçinde üç şey olsun: bugünkü durum, önerdiğin hedef, seçiminin nedeni.
 2. Karar dosyasında kullanılacak analiz ve hesap tabloları.
 3. Uygulama takvimi ve bütçe eki.
 4. Bütçe komitesine sunulacak dört slaytlık sunum içeriği.

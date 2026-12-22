@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 1 · Yaklaşık 60 dakika
 
-Koru Dağıtım’ın bugünkü çıkış listesi kesinleşti. Son araç 17.30’da ayrılıyor. Vardiya sorumlusu izinli olduğu için günlük iş dağılımını ve çıkış toplantısını sen yöneteceksin.
+Koru Dağıtım’da bugün çıkacak siparişler belli. Son araç 17.30’da kalkıyor. Vardiya sorumlusu izinli; bugün işi sen dağıtacaksın, çıkış toplantısını da sen yapacaksın.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Koru Dağıtım
 
@@ -16,7 +16,7 @@ Küçük ve büyük ürün alanları fiziksel olarak ayrıdır. Paketleme alanı
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+Kim neye bakıyor, neye onay veriyor, tabloda yazıyor. Kişiler kurgudur. Dosyayı ve öneriyi sen hazırlıyorsun; son kararı tablodaki yetkililer veriyor.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -50,7 +50,7 @@ Her kişinin vardiya boyunca 300 net çalışma dakikası bulunur. Küçük ve b
 
 ## D06 / Son altı vardiya
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Ek tablo. Buradaki rakamlar başka belgelerde geçen rakamlara eklenmez. Dönemi ve kapsamı sütunlardan okuyabilirsin.
 
 |Gün|Küçük sipariş|Büyük sipariş|Araç çıkışında kalan sipariş|
 |---|---|---|---|
@@ -63,7 +63,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / Bugün çıkış takvimi
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+Bölümün sisteminden alınan kurgu kayıtlar. Yanındaki notlar kişisel gözlem; doğruluğuna henüz bakılmadı.
 
 |Grup|Küçük|Büyük|Taşıyıcı masası hedefi|
 |---|---|---|---|
@@ -76,11 +76,11 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-08.10 / Küçük alan ekip sorumlusu: “Geçen hafta öğleden önce birkaç kez bekledik. Gruptaki dört arkadaşın paketleme eğitimi güncel. Alanımızdaki iadeler başka ekipte; bugünkü listeye dahil değil.”
+08.10 / Küçük alan ekip sorumlusu: “Geçen hafta öğlene kadar birkaç kez boş bekledik. Bizden dört kişinin paketleme eğitimi güncel. İadelere başka ekip bakıyor, bugünkü listede onlar yok.”
 
-08.15 / Paketleme sorumlusu: “İki masada sabah etiket cihazı yenilendi. Testte sorun çıkmadı. Paketler hazır geldiğinde işlem başlatabiliyoruz. Öğle saatinde masalarda yer kalmadığında paletleri geçici bekleme alanına alıyoruz.”
+08.15 / Paketleme sorumlusu: “Sabah iki masanın etiket cihazı değişti, denedik, çalışıyor. Paket önümüze gelince başlıyoruz. Öğlen masalar dolunca paletleri bekleme alanına çekiyoruz.”
 
-08.25 / Taşıyıcı masası: “Gruplar ara hedeflerdir. Son araç 17.30’da kapanır; gruplar arası yük aktarımı mümkündür. Yükleme ekibi pano listesinin güncel olmasını istiyor. Son araca yetişmeyenler ertesi gün ayrı teslim kaydı açtırır.”
+08.25 / Taşıyıcı masası: “Grup saatleri ara hedef. Son araç 17.30’da kapanır, gruplar arasında yük kaydırabilirsiniz. Yükleme ekibi panodaki liste güncel olsun istiyor. Son araca yetişmeyen için ertesi güne ayrı teslim kaydı açılıyor.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 
@@ -88,7 +88,7 @@ Vardiya 08.30’da başlar. Net 300 dakika kişilerin molaları ve planlı faali
 
 ## Beklenen çıktılar
 
-1. Günlük vardiya ve görev dağılım çizelgesi. Mevcut durum, önerilen hedef/beklenti ve seçiminin gerekçesi bu çıktıda yer almalıdır.
+1. Günlük vardiya ve görev dağılım çizelgesi. Şu anki durumu, hedefini ve neden bunu seçtiğini yaz.
 2. Planı destekleyen çalışma tabloları ve hesap eki.
 3. Ekibe iletilecek vardiya başlangıcı bilgilendirmesi.
 4. Vardiya toplantısında kullanılacak bir sayfalık yönetici notu.

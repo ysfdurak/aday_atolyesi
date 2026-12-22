@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 3 · Yaklaşık 80 dakika
 
-Maya Platform’da 09.00’da bir ödeme durumu olayı açıldı. Teknik, satış, finans ve destek ekipleri ayrı kanallarda çalışıyor. İlk iki saat için olay koordinasyonunu üstlendin; 10.00’da yönetim güncellemesi yapılacak.
+Saat 09.00’da Maya Platform’da ödeme durumlarıyla ilgili bir olay açıldı. Teknik, satış, finans, destek; herkes kendi kanalında yazışıyor. İlk iki saat olayı sen yürüteceksin. 10.00’da yönetime bilgi vereceksin.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Maya Platform
 
@@ -16,7 +16,7 @@ Finans mutabakatı sipariş ve sağlayıcı hareketini eşleştirir. Satış mü
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+Kimin neye yetkisi var, aşağıda. Kişiler uydurma. Sen hazırlar ve önerirsin; imzayı kimin atacağı son sütunda.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -52,7 +52,7 @@ Teknik ekip yeniden deneme mekanizmasını inceliyor. Tahmini çözüm saati hen
 
 ## D06 / Önceki altı olay
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Dosyaya sonradan eklenen kayıt. Ayrı bir tablodur; buradaki sayıları öbür belgelerdekilerin üstüne ekleme. Hangi satır neyi kapsıyor, sütun başlıklarında yazıyor.
 
 |Olay|Teknik süre dk|Başlangıç kuyruğu|Müşteri takip bitişi saat|
 |---|---|---|---|
@@ -65,7 +65,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / 09.00 durum mesajları
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+Bölümün kendi kayıtlarından bir parça, kurgudur. Notları kaydı giren kişi o sırada yazmış; sebep gerçekten bu mu, yönetim doğrulamış değil.
 
 |Saat|Birim|Kayıt|Durum|
 |---|---|---|---|
@@ -80,13 +80,13 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-Satış: “Müşteriler bizden süre istiyor. Bazı hesaplara 30 dakikada düzeleceğini söyleyen temsilci olmuş olabilir; ortak mesaj henüz paylaşılmadı.”
+Satış: “Müşteri ne zaman düzelecek diyor. Bizden biri bazılarına 30 dakika demiş olabilir. Hâlâ herkesin kullanacağı bir mesaj yok.”
 
-Teknik: “Olayı incelemeye aldık. Sağlayıcının yanıtını bekliyoruz. Yeniden deneme mekanizmasının durumunu kontrol etmeden toplu işlem başlatmayacağız.”
+Teknik: “Bakıyoruz. Sağlayıcıdan cevap bekliyoruz. Yeniden deneme mekanizması ne durumda, onu görmeden toplu bir şey çalıştırmayacağız.”
 
-Finans: “Başarısız görünen siparişler için sağlayıcıdaki tahsilat durumunu ayrıca eşleştiriyoruz. Kesin sonuç dosyası ilk anda hazır değil.”
+Finans: “Başarısız görünen siparişlerde para çekilmiş mi, sağlayıcının kaydıyla tek tek eşliyoruz. Kesin liste hemen çıkmaz.”
 
-Destek: “On eğitimli kişi bir saat içinde gelebilir. Diğer çalışanların bir kısmı bu işlem grubunda çalışmıyor. Aynı sipariş için açılan birden fazla talep var.”
+Destek: “Eğitimli on kişi bir saatte burada olur. Öbürlerinin bir kısmı bu işe hiç bakmadı. Aynı sipariş için birkaç kez talep açan da var.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 
@@ -94,7 +94,7 @@ Ana kuyruk sayısı talepleri gösterir, tekil müşteri sayısını değil. Tal
 
 ## Beklenen çıktılar
 
-1. İlk iki saat için olay yönetimi çizelgesi. Mevcut durum, önerilen hedef/beklenti ve seçiminin gerekçesi bu çıktıda yer almalıdır.
+1. İlk iki saat için olay yönetimi çizelgesi. İçinde üç şey olsun: bugünkü durum, önerdiğin hedef, seçiminin nedeni.
 2. Yönetim ve müşteri için ayrı iletişim taslakları.
 3. Operasyon çalışma tabloları ve hesap eki.
 4. Olayın devri ve kapanışında kullanılacak kayıt taslağı.

@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 2 · Yaklaşık 70 dakika
 
-Duru Abonelik, yeni ay bütçesini hazırlıyor. Satış, müşteri hizmetleri ve ürün ekiplerinden farklı öneriler geldi. Genel müdür, programın hangi kapsamda başlayacağını belirlemek üzere bir değerlendirme dosyası istedi.
+Duru Abonelik gelecek ayın bütçesini yapıyor. Satış bir şey öneriyor, müşteri hizmetleri başka, ürün ekibi başka. Genel müdür hangisiyle, ne kadarıyla başlanacağını görmek istiyor; dosyayı sen hazırlıyorsun.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Duru Abonelik
 
@@ -16,7 +16,7 @@ Müşteri sayısı ile fatura başlangıcı her zaman aynı gün değildir. Vaka
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+İşi kim yürütüyor, kararı kim veriyor? Tablo bunun için. İsimler kurgu. Toplantı dosyası ve öneri senden, onay onlardan.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -45,7 +45,7 @@ Tekliflerde tutulan müşteri sayıları mevcut 1.100 aktif müşteriye ek olara
 
 ## D06 / Son altı ay müşteri hareketi
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Aynı işin geçmiş kaydı. Öbür belgelerdeki tutar ve adetlerle toplanmaz, onlardan ayrı tutulmuş. Satırın hangi döneme ait olduğu tabloda belli.
 
 |Ay|Dönem başı|Kalan eski müşteri|Yeni müşteri|Dönem sonu|
 |---|---|---|---|---|
@@ -58,7 +58,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / Son ay ayrılma formu / seçili 120 yanıt
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+İşi yapan bölümün tuttuğu kayıtlar (kurgu). Açıklama sütununda kaydı açanın kendi notu var. Kesin sebep diye okuma, kimse doğrulamadı.
 
 |Bildirim|Yanıt sayısı|Kayıt alanı|
 |---|---|---|
@@ -71,13 +71,13 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-Satış: “Müşteri sayısında yeniden büyüyoruz. Herkese indirim verirsek fiyat itirazı azalabilir. Teklifte ek 100 müşterinin kalacağını varsaydık; bütün mevcut müşteriler kampanyayı görecek.”
+Satış: “Müşteri sayısı yine artıyor. Herkese indirim yaparsak fiyat pahalı diyen azalır. Teklifte ek 100 müşteri kalır dedik. Kampanyayı eski müşteriler de görecek.”
 
-Hizmet: “Hedefli çalışmada 60 müşteri varsayımı var. Temas edeceğimiz listeyi çıkardık ama karşılaştırma grubu tanımlanmadı. Bazı müşteriler satış kampanyasında da görünebilir.”
+Hizmet: “Seçerek aradığımızda 60 müşteri kalır diye hesapladık. Arayacağımız listeyi çıkardık, aramadıklarımızla kıyaslayacak bir grup ayırmadık. Aynı müşteri satışın kampanyasında da olabilir.”
 
-Ürün: “Yeni ve eski müşterilerin paket dağılımları farklı olabilir. Aktif kullanıcı hareketleri başka raporda. İlk teklif hesabında kişi başına katkı aynı kullanıldı; paket bazlı finans eşleşmesini tamamlamadık.”
+Ürün: “Yeni müşteriyle eski müşteri aynı paketi almıyor olabilir. Kim ne kadar kullanıyor, başka raporda. Teklifte herkesten aynı parayı kazanıyoruz diye saydık, pakete göre ayırmadık.”
 
-Finans: “260.000 TL sabit gider bu plan ufku için geçerli. Hedefli çalışma 15.000 TL bir defalık giderle sunuldu. Hizmet desteği 30.000 TL aylık devam eden bir öneri.”
+Finans: “260.000 TL sabit gider bu plan boyunca değişmez. Seçerek arama bir kerelik 15.000 TL. Hizmet desteği ise her ay 30.000 TL.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 
@@ -85,7 +85,7 @@ Ayrılma formu 120 yanıtı kapsar; toplam ayrılan 200 kişinin tamamı değild
 
 ## Beklenen çıktılar
 
-1. Yeni dönem müşteri programı karar notu. Mevcut durum, önerilen hedef/beklenti ve seçiminin gerekçesi bu çıktıda yer almalıdır.
+1. Yeni dönem müşteri programı karar notu. Bugün durum ne, nereye varmak istiyorsun, neden bunu seçtin? Üçü de yazsın.
 2. Çalışma tabloları ve hesap eki.
 3. Program uygulama takvimi ve bütçe eki.
 4. Genel müdüre sunulacak dört slaytlık içerik.

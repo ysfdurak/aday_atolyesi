@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 3 · Yaklaşık 80 dakika
 
-Sera İş Hizmetleri, yeni bir iş alanı için iki ticari fırsat üzerinde çalışıyor. Satış müdürü büyük kurumsal müşteriyle, bölge ekibi ise küçük işletmelerle görüşüyor. Yatırım komitesinin karar notunu hazırlayacaksın.
+Sera İş Hizmetleri yeni bir işe girecek, önünde iki yol var. Satış müdürü tek bir büyük müşteriyle, bölge ekibi küçük işletmelerle konuşuyor. Yatırım komitesine gidecek karar notunu sen yazacaksın.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Sera İş Hizmetleri
 
@@ -16,7 +16,7 @@ Bir büyük müşteri tek sözleşmeyle yüksek hacim önermektedir. Bölge sat�
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+Kimin neye yetkisi var, aşağıda. Kişiler uydurma. Sen hazırlar ve önerirsin; imzayı kimin atacağı son sütunda.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -44,7 +44,7 @@ Büyük sözleşmede tek müşteri; küçük portföyde 40 müşteri vardır. En
 
 ## D06 / Küçük portföy / tahmini aylık satış dağılımı
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Dosyaya sonradan eklenen kayıt. Ayrı bir tablodur; buradaki sayıları öbür belgelerdekilerin üstüne ekleme. Hangi satır neyi kapsıyor, sütun başlıklarında yazıyor.
 
 |Grup|Müşteri sayısı|Toplam satış TL|En büyük müşteri TL|
 |---|---|---|---|
@@ -55,7 +55,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / Sözleşme maddeleri / görüşme durumu
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+Bölümün kendi kayıtlarından bir parça, kurgudur. Notları kaydı giren kişi o sırada yazmış; sebep gerçekten bu mu, yönetim doğrulamış değil.
 
 |Başlık|Büyük müşteri|Küçük portföy|
 |---|---|---|
@@ -70,13 +70,13 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-Kurumsal satış: “Büyük müşterinin ekipleri başlama takvimini hızlandırmak istiyor. Fiyat ve hacim planı yazılı, ama asgari alım ve erken fesih maddeleri henüz hukuk toplantısından geçmedi.”
+Kurumsal satış: “Büyük müşteri bir an önce başlayalım diyor. Fiyat ve hacim yazılı. En az ne kadar alacak, erken çıkarsa ne olacak, hukukla daha konuşulmadı.”
 
-Bölge ekibi: “Küçük müşteri listesi 40 işletme. En büyük tek müşteri 96.000 TL aylık satış planında. İlk görüşmeleri yaptık; onboarding görüşmeleri iki bölge temsilcisinde toplanacak.”
+Bölge ekibi: “Küçük müşterilerde 40 işletme var. En büyüğü ayda 96.000 TL. İlk görüşmeleri yaptık, başlangıç toplantılarını iki bölge temsilcisi yapacak.”
 
-Finans: “4 milyon TL kaynak mevcut işlerden ayrıldı. 500.000 TL rezerv bu proje için komite kararında yazılı. Büyük müşterinin vade teklifinde ilk üç ay ödeme görünmüyor; avans görüşmesi yapılabilir ama kabul edilmiş değil.”
+Finans: “4 milyon TL’yi öbür işlerden ayırdık. 500.000 TL’ye dokunulmayacak, komite kararında yazıyor. Büyük müşterinin vade teklifinde ilk üç ay ödeme yok; peşinat isteriz ama kabul etmiş değil.”
 
-Operasyon: “Başlangıç kapasitesinin yeterli olduğu kabulüyle teklif verdik. Hangi ekibin hangi müşteride başlayacağını planlayacağız; sözleşmedeki hizmet sürelerini son metinde görmek istiyoruz.”
+Operasyon: “Başlarken kapasite yeter diye düşünüp teklif verdik. Hangi ekip hangi müşteriye gidecek, planlayacağız. Sözleşmedeki süreleri son hâlinde görmek istiyoruz.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 
@@ -84,7 +84,7 @@ Küçük portföy dağılımı ana tablodaki 1.200.000 TL aylık satışın alt 
 
 ## Beklenen çıktılar
 
-1. Yeni iş alanı için karar notu. Mevcut durum, önerilen hedef/beklenti ve seçiminin gerekçesi bu çıktıda yer almalıdır.
+1. Yeni iş alanı için karar notu. Şu anki durumu, hedefini ve neden bunu seçtiğini yaz.
 2. Karşılaştırmalı finansal dosya ve hesap eki.
 3. Ticari görüşmede kullanılacak teklif/şart taslağı.
 4. İlk 90 günlük uygulama planı.

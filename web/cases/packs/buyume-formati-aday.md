@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 2 · Yaklaşık 65 dakika
 
-Kuzey Tasarım yeni bir şehirde faaliyete başlamak için üç teklif topladı. Şirket henüz bu şehirde satış yapmıyor. Yönetim kurulu cuma toplantısında başlanacak modeli veya bekleme kararını onaylayacak.
+Kuzey Tasarım’ın hiç satış yapmadığı bir şehir var, oraya girmek istiyorlar. Ellerinde üç teklif var. Yönetim kurulu cuma günü ya birini seçecek ya da bekleyelim diyecek.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Kuzey Tasarım
 
@@ -16,7 +16,7 @@ Yönetim yeni şehre girişin bu yıl başlamasını istiyor. Ancak pazara giri�
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+Kim neye bakıyor, neye onay veriyor, tabloda yazıyor. Kişiler kurgudur. Dosyayı ve öneriyi sen hazırlıyorsun; son kararı tablodaki yetkililer veriyor.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -45,7 +45,7 @@ Kendi mağazasında kira ve ekip sözleşmesi, bayilikte denetim ve veri paylaş
 
 ## D06 / Yeni şehir / son altı ay çevrim içi kayıt
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Ek tablo. Buradaki rakamlar başka belgelerde geçen rakamlara eklenmez. Dönemi ve kapsamı sütunlardan okuyabilirsin.
 
 |Ay|Sipariş|Müşteri sorusu|İade adedi|Kendiliğinden bayi başvurusu|
 |---|---|---|---|---|
@@ -58,7 +58,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / Tekliflerin uygulama takvimi
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+Bölümün sisteminden alınan kurgu kayıtlar. Yanındaki notlar kişisel gözlem; doğruluğuna henüz bakılmadı.
 
 |Aşama|Kendi şubesi hafta|Bayilik hafta|Çevrim içi pilot hafta|
 |---|---|---|---|
@@ -73,13 +73,13 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-Marka: “Mağazalarımızda hizmet standardı ve iade deneyimi benzer. Yerel ortakla çalışırsak müşteri kayıtlarını görmemiz gerekir. Taslak bayilik metninde bazı başlıklar açık bırakılmış.”
+Marka: “Mağazalarımızda hizmet de iade de aynı yürür. Yerel ortakla çalışacaksak müşteri kayıtlarını görmemiz lazım. Bayilik taslağında bazı maddeler boş duruyor.”
 
-Yerel işletmeci: “Yerel müşteri çevrem var; aynı caddede başka mağazamı yönetiyorum. Bölge kampanyasında söz hakkı istiyorum. Haftalık bütün müşteri kayıtlarını paylaşmak için muhasebe sistemi kurulması gerekir.”
+Yerel işletmeci: “Benim burada çevrem var, aynı caddede bir mağazam daha var. Kampanya yapılacaksa bana da sorulsun. Bütün müşteri kaydını her hafta gönder derseniz önce muhasebe sistemi kurmam gerekir.”
 
-Dijital ekip: “Yeni şehrin mevcut siparişleri ülke geneli kampanyadan geliyor. Yerel kampanyayı ayrı kodla başlatabiliriz. Üç ay sonunda dosya hazırlamak için tasarım ve müşteri hizmetleri zamanı ayrılmalı.”
+Dijital ekip: “O şehirden gelen siparişler ülke geneli kampanyadan. Oraya ayrı bir kodla kampanya açabiliriz. Üç ay sonra sonucu görmek istiyorsanız tasarımdan ve müşteri hizmetlerinden zaman ayrılsın.”
 
-Finans: “İlk üç aylık tablolar satış başladıktan sonraki ayları gösteriyor. Ön hazırlık süresinin başka hangi harcamalara yol açacağını teklifler tamamlandığında göreceğiz.”
+Finans: “Tablolardaki ilk üç ay, satış başladıktan sonraki üç ay. Ondan önceki hazırlık bize kaça patlar, teklifler tamamlanınca göreceğiz.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 
@@ -100,7 +100,7 @@ Yerel ortakla ilk görüşme, karar veya sözleşme değildir.
 
 ## Beklenen çıktılar
 
-1. Yeni şehir için büyüme modeli karar notu. Mevcut durum, önerilen hedef/beklenti ve seçiminin gerekçesi bu çıktıda yer almalıdır.
+1. Yeni şehir için büyüme modeli karar notu. Şu anki durumu, hedefini ve neden bunu seçtiğini yaz.
 2. Yönetim kurulu çalışma tabloları ve hesap eki.
 3. İlk 90 günlük uygulama planı.
 4. Beş slaytlık sunum içeriği.

@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 1 · Yaklaşık 60 dakika
 
-Lale İş Hizmetleri’nin merkez ofisinde pazartesi 09.00. Destek hizmetleri yöneticisi 12.00’ye kadar dış toplantıda olacak. Bu zaman aralığında sana iletilen işleri yürütmen ve öğlen bir durum özeti bırakman bekleniyor.
+Pazartesi, saat 09.00. Lale İş Hizmetleri’nin merkez ofisindesin. Müdürün 12.00’ye kadar dışarıda toplantıda. O dönene kadar gelen işler sende; öğlen ona kısa bir özet bırakacaksın.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Lale İş Hizmetleri
 
@@ -16,7 +16,7 @@ Lale İş Hizmetleri, 62 çalışanlı, muhasebe ve idari destek sağlayan bir �
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+İşi kim yürütüyor, kararı kim veriyor? Tablo bunun için. İsimler kurgu. Toplantı dosyası ve öneri senden, onay onlardan.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -50,7 +50,7 @@ Analistin müşteri raporunu 09.50’de tamamlaması bekleniyor. Yönetim toplan
 
 ## D06 / Bu haftanın sabit takvimi
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Aynı işin geçmiş kaydı. Öbür belgelerdeki tutar ve adetlerle toplanmaz, onlardan ayrı tutulmuş. Satırın hangi döneme ait olduğu tabloda belli.
 
 |Gün|Saat|Etkinlik|Bölüm|
 |---|---|---|---|
@@ -63,7 +63,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / Erişim ve görev kaynakları
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+İşi yapan bölümün tuttuğu kayıtlar (kurgu). Açıklama sütununda kaydı açanın kendi notu var. Kesin sebep diye okuma, kimse doğrulamadı.
 
 |Kaynak|Bugünkü durum|Konum|İletişim|
 |---|---|---|---|
@@ -78,11 +78,11 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-08.55 / Müdür: “Toplantıda telefonumu her zaman açamayabilirim. Öğlene kadar işleri ortak listedeki durumlarıyla devralacağım. Ziyaretçilerin kimlikleri resepsiyonda; sunum için sayısal verileri tekrar üretmene gerek yok, analistin tablosu hazır.”
+08.55 / Müdür: “Toplantıdayken telefona bakamayabilirim. Öğlen döndüğümde hangi iş ne durumda, ortak listede göreyim. Ziyaretçilerin kimlikleri resepsiyonda. Sunumun sayılarıyla uğraşma, analistin tablosu hazır.”
 
-09.02 / Satış uzmanı: “Müşteri geçen haftaki gecikmenin nedenini soruyor. Bana daha önce kesin bir sebep söylenmedi. Ara cevap için ortak kutuda taslak var ama müşteri adı farklı; üzerinde çalışılabilir.”
+09.02 / Satış uzmanı: “Müşteri geçen haftaki gecikmeyi soruyor. Bana da net bir sebep söyleyen olmadı. Ortak kutuda bir ara cevap taslağı var, içinde başka müşterinin adı yazıyor ama düzeltilir.”
 
-09.04 / Çalışma arkadaşı: “Personel dosyasını evde açıp hızlıca bitirebilirim. Şirket hesabıma uzaktan erişemiyorum. Dosyayı kişisel adresime göndermen yeterli olur.”
+09.04 / Çalışma arkadaşı: “Personel dosyasını akşam evde bitiririm. Şirket hesabıma dışarıdan giremiyorum, sen kendi adresime at, yeter.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 
@@ -90,7 +90,7 @@ Ortak listede her iş için sahibi, son tarih ve durum alanı vardır. Devirler 
 
 ## Beklenen çıktılar
 
-1. 12.00’ye kadar kullanılacak kişisel çalışma ve görev devir çizelgesi. Mevcut durum, önerilen hedef/beklenti ve seçiminin gerekçesi bu çıktıda yer almalıdır.
+1. 12.00’ye kadar kullanılacak kişisel çalışma ve görev devir çizelgesi. İçinde üç şey olsun: bugünkü durum, önerdiğin hedef, seçiminin nedeni.
 2. İlgili mesajlara gönderilecek yanıt taslakları.
 3. Öğlen yöneticiye bırakılacak durum notu.
 4. Gün sonunda açık kalacak işler için devir listesi.

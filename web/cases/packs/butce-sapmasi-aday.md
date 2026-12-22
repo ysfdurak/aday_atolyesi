@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 2 · Yaklaşık 65 dakika
 
-İlke Hizmet Merkezi’nin aylık kapanışı tamamlandı. Finans direktörü, operasyon yöneticisi ve satın alma sorumlusu yarın bütçe toplantısına katılacak. Toplantı için yönetim değerlendirme dosyası hazırlıyorsun.
+İlke Hizmet Merkezi ayı kapattı. Yarın finans direktörü, operasyon yöneticisi ve satın alma sorumlusu bütçe için bir araya geliyor. Masaya konacak dosyayı sen hazırlıyorsun. Toplantı bir saat sürecek. Önce farkın nereden geldiğini, sonra gelecek ay işin içeride mi dışarıda mı yapılacağını konuşacaklar. Herkesin kendine göre bir açıklaması var; sen belgede ne yazıyorsa ondan yola çık.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / İlke Hizmet Merkezi
 
@@ -16,7 +16,7 @@ Değişken giderler dış hizmet ve sarf alımlarından, sabit giderler alan ve 
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+Şirketin bugünkü görev dağılımı bu. İsimler gerçek değil. Senin işin toplantıya dosya ve öneri götürmek, onay tablodaki kişilerde.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -45,7 +45,7 @@ Toplantı çağrısında “15.000 TL farkın bölüm hedeflerine yansıtılmas�
 
 ## D06 / Son altı ay / aynı hat
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Bu kayıt ayrı tutuluyor. Başka belgedeki bir sayının içinde ya da üstünde saymadan önce dönemine ve kapsamına bak.
 
 |Ay|Paket|Değişken TL/paket|Sabit gider TL|
 |---|---|---|---|
@@ -58,7 +58,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / Sonraki ay müşteri planı
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+Kurgu kayıtlar, bölümün çalışma listesinden. Notu yazan gördüğünü yazmış, nedenini araştıran olmamış.
 
 |Müşteri grubu|Hafta 1|Hafta 2|Hafta 3|Hafta 4|
 |---|---|---|---|---|
@@ -67,11 +67,11 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-Finans: “Kapanışın tutarları onaylı. Bütçe toplantısında bölümlerin hangi açıklamayı kullanacağı henüz kesinleşmedi. Sonraki ay fiyat değişikliği talebi için yönetim dosyası lazım.”
+Finans: “Kapanış rakamları onaylı. Kim farkı nasıl açıklayacak, orası belli değil. Gelecek ay fiyat değişikliği isteyen olacak, elimizde bir dosya olsun.”
 
-Satın alma: “Birim bedel artışının bir kısmı acil alım siparişlerinde oluştu. Miktar ve sipariş tarihlerini ayrı raporda gönderebilirim. Dış kaynak teklifi standart hizmet için; ek talep saatlerinin fiyatını henüz almadık.”
+Satın alma: “Birim fiyatın bir kısmı acil siparişlerden arttı. Miktarları ve tarihleri ayrıca atarım. Dışarıdan aldığımız teklif standart hizmet için; ek saat isterlerse kaça olur, daha sormadık.”
 
-Operasyon: “Son haftalarda vardiya planını birkaç kez revize ettik. Müşteri grubunun hangi hafta geleceği en az toplam miktar kadar önemli. Dış ekip başlamadan önce müşteri kabul adımlarının aynı sistemde çalışması gerekiyor.”
+Operasyon: “Son haftalarda vardiyayı birkaç kez baştan yazdık. Müşterinin toplam kaç paket göndereceği kadar hangi hafta göndereceği de önemli. Dış ekip başlayacaksa müşteri kabulü aynı sistemden yürümeli.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 
@@ -79,7 +79,7 @@ Bütçe toplantısı 60 dakikadır. Teklif kararı için satın alma, operasyon 
 
 ## Beklenen çıktılar
 
-1. Bütçe toplantısı için yönetim değerlendirme notu. Mevcut durum, önerilen hedef/beklenti ve seçiminin gerekçesi bu çıktıda yer almalıdır.
+1. Bütçe toplantısı için yönetim değerlendirme notu. Şu anki durumu, hedefini ve neden bunu seçtiğini yaz.
 2. Finansal çalışma tabloları ve hesap eki.
 3. Sonraki ay için karar önerisi.
 4. Finans ve operasyon yöneticilerine toplantı sonrası gönderilecek özet mesaj.

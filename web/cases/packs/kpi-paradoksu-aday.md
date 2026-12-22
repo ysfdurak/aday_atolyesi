@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 1 · Yaklaşık 60 dakika
 
-Ardıç Hizmet’in aylık operasyon toplantısı yarın 10.00’da yapılacak. Genel müdür, iki kanalın dönem sonuçları hakkında yönetim kuruluna bilgi sunacak. Yeni atanan iş analisti olarak toplantı dosyasını hazırlaman istendi.
+Yarın 10.00’da Ardıç Hizmet’in aylık toplantısı var. Genel müdür iki kanalın sonucunu yönetim kuruluna anlatacak. İşe yeni başlayan analist sensin, dosyayı hazırlamak da sana düştü.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Ardıç Hizmet
 
@@ -16,7 +16,7 @@ Son altı ayda mağaza iş ortaklığı programı genişletildi. Talep kabul ekr
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+Şirketin bugünkü görev dağılımı bu. İsimler gerçek değil. Senin işin toplantıya dosya ve öneri götürmek, onay tablodaki kişilerde.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -42,7 +42,7 @@ Web yöneticisi: “Bu ay ekibin daha iyi sonuç aldığını düşünüyorum.�
 
 ## D05 / Son altı ay / kanal hacmi
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Bu kayıt ayrı tutuluyor. Başka belgedeki bir sayının içinde ya da üstünde saymadan önce dönemine ve kapsamına bak.
 
 |Ay|Web talep|Mağaza talep|Aktif mağaza ortağı|
 |---|---|---|---|
@@ -55,7 +55,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D06 / Ekim saha kayıtlarından seçilmiş örnekler
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+Kurgu kayıtlar, bölümün çalışma listesinden. Notu yazan gördüğünü yazmış, nedenini araştıran olmamış.
 
 |Kayıt|Kanal|İş türü|Söz verilen gün|Gerçekleşen gün|Bölüm notu|
 |---|---|---|---|---|---|
@@ -70,11 +70,11 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / İç yazışmalar / toplantı öncesi
 
-09.05 / Kanal yönetimi: “Eylül’de mağazaların sistem geçişi vardı; bazı talepler Ekim’de açıldı. Ekimdeki yeni partnerlerin açılış haftası satışları da rapora girdi. Bu iki grubun tutarı elimde ayrı değil.”
+09.05 / Kanal yönetimi: “Eylül’de mağazalar yeni sisteme geçti, o yüzden bazı talepler Ekim’de açıldı. Bir de yeni ortakların açılış haftası satışları var, onlar da Ekim’e yazıldı. İkisi ne kadar tutuyor derseniz, ayrı bir sayı veremem.”
 
-09.20 / Saha planlama: “Yeni partnerler aynı ilçelerde değil. Günlük rota sayısını değiştirmedik; bazı yeni taleplerde ürün montaja hazır görünmüyordu. Son teslim tarihini sonradan değiştiren kayıtlar için müşteri onayı mailde tutuluyor.”
+09.20 / Saha planlama: “Yeni ortaklar başka başka ilçelerde. Günde kaç rota çıkıyorsa yine o kadar çıkıyoruz. Bazen gidiyoruz, ürün montaja hazır değil. Tarihi sonradan değişen işlerde müşterinin onayı maillerde duruyor.”
 
-09.45 / Genel müdür: “Toplantıda kullanılacak rakamları kesinleştirelim. Kanal yöneticilerinin kendi sunumları var. Yarın tek bir yönetim dosyası üzerinden konuşmak istiyorum; operasyon kaydıyla uyuşmayan bir sayı sonradan düzeltilmek zorunda kalmasın.”
+09.45 / Genel müdür: “Rakamlar bu akşam netleşsin. Kanal yöneticileri kendi sunumlarını getiriyor, ben yarın tek dosyaya bakmak istiyorum. Operasyonun kaydıyla tutmayan bir sayıyı sonradan düzeltmek zorunda kalmayalım.”
 
 ## D08 / İşleyiş ve toplantı kayıtları
 
@@ -82,7 +82,7 @@ Aylık rapor son iş günü 23.59’da kapanır. Dönem sonrası düzeltme, kay�
 
 ## Beklenen çıktılar
 
-1. Aylık yönetim değerlendirme notu (en fazla 600 kelime). Mevcut durum, önerilen hedef/beklenti ve seçiminin gerekçesi bu çıktıda yer almalıdır.
+1. Aylık yönetim değerlendirme notu (en fazla 600 kelime). Bugün durum ne, nereye varmak istiyorsun, neden bunu seçtin? Üçü de yazsın.
 2. Sunumda kullanılacak analiz tabloları ve hesap eki.
 3. Bir sayfalık izleyen dönem çalışma planı.
 4. Genel müdüre sunulacak dört slaytlık sunum içeriği.

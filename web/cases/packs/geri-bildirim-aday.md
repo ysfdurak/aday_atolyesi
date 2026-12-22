@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 1 · Yaklaşık 60 dakika
 
-Güneş Dosya Hizmetleri’nde altı kişilik ekip yönetiyorsun. Haftalık görüşme takviminde Arda ile 15 dakikalık bire bir görüşmen var. Görüşme kaydı ve sonraki dönem çalışma mutabakatı senden bekleniyor.
+Güneş Dosya Hizmetleri’nde altı kişilik bir ekibin var. Bugün Arda ile 15 dakikalık bire bir görüşmen var. Görüşmeyi yazacak, önümüzdeki dönem için de onunla anlaşacaksın.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Güneş Dosya Hizmetleri
 
@@ -16,7 +16,7 @@ Ekip son ay bir müşterinin yeni zorunlu alanını sisteme ekledi. Eğitim kıs
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+Kimin neye yetkisi var, aşağıda. Kişiler uydurma. Sen hazırlar ve önerirsin; imzayı kimin atacağı son sütunda.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -36,7 +36,7 @@ Dosyalar aynı kabul tanımıyla sayılmıştır. Yeniden işlem gerektiren bir 
 
 ## D04 / Çalışanın notu
 
-Arda’nın yazılı açıklaması: “İki acil dosya grubu bana aktarıldı. Kontrol listesindeki yeni alanı öğrendiğimi sanıyordum. Yardım istediğimde herkes yoğundu.” Yeni arkadaşına iki saat destek verdiğini de belirtiyor. Destek zamanı mevcut iş kaydında ayrı tutulmamış.
+Arda şöyle yazmış: “İki acil dosya grubu bana verildi. Kontrol listesine eklenen alanı öğrendim sanıyordum. Yardım istedim, herkesin işi vardı.” Yeni arkadaşına iki saat destek verdiğini de eklemiş. O iki saat iş kaydında görünmüyor.
 
 ## D05 / Yöneticinin hareket alanı
 
@@ -44,7 +44,7 @@ Arda’nın yazılı açıklaması: “İki acil dosya grubu bana aktarıldı. K
 
 ## D06 / Arda / altı haftalık kayıt
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Dosyaya sonradan eklenen kayıt. Ayrı bir tablodur; buradaki sayıları öbür belgelerdekilerin üstüne ekleme. Hangi satır neyi kapsıyor, sütun başlıklarında yazıyor.
 
 |Hafta|Tamamlanan|Yeniden işlem dosyası|Planlı bire bir görüşme|
 |---|---|---|---|
@@ -57,7 +57,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / Son haftanın yeniden işlem kaydı
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+Bölümün kendi kayıtlarından bir parça, kurgudur. Notları kaydı giren kişi o sırada yazmış; sebep gerçekten bu mu, yönetim doğrulamış değil.
 
 |Dosya|Kaynak|Kayıt açıklaması|Kapanış durumu|
 |---|---|---|---|
@@ -74,11 +74,11 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-Çalışan notu: “Hedefi geçtikten sonra ilk duyduğum şey hata sayısı oldu. Yeni arkadaş sorularını bana soruyor; o sırada kendi dosyalarım açık kalıyor. İki acil müşteri işinin aynı gün gelmesini ben seçmedim.”
+Arda: “Hedefi geçtim, ilk duyduğum şey hata sayısı oldu. Yeni arkadaş sorusunu bana soruyor, o arada benim dosya açık kalıyor. İki acil işin aynı güne gelmesini ben seçmedim.”
 
-Kalite uzmanı: “Listede on yeniden işlem kaydı var. Altı dosyanın müşteri kapsam değişikliği açıklaması doğrulanmayı bekliyor. Sınıflama netleştiğinde kayıt gerekçesi korunarak durum güncellenebilir.”
+Kalite uzmanı: “Listede on dosya yeniden işlenmiş görünüyor. Altısı için müşteri kapsamı değiştirdi deniyor, henüz teyit etmedik. Teyit gelirse durumunu değiştiririz, eski gerekçe de kayıtta kalır.”
 
-Bölüm yöneticisi: “Bire bir görüşme bugün yapılmalı. Müşteriye kabul standardını değiştirdiğimize dair bir bildirim göndermedik. Gelecek haftanın iş dağılımı henüz kapanmadı; ihtiyaç olursa düzenleme konuşulabilir.”
+Bölüm yöneticisi: “Görüşmeyi bugün yap. Müşteriye kabul kuralını değiştirdik diye bir şey yazmadık. Haftaya kimin ne yapacağı daha kesin değil, gerekiyorsa konuşuruz.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 

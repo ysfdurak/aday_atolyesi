@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 2 · Yaklaşık 70 dakika
 
-Pera Yaşam’ın yönetim kurulu, ikinci fiziksel şube için üç yer üzerinde görüşecek. Emlak ön tekliflerinin geçerlilik süresi cuma günü sona eriyor. İş geliştirme yöneticisi olarak karar dosyasını hazırlayacaksın.
+Pera Yaşam ikinci mağazayı açmak istiyor, önünde üç yer var. Emlakçıların verdiği fiyatlar cuma günü bitiyor. İş geliştirme yöneticisi olarak yönetim kuruluna gidecek dosyayı sen hazırlayacaksın.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Pera Yaşam
 
@@ -16,7 +16,7 @@ Son iki yılda müşteri hizmetleri ve teslim süresi için altyapı harcaması 
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+Şirketin bugünkü görev dağılımı bu. İsimler gerçek değil. Senin işin toplantıya dosya ve öneri götürmek, onay tablodaki kişilerde.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -51,7 +51,7 @@ Bu proje için ayrılmış nakit 8.000.000 TL’dir. Yatırım sonrasında yöne
 
 ## D06 / Mevcut mağaza / son altı ay
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Bu kayıt ayrı tutuluyor. Başka belgedeki bir sayının içinde ya da üstünde saymadan önce dönemine ve kapsamına bak.
 
 |Ay|Satış TL|İşlem|Ortalama stok TL|Müşteri geri dönüş kaydı|
 |---|---|---|---|---|
@@ -64,7 +64,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / Müşteri bölge araştırması /120 yanıt
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+Kurgu kayıtlar, bölümün çalışma listesinden. Notu yazan gördüğünü yazmış, nedenini araştıran olmamış.
 
 |Bölge|Yanıt|Mevcut mağazaya gelen|Son 3 ay çevrim içi alışveriş|Araçla erişimi tercih eden|
 |---|---|---|---|---|
@@ -77,13 +77,13 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-Satış müdürü: “Ana caddedeki mağaza markayı görünür yapar. Yakındaki müşteriler bizi zaten tanıyor. Kendi müşteri araştırmamızda mağazaya daha sık gelebileceğini söyleyenler var. Tahminimde bu ziyaretleri yerel müşteri davranışı olarak kullandım.”
+Satış müdürü: “Ana caddede olursak herkes görür. Yakındakiler bizi zaten tanıyor. Anketimizde ‘daha sık gelirim’ diyenler var, ben de tahminimi onlara göre yaptım.”
 
-Operasyon müdürü: “C’de depo arka alanı daha geniş. Kamyon erişim düzenlemesi için belediyenin resmi yazısı gelmedi. Emlakçı iki ay içinde çözüleceğini söylüyor. Aynı anda mağaza açılışı ve depo vardiyası değişikliği yapmamız gerekecek.”
+Operasyon müdürü: “C’nin arka deposu daha geniş. Kamyon girebilecek mi, belediyenin yazısı daha gelmedi; emlakçı iki ayda çözülür diyor. Bir yandan mağazayı açacağız, bir yandan depo vardiyasını değiştireceğiz.”
 
-Finans: “Yatırım sayfası ilk teklif rakamıdır. Stok alımı ve ödeme vadesi için satın alma çalışması tamamlanmadı. Rezerv kararı yönetim kurulunun önceki toplantı tutanağında bulunuyor.”
+Finans: “Yatırım sayfasındakiler ilk teklif. Ne kadar mal alacağız, ne zaman ödeyeceğiz, satın alma daha bitirmedi. Kenarda ne kadar para kalacağı yönetim kurulunun geçen toplantı tutanağında yazıyor.”
 
-Kurucu ortak: “Şubeyi yalnız vitrin olarak değil, uzun süre işleteceğimiz bir yer olarak görmek istiyorum. Bu cuma kontrat imzalamazsak ilanların ne kadar süre aynı koşulla kalacağını bilmiyorum.”
+Kurucu ortak: “Ben vitrin istemiyorum, yıllarca işleteceğimiz bir yer istiyorum. Cuma günü imza atmazsak bu yerler aynı şartla durur mu, bilmiyorum.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 

@@ -2,11 +2,11 @@
 
 Özgün sentetik hazırlık vakası · 3.0.0 · Düzey 3 · Yaklaşık 80 dakika
 
-Denge Teknik Hizmetler’in genel müdürü, pazartesi yönetim toplantısında dört haftalık çalışma kararı alacak. Finans müdürü hafta sonu nakit çizelgesini gönderdi. Operasyon direktörü olarak karar ve uygulama dosyasını hazırlıyorsun.
+Denge Teknik Hizmetler’in finans müdürü hafta sonu nakit çizelgesini yolladı. Genel müdür pazartesi önümüzdeki dört haftayı karara bağlayacak; dosyayı operasyon direktörü olarak sen hazırlıyorsun.
 
 ## Aday görevi
 
-Aşağıdaki şirket dosyası temelinde istenen çıktıları hazırlayıp teslim etmen bekleniyor. Kararın ve kullanılacak çalışma yaklaşımı sana ait.
+Belgeleri oku, istenenleri hazırla. Ne önereceğine de işe nereden başlayacağına da sen karar veriyorsun.
 
 ## D01 / Şirket dosyası / Denge Teknik Hizmetler
 
@@ -16,7 +16,7 @@ Son çeyrekte iki büyük projenin kabulü gecikti. Satış ekibi yeni müşteri
 
 ## D02 / Organizasyon ve görev çerçevesi
 
-Yürürlükteki görev dağılımından alınan kayıt. Tablodaki kişiler kurgusaldır. Vaka kapsamındaki görevin, ilgili karar toplantısının dosyasını ve önerisini hazırlamaktır. Nihai onaylar aşağıdaki yapı içinde verilir.
+İşi kim yürütüyor, kararı kim veriyor? Tablo bunun için. İsimler kurgu. Toplantı dosyası ve öneri senden, onay onlardan.
 
 |Birim / kişi|Sorumluluk|Karar / onay alanı|
 |---|---|---|
@@ -46,7 +46,7 @@ Yönetim 100.000 TL hafta sonu tamponu istiyor. Alacak hesabı 2.000.000, stok h
 
 ## D06 / Tahsilat dosyası / açık alacaklar
 
-Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo olduğu için başka belgelerdeki tutar veya adetlerin üzerine kendiliğinden eklenmez. Dönem ve kapsam sütunları kayıtların ait olduğu grubu gösterir.
+Aynı işin geçmiş kaydı. Öbür belgelerdeki tutar ve adetlerle toplanmaz, onlardan ayrı tutulmuş. Satırın hangi döneme ait olduğu tabloda belli.
 
 |Kayıt|Müşteri|Tutar TL|Beklenen hafta|Durum|
 |---|---|---|---|---|
@@ -59,7 +59,7 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D07 / Ödeme takvimi / onaylı liste
 
-İlgili bölümün çalışma sisteminden alınmış kurgusal kayıtlar. Açıklama alanları kayıt sahibinin dönem içindeki notlarıdır; yönetim tarafından doğrulanmış neden sonuç değerlendirmesi değildir.
+İşi yapan bölümün tuttuğu kayıtlar (kurgu). Açıklama sütununda kaydı açanın kendi notu var. Kesin sebep diye okuma, kimse doğrulamadı.
 
 |Hafta|Ödeme grubu|Tutar TL|Kayıt sahibi|
 |---|---|---|---|
@@ -78,13 +78,13 @@ Aşağıdaki kayıtlar bilgi dosyasının dönemsel ekidir. Ayrı bir tablo oldu
 
 ## D08 / İç yazışmalar / toplantı öncesi
 
-Finans: “Hafta sonu tablosu bankadaki 300.000 TL ile başladı. Hafta içindeki işlem saatlerini birleştiriyorum. R 4 müşterisi kabul imzası için teknik ekibin son belgesini bekliyor.”
+Finans: “Tablo bankadaki 300.000 TL’yle başlıyor. Hafta içinde para hangi gün girip çıkıyor, onları topluyorum. R 4 müşterisi imza atacak ama teknik ekipten son belgeyi bekliyor.”
 
-Satın alma: “Tedarikçi X ikinci haftanın 300.000 TL’sini dördüncü haftaya almayı görüşebilir. Aynı hafta gelecek kritik parçaların sevki için teyit istiyor. Ödeme tarihi değişikliği henüz yazılı değil.”
+Satın alma: “Tedarikçi X ikinci haftadaki 300.000 TL’yi dördüncü haftaya bırakabilir, konuşuruz diyor. O hafta gelecek kritik parçalar için bizden söz istiyor. Yazılı bir şey yok daha.”
 
-Satış: “Müşteri C erken ödeme talebini değerlendirecek. Yeni projeler için teklifler de verdik; avans veya vade kesin değil. Stoktaki parçaları sormaya başlayan müşteriler var ama hangi ürünün satılabileceği belli değil.”
+Satış: “Müşteri C’ye erken öder misin dedik, düşünecek. Yeni işlere teklif verdik, peşinat olur mu belli değil. Depodaki parçaları soranlar var, hangisini satabiliriz bilmiyoruz.”
 
-Genel müdür: “Bölümler kendi listelerini gönderiyor. Pazartesi tek dosya üzerinden neyi onaylayacağımıza karar vereceğiz. Toplantı sonrası müşteriler ve tedarikçiler aynı bilgiyle ilerlesin.”
+Genel müdür: “Her bölüm kendi listesini yolluyor. Pazartesi önümde tek dosya olsun, neye evet diyeceğime ona bakıp karar vereyim. Müşteri de tedarikçi de aynı şeyi duysun.”
 
 ## D09 / İşleyiş ve toplantı kayıtları
 

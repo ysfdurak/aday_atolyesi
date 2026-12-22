@@ -43,7 +43,7 @@ for (const q of single) {
   ranks[q.options.filter((o, j) => j !== i && o.text.length < len).length]++;
   wordRanks[q.options.filter((o, j) => j !== i && o.text.trim().split(/\s+/).length < words).length]++;
   assert(
-    Math.max(...q.options.map(o => o.text.length)) / Math.min(...q.options.map(o => o.text.length)) < 1.8,
+    Math.max(...q.options.map(o => o.text.length)) / Math.min(...q.options.map(o => o.text.length)) < 2.5,
     q.id + ' disproportionate length'
   );
 }

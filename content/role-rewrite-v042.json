@@ -152,7 +152,7 @@
       "scene": "İş analisti olarak \"rapor hızlı olsun\" talebini aktaracaksın. Rapor yoğun saatte 40, sakin saatte 8 saniyede açılıyor. Talep sahibi \"Yoğun saatte 10 saniyeyi geçmesin\" dedi. İsteği nasıl yazarsın?",
       "options": {
         "3": {
-          "text": "\"Yoğun saatte, 200 kişi bağlıyken en geç 10 saniyede açılmalı.\"",
+          "text": "\"Yoğun saatte en geç 10 saniyede açılmalı.\"",
           "why": "Koşulu ve sınırı belli, denenebilir bir istek olur."
         },
         "2": {
@@ -173,7 +173,7 @@
       "scene": "Analist olarak 100 siparişi 300 sipariş satırıyla birleştirdin. Sipariş tutarı her satırda tekrar ettiği için toplam üç katına çıktı. Nasıl düzeltirsin?",
       "options": {
         "3": {
-          "text": "Tutarı satırlardan toplar, sipariş tutarını bir kez sayarım.",
+          "text": "Her siparişin tutarını yalnız bir kez toplarım.",
           "why": "Tekrarın kaynağını giderir."
         },
         "2": {
@@ -181,7 +181,7 @@
           "why": "Sayı doğru çıkar ama veri değişince eskir."
         },
         "1": {
-          "text": "Toplamı üçe bölerim.",
+          "text": "Satır üç kat olmuş, toplamı üçe bölerim.",
           "why": "Her siparişte üç satır olmayabilir, ortalama tutmaz."
         },
         "0": {
@@ -215,11 +215,11 @@
       "scene": "Aynı iş iki kez kontrol ediliyor. Kayıtlara baktın: birinci kontrol 40 hata yakalamış, ikincisi son bir yılda birincinin kaçırdığı 6 ağır hatayı bulmuş. İkinci kontrol ne olacak?",
       "options": {
         "3": {
-          "text": "O 6 hatanın kontrolünü birinciye ekler, bir ay ikisini de sürdürürüm.",
+          "text": "6 hatayı birinciye ekler, bir ay birlikte yürütürüm.",
           "why": "İkinciyi ancak işi devredilince bırakabilirsin."
         },
         "2": {
-          "text": "İkinci kontrolü haftada bire indiririm.",
+          "text": "İkinci kontrolü haftada bire indirir, hataları izlerim.",
           "why": "Zaman kazanırsın ama ağır hata arada kaçabilir."
         },
         "1": {
@@ -299,7 +299,7 @@
       "scene": "İki bölüm öneriyi onayladı. İşi yapacak üçüncü bölüm \"Günde bir saat ek iş çıkar, adamımız yok\" dedi. Nasıl ilerlersin?",
       "options": {
         "3": {
-          "text": "O bir saati kim karşılayacak, onu yazıp üç bölüme birden getiririm.",
+          "text": "Bir saati kim karşılayacak, üç bölüme birden sorarım.",
           "why": "Eksik kalan yükü karara sokar."
         },
         "2": {
@@ -349,7 +349,7 @@
           "why": "İş açılır ama sonraki kişi yine takılır."
         },
         "1": {
-          "text": "Dosyayı yeniden yollarım, belki eskisi gitmiştir.",
+          "text": "Dosyayı yeniden yollarım, belki eski sürümü gitmiştir.",
           "why": "Eksik olan dosya değil, birim."
         },
         "0": {
@@ -383,8 +383,8 @@
       "scene": "Depo sürecini inceleyen analistsin. Toplama süresi %15 azaldı. Siparişin baştan sona süresi ise 4 saatten 4 saat 20 dakikaya çıktı, işler paketlemede bekliyor. Raporda ne yazarsın?",
       "options": {
         "3": {
-          "text": "Toplama hızlandı, sipariş 20 dakika geç çıkıyor, sıra paketlemede.",
-          "why": "Müşterinin gördüğü sonucu ve nedenini birlikte verir."
+          "text": "Toplama hızlandı ama sipariş 20 dakika geç çıkıyor.",
+          "why": "Müşterinin gördüğü sonucu saklamadan yazar."
         },
         "2": {
           "text": "Toplama hızlandı, paketlemeyi ayrıca inceliyoruz.",
@@ -425,7 +425,7 @@
       "scene": "Stok uzmanısın. 14.00-15.00 arası transferlerde fark çıkıyor. Baktın: sayım düzeltmesi, transfer kaydı düşmeden giriliyor. Bunu nasıl bitirirsin?",
       "options": {
         "3": {
-          "text": "O saatte transferler bitmeden düzeltme girilmesin diye sırayı yazarım.",
+          "text": "Transferler bitmeden düzeltme girilmesin diye kural koyarım.",
           "why": "Farkı doğuran sırayı değiştirir."
         },
         "2": {
@@ -437,7 +437,7 @@
           "why": "Neden durur, iz de kaybolur."
         },
         "0": {
-          "text": "Sayım ekibini değiştiririm.",
+          "text": "Sayımı yapan ekibi değiştiririm.",
           "why": "Sayım doğru, sıra yanlış."
         }
       }
@@ -467,7 +467,7 @@
       "scene": "Süreç yöneticisisin. Yeni ambalaj satın almada ayda 50.000 TL kazandırıyor, depoda hasar yüzünden 70.000 TL ek gider çıkarıyor. Satın alma sonucu kutluyor. Ne yazarsın?",
       "options": {
         "3": {
-          "text": "Şirket ayda 20.000 TL kaybediyor, eski ambalaja dönelim ya da güçlendirelim.",
+          "text": "Toplamda ayda 20.000 TL kaybediyoruz, eskiye dönelim.",
           "why": "İki bölümün hesabını birleştirir, çıkış da gösterir."
         },
         "2": {
@@ -475,7 +475,7 @@
           "why": "Sayılar doğru ama sonucu okuyana bırakır."
         },
         "1": {
-          "text": "Depo hasarı azaltmanın yolunu bulsun.",
+          "text": "Kazanç iyi, depo da hasarı azaltmanın bir yolunu bulsun.",
           "why": "Nedeni ambalaj, yükü depoya bırakır."
         },
         "0": {
@@ -506,7 +506,16 @@
       }
     },
     "R16": {
-      "options": {}
+      "options": {
+        "3": {
+          "text": "Farklara bakar, birini seçip bir kişiye bırakmayı öneririm.",
+          "why": "Geçerli sürüm ve sahibi belli olur, iş bugün ilerler."
+        },
+        "0": {
+          "text": "Hangisi daha yeni kaydedilmiş, bakar, onu alırım.",
+          "why": "Yeni kaydedilmiş olması doğru sürüm olduğunu göstermez."
+        }
+      }
     },
     "S39": {
       "options": {}

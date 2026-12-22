@@ -222,35 +222,14 @@ function downloadKit(kind) {
 function research() {
   el.innerHTML = `<span class="eyebrow">Araştırma merkezi · model 0.2</span><h1>Envantere giden kanıt zinciri.</h1><div class="notice"><b>İK danışmanı değerlendirmesi:</b> İlk form bir görüşme prototipiydi. Yeni sürüm araştırmaya hazır içerik ve araçlar sunuyor; bilimsel doğrulama tamamlanmadı. 96 maddeye çıkmak ölçüm kalitesi garantisi değildir. Gereksiz ve benzer maddeler pilot sonrasında çıkarılmalıdır.</div><section class="two"><div class="card"><h2>Ürün kararı</h2><p>Çalışma tercihi envanteri, işe özgü beceri / durumsal yargı testi ve görüşme değerlendirmesi ayrı katmanlar olarak tutulur. Mevcut senaryolar yalnızca tercih sorularıdır.</p><p>8 boyut, 16 kavramsal alt başlık ve 96 madde: kapsamı incelemek için bir araştırma havuzu. Genel kişiliğin tümünü kapsadığı iddia edilmez; Big Five veya klinik bir ölçek değildir.</p><p>Özgün modelin doğrulanması mümkün olmazsa açık lisanslı bir ölçek uyarlaması veya lisanslı bir envanter entegrasyonu ayrı ürün kararı olarak değerlendirilir.</p></div><div class="card"><h2>Araştırma paketi</h2><div class="options"><button onclick="downloadKit('items')">96 maddelik uzman inceleme formu · CSV ↓</button><button onclick="downloadKit('job')">Rol / kritik olay iş analizi formu · CSV ↓</button><button onclick="downloadKit('pilot')">Pilot cevap veri şablonu · CSV ↓</button><button onclick="downloadKit('manual')">Teknik protokol + tanımlar + madde anahtarı · JSON ↓</button><button onclick="window.print()">Bu planı yazdır / PDF</button></div></div></section><section class="card section"><h2>Doğrulama aşamaları ve sorumlular</h2><p class="muted">Aşağıdaki sayılar başlangıç bütçeleme varsayımlarıdır; istatistiksel yeterlilik veya standart zorunluluğu olarak sunulmaz. Araştırma tasarımını sorumlu psikometrist kesinleştirmelidir.</p><div class="tablewrap" tabindex="0"><table><tr><th>Aşama</th><th>Sorumlu</th><th>Beklenen kanıt / çıkış ölçütü</th><th>Gerçek durum</th></tr>${PROTOCOL.phases.map(x => `<tr>${x.map(y => `<td>${y}</td>`).join('')}</tr>`).join('')}</table></div></section><section class="card section"><h2>Boyutların kapsamı</h2><div class="tablewrap" tabindex="0"><table><tr><th>Boyut</th><th>Alt başlıklar</th><th>İş bağlamı hipotezi</th><th>Ölçülmeyen</th></tr>${DIMS.map(d => `<tr><td>${d.name}</td><td>${FACETS[d.id].join('<br>')}</td><td>${JOBMAP[d.id][0]}<br>${JOBMAP[d.id][1]}</td><td>Yetenek, başarı, dürüstlük, sağlık veya kesin davranış</td></tr>`).join('')}</table></div></section><section class="card section"><span class="eyebrow">Pilot veri laboratuvarı · yerel analiz</span><h2>Gerçek yanıtlar geldiğinde inceleyin.</h2><p>Tamamlanmış rapordaki “Pilot satırı · CSV” ile tek katılımcı kaydı indirilebilir. Aynı başlık altındaki kayıtları birleştirerek bu şablona aktarın. Kurgusal örnek rapor pilot verisine aktarılamaz. Şablonun her satırı bir gönüllü; <code>form_version</code> = <code>0.2</code>, her madde 1–5 tam sayı. Yalnız anonim katılımcı kodları kullanın. Ad, e-posta, personel numarası veya hassas bilgi yüklemeyin. Dosya sunucuya gönderilmez.</p><label for="pilot-file">Pilot cevap CSV dosyası</label><input id="pilot-file" type="file" accept=".csv,text/csv" onchange="analyzeFile(this.files[0])"><p class="muted">En çok 5 MB / 10.000 satır. Eksik/geçersiz yanıtlı veya yinelenen kodlu kayıtlar analizden çıkarılır ve sayısı gösterilir. İlgisiz sütunlar kabul edilmez.</p><div id="pilot-results" aria-live="polite"></div></section><section class="card section"><h2>Analizin yapabildikleri ve yapamadıkları</h2><p>Gerçek dosya için boyut ortalaması, standart sapma, madde varyansı, uç yanıt yoğunluğu, düzeltilmiş madde-toplam korelasyonu ve klasik ham puan Cronbach alfa hesaplanır. Bunlar ilk inceleme istatistikleridir; tek başına geçerlik kanıtı değildir.</p><p>Likert maddeleri için ordinal yöntemler ve omega, faktör analizi, test-tekrar test, DIF, grup eşdeğerliği, ölçüt geçerliği ve uygun güven aralıkları bu ekranda hesaplanmaz. Düşük madde korelasyonu tek başına otomatik madde silme nedeni değildir. Eksiksiz kayıtlarla analiz, eksik veriye bağlı yanlılık yaratabilir.</p><p>Norm ve hata tahmini olmadan yüzdelik dilim, güven aralığı, işe uygunluk eşiği veya başarı olasılığı oluşturulmaz. Analizden sonra bile otomatik “doğrulandı” işareti açılmaz.</p></section><section class="card section"><h2>Kaynak ve ölçek stratejisi</h2><p>IPIP'nin kamu malı maddeleri ticari kullanıma açıktır. Bu form IPIP maddelerini veya normlarını kullanmaz; özgün maddelerin kaynak kaydı teknik pakette tutulur. İleride açık bir ölçek uyarlanırsa tam form, kaynak anahtarı ve Türkçe uyarlama çalışması ayrı sürüm olarak yönetilmelidir.</p><p>ITC rehberi dil ve kültürler arası uyarlamada eşdeğerlik ve ampirik kanıtın belgelenmesini; SIOP rehberi puan yorumlarının önerilen kullanım amacı için gerekçelendirilmesini esas alır.</p><ul><li><a href="https://www.apa.org/ed/accreditation/about/policies/personnel-selection-procedures.pdf" target="_blank" rel="noopener">SIOP / APA — Seçim araçlarının doğrulanması</a></li><li><a href="https://www.intestcom.org/files/guideline_test_adaptation_2ed.pdf" target="_blank" rel="noopener">ITC — Test çevirisi ve uyarlaması, 2. baskı</a></li><li><a href="https://ipip.ori.org/newPermission.htm" target="_blank" rel="noopener">IPIP — Kullanım koşulları</a></li></ul><p><b>Veri ve sürüm:</b> v0.1 yanıtları v0.2 ile birleştirilmez; eski kayıtlar kendi sürümünde kalır. Pilot şablonunun form sürümü analizde denetlenir. Kurumsal veri toplama öncesi sorumlu kuruluşun erişim, bilgilendirme ve saklama süreçleri tanımlanmalıdır.</p></section>`;
 }
-function parseCSV(text) {
-  const rows = [];
-  let row = [],
-    cell = '',
-    quote = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (c === '"') {
-      if (quote && text[i + 1] === '"') {
-        cell += '"';
-        i++;
-      } else quote = !quote;
-    } else if (c === ',' && !quote) {
-      row.push(cell);
-      cell = '';
-    } else if ((c === '\n' || c === '\r') && !quote) {
-      if (c === '\r' && text[i + 1] === '\n') i++;
-      row.push(cell);
-      if (row.some(x => x.trim())) rows.push(row);
-      row = [];
-      cell = '';
-    } else cell += c;
-  }
-  if (quote) throw Error('Kapanmamış tırnak var.');
-  if (cell.length || row.length) {
-    row.push(cell);
-    if (row.some(x => x.trim())) rows.push(row);
-  }
-  return rows;
+/**
+ * Pilot dosyasının baytları → satırlar. Kodlama, ayraç (Türkçe Excel ";" yazar) ve tırnak kuralı ortak pakette
+ * (web/ice-aktarma.js); burada ayrı CSV kodu tutulmaz.
+ */
+async function pilotDosyasi(baytlar) {
+  const { metinCoz, ayracBul, csvAyristir } = await import('../../ice-aktarma.js');
+  const { metin } = metinCoz(baytlar);
+  return csvAyristir(metin, ayracBul(metin)).filter(r => r.some(x => x.trim()));
 }
 function variance(x) {
   if (x.length < 2) return null;
@@ -316,7 +295,8 @@ function pilotRows(rows) {
     wrongVersion = 0;
   for (const r of rows.slice(1)) {
     const map = Object.fromEntries(head.map((h, i) => [h, String(r[i] ?? '').trim()]));
-    if (map.form_version !== '0.2') {
+    // Türkçe Excel 0.2'yi 0,2 olarak kaydeder; ikisi de aynı sürümdür.
+    if (map.form_version.replace(',', '.') !== '0.2') {
       wrongVersion++;
       continue;
     }
@@ -339,7 +319,7 @@ async function analyzeFile(file) {
   if (!file) return;
   try {
     if (file.size > 5 * 1024 * 1024) throw Error('Dosya 5 MB sınırını aşıyor.');
-    const rows = parseCSV(await file.text());
+    const rows = await pilotDosyasi(new Uint8Array(await file.arrayBuffer()));
     if (rows.length > 10001) throw Error('En çok 10.000 katılımcı satırı kabul edilir.');
     const data = pilotRows(rows);
     if (data.matrix.length < 3)
@@ -354,7 +334,7 @@ async function analyzeFile(file) {
   }
 }
 if (typeof module !== 'undefined')
-  module.exports = { parseCSV, variance, correlation, analyzeMatrix, pilotRows, PROTOCOL };
+  module.exports = { pilotDosyasi, variance, correlation, analyzeMatrix, pilotRows, PROTOCOL };
 
 function exportPilotRow(isDemo) {
   if (isDemo) {

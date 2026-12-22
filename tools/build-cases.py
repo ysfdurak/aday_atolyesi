@@ -164,6 +164,14 @@ exec(Path(__file__).with_name('deep-dossiers.py').read_text(encoding='utf-8'),gl
 CASES[:]=[readable(c) for c in CASES]
 exec(Path(__file__).with_name('pilot-learning.py').read_text(encoding='utf-8'),globals())
 exec(Path(__file__).with_name('learning-expansion.py').read_text(encoding='utf-8'),globals())
+# Doğal dille yazılmış metinler: content/case-texts-v042.json. Üretilen case-data.js elle düzeltilmez, buraya yazılır.
+_YENI=json.loads(Path('content/case-texts-v042.json').read_text(encoding='utf-8'))
+def _yenile(o,m):
+ if isinstance(o,str):return m.get(o,o)
+ if isinstance(o,list):return [_yenile(x,m) for x in o]
+ if isinstance(o,dict):return {k:_yenile(v,m) for k,v in o.items()}
+ return o
+CASES[:]=[_yenile(c,{**_YENI['ortak'],**_YENI['vakalar'].get(c['id'],{})}) for c in CASES]
 # Catalog intentionally has different numbers of tasks, numeric checks and rubric criteria.
 assert len(CASES)==20
 for stale in PACKS.glob('*'):

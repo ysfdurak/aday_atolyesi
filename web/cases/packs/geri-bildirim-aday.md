@@ -27,7 +27,7 @@ Kimin neye yetkisi var, aşağıda. Kişiler uydurma. Sen hazırlar ve önerirsi
 
 ## D03 / İki haftalık kayıt
 
-Dosyalar aynı kabul tanımıyla sayılmıştır. Yeniden işlem gerektiren bir dosya, birden fazla hata içerse de bir kez kaydedilir. İşlerin zorluk dağılımı henüz sınıflandırılmamıştır. Departmanın onaylı yeniden işlem üst hedefi%4’tür.
+Dosyalar aynı kabul tanımıyla sayılmıştır. Yeniden işlem gerektiren bir dosya, birden fazla hata içerse de bir kez kaydedilir. İşlerin zorluk dağılımı henüz sınıflandırılmamıştır. Departmanın onaylı yeniden işlem üst hedefi %4’tür.
 
 |Dönem|Planlanan dosya|Tamamlanan dosya|Yeniden işlem gereken dosya|
 |---|---|---|---|

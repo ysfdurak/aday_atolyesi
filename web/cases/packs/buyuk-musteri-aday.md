@@ -36,11 +36,11 @@ Katkı oranı ürün/hizmet değişken gideri sonrası, ek sabit gider öncesidi
 
 ## D04 / Tahsilat
 
-Büyük sözleşmede ilk üç ay tahsilat yok, ilk ödeme 4. ayda. Küçük portföyde aylık satışın%75’i aynı ay,%25’i sonraki ay tahsil edilir. İlk ayda önceki alacak yoktur. Başlangıç proje nakdi 4.000.000 TL; rezerv 500.000 TL. Mevcut iş nakdi bu kaynak hesabının dışında.
+Büyük sözleşmede ilk üç ay tahsilat yok, ilk ödeme 4. ayda. Küçük portföyde aylık satışın %75’i aynı ay,%25’i sonraki ay tahsil edilir. İlk ayda önceki alacak yoktur. Başlangıç proje nakdi 4.000.000 TL; rezerv 500.000 TL. Mevcut iş nakdi bu kaynak hesabının dışında.
 
 ## D05 / Ticari risk ve yetki
 
-Büyük sözleşmede tek müşteri; küçük portföyde 40 müşteri vardır. En büyük küçük müşterinin payı%8’dir. Hacim, erken fesih, teminat ve operasyon başlangıç hükümleri için ticari müzakere devam ediyor.
+Büyük sözleşmede tek müşteri; küçük portföyde 40 müşteri vardır. En büyük küçük müşterinin payı %8’dir. Hacim, erken fesih, teminat ve operasyon başlangıç hükümleri için ticari müzakere devam ediyor.
 
 ## D06 / Küçük portföy / tahmini aylık satış dağılımı
 
@@ -60,7 +60,7 @@ Bölümün kendi kayıtlarından bir parça, kurgudur. Notları kaydı giren ki�
 |Başlık|Büyük müşteri|Küçük portföy|
 |---|---|---|
 |Hacim|Aylık plan sunuldu|40 müşteri listesi|
-|İlk tahsilat|4. ay|Aylık%75; kalan sonraki ay|
+|İlk tahsilat|4. ay|Aylık %75; kalan sonraki ay|
 |Asgari taahhüt|Müzakerede|Paket bazında taslak|
 |Erken fesih|Taslak metin|Standart metin|
 |İş başlangıcı|Takvim teyidi|Aşamalı onboarding|

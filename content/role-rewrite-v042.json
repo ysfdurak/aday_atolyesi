@@ -1,0 +1,515 @@
+{
+  "_not": "Aralık 2026: sahnesiyle birlikte baştan yazılan sorular. Şıklar puana göre eşlenir (3 en iyi). Eski metin previousItems içinde kalır.",
+  "items": {
+    "S59": {
+      "scene": "Yönetici haftalık raporun kullanışsız olduğunu söylüyor. Raporla her pazartesi hangi işe adam kaydıracağına karar veriyor, bugün bunun için üç sayfa çeviriyor. Pazartesiye iki gün var. İlk ne yaparsın?",
+      "options": {
+        "3": {
+          "text": "Hangi iş geride, kaç kişi eksik, ikisini ilk sayfaya alırım.",
+          "why": "Kararın dayandığı bilgiyi öne çıkarır, süreye de sığar."
+        },
+        "2": {
+          "text": "Üç sayfayı kısaltır, altına kısa bir özet eklerim.",
+          "why": "Okumayı kolaylaştırır ama karar için gerekeni öne almaz."
+        },
+        "1": {
+          "text": "Hangi grafikleri sevdiğini sorar, renkleri düzeltirim.",
+          "why": "Kullanışlılığı görünümle eşitler."
+        },
+        "0": {
+          "text": "Bütün ayrıntıyı tek dosyada toplar, istediğini bulsun derim.",
+          "why": "Aradığını bulmayı daha da zorlaştırır."
+        }
+      }
+    },
+    "S61": {
+      "scene": "İç müşteri bütün raporları saat başı istiyor. Konuştunuz: yalnız stok raporuna saat başı bakıyor, öbürlerini akşam okuyor. Hepsini saatlik hazırlamak ekibi zorluyor. Ne önerirsin?",
+      "options": {
+        "3": {
+          "text": "Stok saat başı, öbürleri akşam gitsin diye anlaşırım.",
+          "why": "Kullanılanı sıklaştırır, kullanılmayana zaman harcamaz."
+        },
+        "2": {
+          "text": "Hepsini iki saatte bire indirmeyi öneririm.",
+          "why": "Yükü azaltır ama stokta geç kalır, öbürlerinde boşuna çalışırsın."
+        },
+        "1": {
+          "text": "Hepsini saat başı hazırlar, fazla mesai yazarım.",
+          "why": "Kullanılmayan işe para harcar."
+        },
+        "0": {
+          "text": "Öbür raporları keser, haber vermem.",
+          "why": "Akşam okuyan müşteri habersiz kalır."
+        }
+      }
+    },
+    "S62": {
+      "scene": "Müşteri bugün teslimat istiyor. Tamamı yarın çıkabiliyor. 40 kalemden 6'sı yarın sabahki montaj için şart, müşteri bunu yazmış. Bu 6 kalem bugün yetişiyor. Müşteriye ne dersin?",
+      "options": {
+        "3": {
+          "text": "6 kalemi bugün, kalanı yarın gönderirim, saatlerini yazarım.",
+          "why": "İhtiyacı karşılar, verilen söz de tutulur."
+        },
+        "2": {
+          "text": "Bugün ne yetişirse yollar, kalanı yarın tamamlarım.",
+          "why": "Hızlı davranır ama şart olan 6 kalemi garanti etmez."
+        },
+        "1": {
+          "text": "Yarın hepsi birlikte gitsin, tek araç yeter derim.",
+          "why": "Montajın durmasını maliyete feda eder."
+        },
+        "0": {
+          "text": "Bugün hepsi çıkar derim, yetişmezse ararım.",
+          "why": "Tutulamayacağı bilinen bir söz verir."
+        }
+      }
+    },
+    "S74": {
+      "scene": "Sunumundan sonra müdür \"Ne istediğini anlamadım, para mı, adam mı?\" dedi. İçinde ikisi de geçiyor ama hangisini istediğin yazmıyor. Yarın yeniden sunacaksın. Neyi değiştirirsin?",
+      "options": {
+        "3": {
+          "text": "İlk sayfaya \"iki kişi istiyorum, üç ay\" yazarım.",
+          "why": "Eksik olan karar talebini açıkça koyar."
+        },
+        "2": {
+          "text": "Başına konuyu anlatan kısa bir özet eklerim.",
+          "why": "Okumayı kolaylaştırır ama ne istediğin yine belirsiz kalır."
+        },
+        "1": {
+          "text": "Para ve adam için ayrı ayrı daha çok ayrıntı koyarım.",
+          "why": "Belirsizliği bilgiyle örtmeye çalışır."
+        },
+        "0": {
+          "text": "Aynı sunumu bu kez daha yavaş anlatırım.",
+          "why": "Geri bildirimi anlatım hızına bağlar, eksik yerinde durur."
+        }
+      }
+    },
+    "S71": {
+      "scene": "Bir günün çıktısı normalin beş katı. Kayıtlara baktın: beş günün işi o gün topluca girilmiş. Aylık grafik yarın sunulacak. Grafikte bu günü nasıl gösterirsin?",
+      "options": {
+        "3": {
+          "text": "Kayıtları ait oldukları beş güne dağıtır, altına not düşerim.",
+          "why": "Gerçek günlük çıktıyı gösterir, düzeltmeyi de gizlemez."
+        },
+        "2": {
+          "text": "O güne \"toplu kayıt\" notu düşer, sayıyı olduğu gibi bırakırım.",
+          "why": "Dürüsttür ama grafik yine yanlış okunur."
+        },
+        "1": {
+          "text": "O günü grafikten çıkarırım.",
+          "why": "Beş günlük gerçek işi yok sayar."
+        },
+        "0": {
+          "text": "O günü rekor gün olarak öne çıkarırım.",
+          "why": "Girilme gününü üretim günü sanır."
+        }
+      }
+    },
+    "R13": {
+      "scene": "Proje paydaşı her gün ayrıntılı tablo istiyor. Hazırlaması bir saat. Sordun: yalnız geciken işleri görüp ilgili ekibi arıyormuş. Bundan sonra ona ne yollarsın?",
+      "options": {
+        "3": {
+          "text": "Her sabah yalnız geciken işlerin listesini yollarım.",
+          "why": "Kullanılan bilgiyi verir, kalan zamanı kurtarır."
+        },
+        "2": {
+          "text": "Ayrıntılı tabloyu haftada bire indirmeyi öneririm.",
+          "why": "Yükü azaltır ama gecikmeyi günlük görmesi gerekiyor."
+        },
+        "1": {
+          "text": "Tabloyu her gün hazırlar, gecikenleri renklendiririm.",
+          "why": "Aradığını gösterir ama her gün bir saat gider."
+        },
+        "0": {
+          "text": "Tabloyu ona açarım, istediği satırı kendi bulsun.",
+          "why": "İşi karşı tarafa yükler, geciken gözden kaçar."
+        }
+      }
+    },
+    "R07": {
+      "scene": "Talep sahibi \"müşteri sayısını\" istiyor, bir kampanya mektubu bastıracakmış. Dosyada müşteri, sözleşme ve işlem kimlikleri var. Bir müşterinin üç sözleşmesi olabiliyor. Neyi sayarsın?",
+      "options": {
+        "3": {
+          "text": "Müşteri kimliklerini, her birini bir kez.",
+          "why": "Mektup kişiye gider, sayı da kişi sayısı olmalı."
+        },
+        "2": {
+          "text": "Sözleşmeleri, yanına müşteri sayısını da yazarak.",
+          "why": "Doğru sayı da var ama hangisiyle mektup basılacağı belirsiz kalır."
+        },
+        "1": {
+          "text": "Sözleşmeleri, her birine bir mektup düşsün.",
+          "why": "Aynı kişiye üç mektup gider."
+        },
+        "0": {
+          "text": "İşlemleri, en ayrıntılı kayıt onlar.",
+          "why": "İşlem sayısı müşteri sayısını kat kat aşar."
+        }
+      }
+    },
+    "R29": {
+      "scene": "İş analisti olarak \"rapor hızlı olsun\" talebini aktaracaksın. Rapor yoğun saatte 40, sakin saatte 8 saniyede açılıyor. Talep sahibi \"Yoğun saatte 10 saniyeyi geçmesin\" dedi. İsteği nasıl yazarsın?",
+      "options": {
+        "3": {
+          "text": "\"Yoğun saatte, 200 kişi bağlıyken en geç 10 saniyede açılmalı.\"",
+          "why": "Koşulu ve sınırı belli, denenebilir bir istek olur."
+        },
+        "2": {
+          "text": "\"Rapor en geç 10 saniyede açılmalı.\"",
+          "why": "Sınır var ama yoğun saat yazmadığı için sakin saatte denenip geçilir."
+        },
+        "1": {
+          "text": "\"Rapor bugünkünden belirgin biçimde hızlı açılmalı.\"",
+          "why": "Belirgin ne demek, herkes ayrı anlar."
+        },
+        "0": {
+          "text": "\"Rapora yeni bir indeks eklenmeli.\"",
+          "why": "İhtiyacı değil, tahmin edilen çözümü yazar."
+        }
+      }
+    },
+    "R30": {
+      "scene": "Analist olarak 100 siparişi 300 sipariş satırıyla birleştirdin. Sipariş tutarı her satırda tekrar ettiği için toplam üç katına çıktı. Nasıl düzeltirsin?",
+      "options": {
+        "3": {
+          "text": "Tutarı satırlardan toplar, sipariş tutarını bir kez sayarım.",
+          "why": "Tekrarın kaynağını giderir."
+        },
+        "2": {
+          "text": "Birleştirmeden önceki toplamı elle yazarım.",
+          "why": "Sayı doğru çıkar ama veri değişince eskir."
+        },
+        "1": {
+          "text": "Toplamı üçe bölerim.",
+          "why": "Her siparişte üç satır olmayabilir, ortalama tutmaz."
+        },
+        "0": {
+          "text": "Tekrar eden satırları silerim.",
+          "why": "Ürün satırları da gider."
+        }
+      }
+    },
+    "T004": {
+      "scene": "Kullanıcı Excel'deki 30 sütunun hepsini yeni ekranda istiyor. Yanına oturup izledin: işi yaparken 8 sütuna bakıyor, 3'ünü de ay sonunda açıyor. Sen olsan ne yapardın?",
+      "options": {
+        "3": {
+          "text": "8'ini ekrana, 3'ünü ayrıntı sayfasına koyarım.",
+          "why": "Ekran yapılan işe göre kurulur, ay sonu da unutulmaz."
+        },
+        "2": {
+          "text": "8'ini koyar, kalanını Excel'de bırakırım.",
+          "why": "Ekran sade olur ama ay sonunda iki yerde çalışılır."
+        },
+        "1": {
+          "text": "30'unu da koyarım, sırasını kullanıma göre dizerim.",
+          "why": "Kullanılmayan 19 sütun yine göz yorar."
+        },
+        "0": {
+          "text": "Bir tane bile eksilmesin, aynısını yaparım.",
+          "why": "Eski tabloyu ekrana taşımak iyileştirme değildir."
+        }
+      }
+    },
+    "T007": {
+      "scene": "Aynı iş iki kez kontrol ediliyor. Kayıtlara baktın: birinci kontrol 40 hata yakalamış, ikincisi son bir yılda birincinin kaçırdığı 6 ağır hatayı bulmuş. İkinci kontrol ne olacak?",
+      "options": {
+        "3": {
+          "text": "O 6 hatanın kontrolünü birinciye ekler, bir ay ikisini de sürdürürüm.",
+          "why": "İkinciyi ancak işi devredilince bırakabilirsin."
+        },
+        "2": {
+          "text": "İkinci kontrolü haftada bire indiririm.",
+          "why": "Zaman kazanırsın ama ağır hata arada kaçabilir."
+        },
+        "1": {
+          "text": "İkisini de olduğu gibi bırakırım.",
+          "why": "Güvenlidir, iki kez yapılan iş sürer."
+        },
+        "0": {
+          "text": "İkincisi az yakalıyor, kaldırırım.",
+          "why": "Az ama ağır olanları kaçırırsın."
+        }
+      }
+    },
+    "T009": {
+      "scene": "Bir rapor her hafta iki saat sürüyor. Bir ay göndermedin, kimse aramadı. Yalnız muhasebe yıl sonunda bir tablosunu kullandığını söyledi. Rapor ne olacak?",
+      "options": {
+        "3": {
+          "text": "Haftalığı keser, o tabloyu yıl sonunda hazırlarım.",
+          "why": "Kullanılan parça kalır, kalan iki saat kurtulur."
+        },
+        "2": {
+          "text": "Raporu ayda bire indiririm.",
+          "why": "Yük azalır ama kimsenin okumadığı iş sürer."
+        },
+        "1": {
+          "text": "Otomatiğe bağlarım, her hafta yine gitsin.",
+          "why": "Okunmayan raporu hızlandırmış olursun."
+        },
+        "0": {
+          "text": "Raporu bütünüyle kaldırırım.",
+          "why": "Yıl sonunda muhasebe tablosuz kalır."
+        }
+      }
+    },
+    "T023": {
+      "scene": "Eski makineye geçen yıl 200.000 TL harcandı, geri alınamaz. Eskiyle devam ayda 30.000 TL, yenisiyle 22.000 TL tutuyor. Yenisinin geçiş bedeli 40.000 TL. İki yıl kullanacaksınız. Hangisini önerirsin?",
+      "options": {
+        "3": {
+          "text": "Yenisini. İki yılda 192.000 TL kazandırıp 40.000 TL alıyor.",
+          "why": "Yalnız bundan sonra ödenecek paraya bakar."
+        },
+        "2": {
+          "text": "Yenisini, aylık gideri daha düşük.",
+          "why": "Seçim doğru ama geçiş bedelini hesaba katmıyor."
+        },
+        "1": {
+          "text": "Eskisini, yenisi için 40.000 TL daha çıkacak.",
+          "why": "Geçiş bedelini görüp iki yılın kazancını atlıyor."
+        },
+        "0": {
+          "text": "Eskisini, 200.000 TL boşa gitmesin.",
+          "why": "Geri gelmeyecek para kararı değiştirmez."
+        }
+      }
+    },
+    "T024": {
+      "scene": "Önerin ayda 100 saat kazandırıyor. Fazla mesai şu an ayda 60 saat ve bu 100 saatle bitebilir. Kalan 40 saat için plan yok. Kazancı nasıl yazarsın?",
+      "options": {
+        "3": {
+          "text": "60 saat para kazancı, 40 saat boş kapasite.",
+          "why": "Para yalnız ödenmeyen mesaiden çıkar."
+        },
+        "2": {
+          "text": "60 saat para kazancı, 40 saati yazmam.",
+          "why": "Para doğru ama boşalan zamanı kimse planlamaz."
+        },
+        "1": {
+          "text": "100 saat, saat ücretiyle çarpılmış hâli.",
+          "why": "40 saatin ücreti yine ödeniyor."
+        },
+        "0": {
+          "text": "100 saat, bir kişilik kadro düşer.",
+          "why": "100 saat bir kişi etmez, işler ortada kalır."
+        }
+      }
+    },
+    "T038": {
+      "scene": "İki bölüm öneriyi onayladı. İşi yapacak üçüncü bölüm \"Günde bir saat ek iş çıkar, adamımız yok\" dedi. Nasıl ilerlersin?",
+      "options": {
+        "3": {
+          "text": "O bir saati kim karşılayacak, onu yazıp üç bölüme birden getiririm.",
+          "why": "Eksik kalan yükü karara sokar."
+        },
+        "2": {
+          "text": "Üçüncü bölümle ayrıca toplanır, ikna etmeye çalışırım.",
+          "why": "Dinler ama adam eksiği yerinde durur."
+        },
+        "1": {
+          "text": "Bir hafta denesinler, zorlanırlarsa konuşuruz.",
+          "why": "Bilinen bir yükü deneme diye üstlerine bırakır."
+        },
+        "0": {
+          "text": "İki onay var, takvimi başlatırım.",
+          "why": "İşi yapacak olan hayır demiş."
+        }
+      }
+    },
+    "T043": {
+      "scene": "On eğitim verildi. Eğitim alan ekipte hata %6'dan %5,8'e indi, almayan ekipte de %6'dan %5,7'ye. Rapora ne yazarsın?",
+      "options": {
+        "3": {
+          "text": "Hatayı eğitim azaltmamış, iki ekip aynı düşmüş.",
+          "why": "Eğitim almayanda da aynı düşüş varsa neden başka."
+        },
+        "2": {
+          "text": "Hata düşmüş, eğitimin payı ayrılamıyor.",
+          "why": "Temkinlidir ama eldeki kıyas payın çok küçük olduğunu gösteriyor."
+        },
+        "1": {
+          "text": "Eğitim hatayı %6'dan %5,8'e indirmiş.",
+          "why": "Almayan ekibin düşüşünü görmezden gelir."
+        },
+        "0": {
+          "text": "On eğitim yapıldı, hedef tamam.",
+          "why": "Yapılan işi sonuç diye yazar."
+        }
+      }
+    },
+    "T046": {
+      "scene": "Kendi bölümün bitti. Sonraki kişi başlayamıyor: teslim ettiğin dosyada ölçü birimi yazmıyormuş, sen de adam-saat kullanmıştın. Nasıl çözersin?",
+      "options": {
+        "3": {
+          "text": "Birimi dosyaya yazar, teslim listesine de eklerim.",
+          "why": "Bugünkü iş açılır, bir dahakine aynı şey olmaz."
+        },
+        "2": {
+          "text": "Telefonda söylerim, adam-saat diye.",
+          "why": "İş açılır ama sonraki kişi yine takılır."
+        },
+        "1": {
+          "text": "Dosyayı yeniden yollarım, belki eskisi gitmiştir.",
+          "why": "Eksik olan dosya değil, birim."
+        },
+        "0": {
+          "text": "Kendisi tahmin etsin, sayılardan belli.",
+          "why": "Yanlış tahmin bütün işi bozar."
+        }
+      }
+    },
+    "T050": {
+      "scene": "Yeni gösterge \"kapatılan şikâyet sayısı\". İki aydır yükseliyor, aynı dönemde yeniden açılan şikâyet de iki katına çıktı. Göstergeyi ne yaparsın?",
+      "options": {
+        "3": {
+          "text": "Kapananı değil, bir ay içinde geri gelmeyeni sayarım.",
+          "why": "Müşterinin sorunu çözülmüş mü, onu ölçer."
+        },
+        "2": {
+          "text": "Kapananın yanına yeniden açılanı da koyarım.",
+          "why": "Sorunu gösterir ama hedef yine çok kapatmak olur."
+        },
+        "1": {
+          "text": "Hedefi biraz düşürürüm, acele etmesinler.",
+          "why": "Yanlış şeyi daha yavaş ölçersin."
+        },
+        "0": {
+          "text": "Sayı yükseliyor, hedefi artırırım.",
+          "why": "Çözmeden kapatmayı ödüllendirir."
+        }
+      }
+    },
+    "P001": {
+      "scene": "Depo sürecini inceleyen analistsin. Toplama süresi %15 azaldı. Siparişin baştan sona süresi ise 4 saatten 4 saat 20 dakikaya çıktı, işler paketlemede bekliyor. Raporda ne yazarsın?",
+      "options": {
+        "3": {
+          "text": "Toplama hızlandı, sipariş 20 dakika geç çıkıyor, sıra paketlemede.",
+          "why": "Müşterinin gördüğü sonucu ve nedenini birlikte verir."
+        },
+        "2": {
+          "text": "Toplama hızlandı, paketlemeyi ayrıca inceliyoruz.",
+          "why": "Doğru ama siparişin geciktiğini söylemez."
+        },
+        "1": {
+          "text": "Toplama %15 hızlandı, öbür depolara da öneririz.",
+          "why": "Aynı kuyruğu başka depoya taşır."
+        },
+        "0": {
+          "text": "Toplama bizim işimiz, paketleme kendi raporunu yazsın.",
+          "why": "Gecikmeyi bildiği hâlde saklar."
+        }
+      }
+    },
+    "P003": {
+      "scene": "Veri analisti olarak müşteri tablosunu sipariş tablosuyla birleştirdin. 12.000 TL'lik bir müşterinin beş siparişi var, toplamda 60.000 TL görünüyor. Nasıl düzeltirsin?",
+      "options": {
+        "3": {
+          "text": "Yıllık tutarı müşteri başına bir kez toplarım.",
+          "why": "Tekrar eden tutar bir kez sayılınca toplam doğru çıkar."
+        },
+        "2": {
+          "text": "Tutarı sipariş sayısına bölüp satırlara dağıtırım.",
+          "why": "Toplam tutar ama satırdaki sayının artık bir anlamı yok."
+        },
+        "1": {
+          "text": "Beş siparişten dördünü silerim.",
+          "why": "Sipariş bilgisi kaybolur."
+        },
+        "0": {
+          "text": "60.000 TL yazarım, sistem öyle topladı.",
+          "why": "Aynı parayı beş kez saymış olursun."
+        }
+      }
+    },
+    "P006": {
+      "scene": "Stok uzmanısın. 14.00-15.00 arası transferlerde fark çıkıyor. Baktın: sayım düzeltmesi, transfer kaydı düşmeden giriliyor. Bunu nasıl bitirirsin?",
+      "options": {
+        "3": {
+          "text": "O saatte transferler bitmeden düzeltme girilmesin diye sırayı yazarım.",
+          "why": "Farkı doğuran sırayı değiştirir."
+        },
+        "2": {
+          "text": "Her gün 15.00'ten sonra o rafları yeniden saydırırım.",
+          "why": "Fark düzelir ama her gün yeniden çıkar."
+        },
+        "1": {
+          "text": "Farkları gün sonunda topluca düzeltirim.",
+          "why": "Neden durur, iz de kaybolur."
+        },
+        "0": {
+          "text": "Sayım ekibini değiştiririm.",
+          "why": "Sayım doğru, sıra yanlış."
+        }
+      }
+    },
+    "P009": {
+      "scene": "İyileştirme uzmanısın. Önerin haftada 40 saat boşaltıyor. Kimse çıkmayacak, mesai de zaten yok. Bekleyen 35 saatlik sayım işi var. Kazancı nasıl anlatırsın?",
+      "options": {
+        "3": {
+          "text": "Para değil zaman: 35 saatlik sayım bununla biter.",
+          "why": "Boşalan saatin nereye gideceğini gösterir."
+        },
+        "2": {
+          "text": "Haftada 40 saat boş kapasite.",
+          "why": "Doğru ama ne işe yarayacağını söylemez."
+        },
+        "1": {
+          "text": "40 saatin ücreti kadar tasarruf.",
+          "why": "Aynı maaşlar ödenmeye devam ediyor."
+        },
+        "0": {
+          "text": "Bir kişi eksiltilebilir.",
+          "why": "Kimse çıkmayacak denmiş, sayım da ortada kalır."
+        }
+      }
+    },
+    "P018": {
+      "scene": "Süreç yöneticisisin. Yeni ambalaj satın almada ayda 50.000 TL kazandırıyor, depoda hasar yüzünden 70.000 TL ek gider çıkarıyor. Satın alma sonucu kutluyor. Ne yazarsın?",
+      "options": {
+        "3": {
+          "text": "Şirket ayda 20.000 TL kaybediyor, eski ambalaja dönelim ya da güçlendirelim.",
+          "why": "İki bölümün hesabını birleştirir, çıkış da gösterir."
+        },
+        "2": {
+          "text": "Satın alma 50.000 kazandı, depo 70.000 kaybetti.",
+          "why": "Sayılar doğru ama sonucu okuyana bırakır."
+        },
+        "1": {
+          "text": "Depo hasarı azaltmanın yolunu bulsun.",
+          "why": "Nedeni ambalaj, yükü depoya bırakır."
+        },
+        "0": {
+          "text": "Satın almada 50.000 TL kazanç var.",
+          "why": "Zararı görmezden gelir."
+        }
+      }
+    },
+    "P020": {
+      "scene": "İlk işinde \"kısa bir analiz hazırla\" dendi. Süre yarın öğlen. Sordun: müdür iki tedarikçiden birini seçecekmiş, tek sayfa yetermiş. Akşama ne gösterirsin?",
+      "options": {
+        "3": {
+          "text": "Fiyat, teslim ve hata yan yana, altında önerim.",
+          "why": "Seçim için gerekenleri ve bir öneriyi tek sayfada verir."
+        },
+        "2": {
+          "text": "İki tedarikçinin bütün verisini tek tabloda.",
+          "why": "Bilgi tam ama seçimi müdüre bırakır."
+        },
+        "1": {
+          "text": "Yalnız fiyatları, en ucuzu işaretli.",
+          "why": "Teslim ve hata sorunu sonradan çıkar."
+        },
+        "0": {
+          "text": "Sektörün son beş yılını anlatan üç sayfa.",
+          "why": "İstenen karara hizmet etmez, uzunluğu da tutmaz."
+        }
+      }
+    },
+    "R16": {
+      "options": {}
+    },
+    "S39": {
+      "options": {}
+    }
+  }
+}

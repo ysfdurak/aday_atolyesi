@@ -37,11 +37,11 @@ Aylık merkez gideri toplam 300.000 TL ve raporda hatlara 100.000’er dağıtı
 
 ## D04 / Kapatma etkileri
 
-C ile bağlantılı A satışları ayda 80.000 TL, bu satışların katkı oranı%30 olarak bildirilmiştir. C kapanış gideri 50.000 TL’dir. B için bu karşılaştırmada ayrıca geçiş gideri veya bağlantılı satış kaydı verilmemiştir. A sabit gider sözleşmesi değişmiyor.
+C ile bağlantılı A satışları ayda 80.000 TL, bu satışların katkı oranı %30 olarak bildirilmiştir. C kapanış gideri 50.000 TL’dir. B için bu karşılaştırmada ayrıca geçiş gideri veya bağlantılı satış kaydı verilmemiştir. A sabit gider sözleşmesi değişmiyor.
 
 ## D05 / C için alternatif
 
-C ürün yöneticisinin fiyat teklifi%10 artış ve%20 hacim kaybı varsayımına dayanıyor. Değişken gider hacimle orantılı, doğrudan sabit gider aynı kabul edilmiş. A satışına bu fiyat değişikliğiyle ilişkili bir etki öngörülmemiş. Tahmin henüz müşterilerle sınanmadı.
+C ürün yöneticisinin fiyat teklifi %10 artış ve %20 hacim kaybı varsayımına dayanıyor. Değişken gider hacimle orantılı, doğrudan sabit gider aynı kabul edilmiş. A satışına bu fiyat değişikliğiyle ilişkili bir etki öngörülmemiş. Tahmin henüz müşterilerle sınanmadı.
 
 ## D06 / Son altı ay / hat satışları
 
@@ -81,7 +81,7 @@ Operasyon: “Hangi hattan kaç ayda çıkılır, tabloya yazdık. C için son s
 
 ## D09 / İşleyiş ve toplantı kayıtları
 
-Bu dosya aynı aylık kapanışın farklı görünümlerini içerir; sözleşme alt kırılımları ana sabit gider toplamlarının içindedir. C fiyat önerisi%10 fiyat ve%20 hacim değişimi varsayımıyla hazırlanmıştır. Geçiş dönemi için üretim, müşteri ve çalışan planı ayrıca onaylanacaktır.
+Bu dosya aynı aylık kapanışın farklı görünümlerini içerir; sözleşme alt kırılımları ana sabit gider toplamlarının içindedir. C fiyat önerisi %10 fiyat ve %20 hacim değişimi varsayımıyla hazırlanmıştır. Geçiş dönemi için üretim, müşteri ve çalışan planı ayrıca onaylanacaktır.
 
 ## D10 / Merkez gideri alt kırılımı
 

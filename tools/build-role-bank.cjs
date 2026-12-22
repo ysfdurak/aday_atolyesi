@@ -16,6 +16,14 @@ for (const q of base.items) {
   if (texts.length !== q.options.length) throw Error('Editorial option count: ' + q.id);
   q.options.forEach((o, i) => (o.text = texts[i]));
 }
+// Sahnesiyle birlikte baştan yazılan sorular (eski hâli previousItems'ta kalır)
+const yeniden = JSON.parse(fs.readFileSync('content/role-rewrite-v042.json')).items;
+for (const q of base.items) {
+  const y = yeniden[q.id];
+  if (!y) continue;
+  if (y.scene) q.scene = y.scene;
+  for (const o of q.options) Object.assign(o, y.options[o.score]);
+}
 for (const d of base.dimensions) {
   if (d.id === 'adalet') d.name = 'Adil ve sorumlu yaklaşım';
   d.category = ['gelisim', 'delegasyon', 'performans'].includes(d.id)

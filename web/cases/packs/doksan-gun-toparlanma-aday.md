@@ -35,7 +35,7 @@ Tekliflerde fayda alanı tam uygulama sonrasındaki aylık beklentidir. F fiyat 
 
 |ID|Aksiyon|Başlangıç nakdi TL|Tam uygulamada aylık sonuç etkisi TL|Kişi-hafta|
 |---|---|---|---|---|
-|F|Fiyat%2; hacim sabit varsayımı|100000|200000|2|
+|F|Fiyat %2; hacim sabit varsayımı|100000|200000|2|
 |T|Tedarik koşullarını iyileştir|0|150000|2|
 |S|Fazla stoktan nakit çıkar|50000|500000 tek seferlik nakit girişi|1|
 |K|Yeniden işlemi azalt|200000|100000|3|
@@ -84,7 +84,7 @@ Finans: “Projelerin nakdi bir sayfada, aylık etkisi başka sayfada. Yönetim 
 
 ## D09 / İşleyiş ve toplantı kayıtları
 
-İlk 30 günün kaynak havuzu 6 kişi-haftadır; sonraki dönemin kapasitesi yönetim toplantısında kararlaştırılacak. Program bütçesi başlangıç giderleri içindir. Satış, tedarik ve kalite faydalarının devreye girdiği ay proje takvimine bağlıdır. Planın 30.,60. ve 90. günlerinde yönetim gözden geçirmesi ayrılmıştır.
+İlk 30 günün kaynak havuzu 6 kişi-haftadır; sonraki dönemin kapasitesi yönetim toplantısında kararlaştırılacak. Program bütçesi başlangıç giderleri içindir. Satış, tedarik ve kalite faydalarının devreye girdiği ay proje takvimine bağlıdır. Planın 30., 60. ve 90. günlerinde yönetim gözden geçirmesi ayrılmıştır.
 
 ## D10 / Bölge operasyon raporu / son ay
 

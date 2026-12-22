@@ -37,7 +37,7 @@ Aynı 30 günlük sipariş kohortu kullanılmıştır. Her sipariş raporda tek 
 
 ## D04 / Bütçe toplantısı
 
-Ek dönem bütçesi 15.000 TL’dir. İçerik ekibi, mevcut düzeninde en fazla%20 hacim artışına hizmet verebileceğini bildirdi. Diğer iki kanalın yeni dönem kapasitesi için yazılı bir sınır verilmedi. Ücretli reklam ekibi sonraki bütçe görüşmesine katılacak.
+Ek dönem bütçesi 15.000 TL’dir. İçerik ekibi, mevcut düzeninde en fazla %20 hacim artışına hizmet verebileceğini bildirdi. Diğer iki kanalın yeni dönem kapasitesi için yazılı bir sınır verilmedi. Ücretli reklam ekibi sonraki bütçe görüşmesine katılacak.
 
 ## D05 / Ölçüm notu
 

@@ -6,8 +6,8 @@
       "subtitle": "İhtiyacı doğrulanabilir sistem davranışına bağlama",
       "expectation": "İş ihtiyacını kullanıcı, veri, istisna ve kabul ölçütüyle tanımlar.",
       "risk": "Çözüm isteğini doğrulanmış ihtiyaç sayma; istisna ve yetkiyi atlama.",
-      "interview": "Gereksinim ve sistem analizi gerektiren bir iş veya proje örneğini anlatır mısın? Kendi katkın, dayanağın ve sonuç neydi?",
-      "anchor": "Karar, kaynak, sınır ve kendi katkısı somut bir örnekte ayrışır.",
+      "interview": "Kullanıcının \"bunu istiyorum\" dediği şeyle gerçekte ihtiyacı olan şeyin farklı çıktığı bir iş oldu mu? Nasıl anladınız?",
+      "anchor": "Gerçek bir talepten söz eder: kullanıcı ne dedi, o ne sordu, sonunda ne yapıldı.",
       "action": "Bir talep için kullanıcı akışı, üç istisna ve test edilebilir kabul ölçütleri yaz.",
       "indicator": "İhtiyaçtan kabul testine izlenebilirlik ve açık kalan sorular.",
       "category": "Mesleki ve yönetsel uygulama"
@@ -18,8 +18,8 @@
       "subtitle": "Uçtan uca akış ve sürdürülebilir iyileştirme",
       "expectation": "Akışı uçtan uca inceler; bekleme, tekrar iş ve darboğaz etkisini ayırır.",
       "risk": "Tek adımı hızlandırırken toplam teslim süresini veya kaliteyi kötüleştirme.",
-      "interview": "Süreç tasarımı ve iyileştirme gerektiren bir iş veya proje örneğini anlatır mısın? Kendi katkın, dayanağın ve sonuç neydi?",
-      "anchor": "Karar, kaynak, sınır ve kendi katkısı somut bir örnekte ayrışır.",
+      "interview": "Düzelttiğiniz bir iş akışını baştan sona anlatır mısınız? Nerede bekliyordu, sonra ne kadar sürdü?",
+      "anchor": "Önceki ve sonraki süreyi söyler, başka yerde ne aksadığını da saklamaz.",
       "action": "Bir akışın işlem ve bekleme sürelerini çıkar; küçük bir değişimi aynı ölçütle karşılaştır.",
       "indicator": "Toplam çevrim süresi, tekrar iş ve çıktı kalitesindeki değişim.",
       "category": "Mesleki ve yönetsel uygulama"
@@ -30,8 +30,8 @@
       "subtitle": "Neden iddiasını ayırt edici kanıtla sınama",
       "expectation": "Alternatif nedenleri ayırır; iddiayı karşılaştırılabilir gözlem veya deneyle sınar.",
       "risk": "Birlikte değişen iki durumu neden sayma; aynı anda çok sayıda değişiklik yapma.",
-      "interview": "Kök neden ve deney tasarımı gerektiren bir iş veya proje örneğini anlatır mısın? Kendi katkın, dayanağın ve sonuç neydi?",
-      "anchor": "Karar, kaynak, sınır ve kendi katkısı somut bir örnekte ayrışır.",
+      "interview": "Herkesin sebebini bildiğini sandığı ama başka bir şeyden çıkan bir sorun yaşadınız mı?",
+      "anchor": "İlk inandığı nedeni, onu neyin çürüttüğünü ve sonunda nasıl emin olduğunu anlatır.",
       "action": "Bir sorun için üç hipotez ve her birini ayıracak gözlem planı hazırla.",
       "indicator": "Hipotez, karşı kanıt, karşılaştırma koşulu ve sonucun sınırları.",
       "category": "Mesleki ve yönetsel uygulama"
@@ -42,8 +42,8 @@
       "subtitle": "Kapsam, bağımlılık ve kabul ile ilerleme",
       "expectation": "Kapsamı, bağımlılıkları, sorumluları ve kabul ölçütlerini birlikte yönetir.",
       "risk": "Faaliyet tamamlanmasını teslimat kabulü sayma; kritik bağımlılığı geç fark etme.",
-      "interview": "Proje ve bağımlılık yönetimi gerektiren bir iş veya proje örneğini anlatır mısın? Kendi katkın, dayanağın ve sonuç neydi?",
-      "anchor": "Karar, kaynak, sınır ve kendi katkısı somut bir örnekte ayrışır.",
+      "interview": "Başka bir ekibi beklediğiniz için sarkan bir projenizi anlatın. Bunu ilk ne zaman fark ettiniz, ne yaptınız?",
+      "anchor": "Beklediği işi, haber verdiği günü ve planda neyi değiştirdiğini söyler. Suçu yalnız karşı tarafa atmaz.",
       "action": "Küçük bir proje için bağımlılık haritası ve teslimat kabul listesi hazırla.",
       "indicator": "Bağımlılık sahipleri, karar tarihleri ve kabul edilmiş teslimatlar.",
       "category": "Mesleki ve yönetsel uygulama"
@@ -54,8 +54,8 @@
       "subtitle": "Maliyet, katkı ve nakit etkisini ayırma",
       "expectation": "Gelir, maliyet, katkı ve nakit zamanlamasını ayrı değerlendirir.",
       "risk": "Ciro artışını kârlılık veya tahsilatla eş tutma.",
-      "interview": "Finansal farkındalık gerektiren bir iş veya proje örneğini anlatır mısın? Kendi katkın, dayanağın ve sonuç neydi?",
-      "anchor": "Karar, kaynak, sınır ve kendi katkısı somut bir örnekte ayrışır.",
+      "interview": "Kârlı görünen ama nakitte ya da maliyette sıkıntı çıkaran bir iş hatırlıyor musunuz?",
+      "anchor": "Birkaç rakam verir, kârla kasadaki parayı karıştırmaz.",
       "action": "İki seçeneği maliyet, katkı ve nakit takvimiyle karşılaştır; varsayımları yaz.",
       "indicator": "Hesap dayanakları, tahsilat vadeleri ve duyarlılık karşılaştırması.",
       "category": "Mesleki ve yönetsel uygulama"
@@ -66,8 +66,8 @@
       "subtitle": "Olası kaybı uygun kontrol ve sahiplikle yönetme",
       "expectation": "Riskin olasılığını, etkisini ve kontrol sahipliğini birlikte ele alır.",
       "risk": "Kontrol varlığını etkinlik kanıtı sayma; artık riski görünmez bırakma.",
-      "interview": "Risk ve kontrol gerektiren bir iş veya proje örneğini anlatır mısın? Kendi katkın, dayanağın ve sonuç neydi?",
-      "anchor": "Karar, kaynak, sınır ve kendi katkısı somut bir örnekte ayrışır.",
+      "interview": "Olmadan önce gördüğünüz bir riski anlatın. Kime söylediniz, ne oldu?",
+      "anchor": "Riski nasıl fark ettiğini, kimin üstlendiğini ve aldığı önlemin işe yarayıp yaramadığını söyler.",
       "action": "Bir iş için risk, önleyici kontrol, tespit kontrolü ve sorumlu tablosu kur.",
       "indicator": "Kontrol kanıtı, istisna kaydı ve kalan riskin kabul sahibi.",
       "category": "Mesleki ve yönetsel uygulama"
@@ -78,8 +78,8 @@
       "subtitle": "Çıktı uygunluğu ve süreç tutarlılığı",
       "expectation": "Uygunluk ölçütünü açıklar; örnekleme, süreç kararlılığı ve izlenebilirliği gözetir.",
       "risk": "Son kontrolü tek güvence sayma; örnek sonuçlarını bütün çıktıya genelleme.",
-      "interview": "Kalite ve standardizasyon gerektiren bir iş veya proje örneğini anlatır mısın? Kendi katkın, dayanağın ve sonuç neydi?",
-      "anchor": "Karar, kaynak, sınır ve kendi katkısı somut bir örnekte ayrışır.",
+      "interview": "Kontrolden geçtiği hâlde müşteriden dönen bir iş oldu mu? Kontrolde ne eksikti?",
+      "anchor": "Hatanın neden kaçtığını ve kontrolde neyi değiştirdiğini anlatır. \"Daha dikkatli olduk\" ile bırakmaz.",
       "action": "Bir çıktı için kritik kabul ölçütleri ve uygunsuzluk takip düzeni hazırla.",
       "indicator": "Örnekleme gerekçesi, hata türleri ve düzeltmenin tekrar üzerindeki etkisi.",
       "category": "Mesleki ve yönetsel uygulama"
@@ -90,8 +90,8 @@
       "subtitle": "İhtiyaca uygun, izlenebilir otomasyon",
       "expectation": "Aracı iş ihtiyacına göre seçer; erişim, hata ve geri dönüş düzenini tasarlar.",
       "risk": "Çalışan bir otomasyonu güvenli ve sürdürülebilir sayma.",
-      "interview": "Dijital araç ve otomasyon gerektiren bir iş veya proje örneğini anlatır mısın? Kendi katkın, dayanağın ve sonuç neydi?",
-      "anchor": "Karar, kaynak, sınır ve kendi katkısı somut bir örnekte ayrışır.",
+      "interview": "Elle yaptığınız bir işi otomatiğe aldınız mı? İlk bozulduğunda ne yaptınız?",
+      "anchor": "Aracı neden seçtiğini, bozulunca işin nasıl yürüdüğünü ve ne kadar zaman kazandığını söyler.",
       "action": "Küçük bir otomasyon için girdi kontrolü, hata kaydı ve manuel dönüş planı yaz.",
       "indicator": "Tekrarlı işlem kontrolü, erişim sınırı ve başarısızlıkta kurtarma kaydı.",
       "category": "Mesleki ve yönetsel uygulama"
@@ -102,8 +102,8 @@
       "subtitle": "Karar ihtiyacını ve etkilenen tarafları koordine etme",
       "expectation": "Tarafların karar ihtiyacını ve etki alanını netleştirir; anlaşmazlığı görünür kılar.",
       "risk": "Herkesi bilgilendirmeyi karar mutabakatı sayma.",
-      "interview": "Paydaş ve etki yönetimi gerektiren bir iş veya proje örneğini anlatır mısın? Kendi katkın, dayanağın ve sonuç neydi?",
-      "anchor": "Karar, kaynak, sınır ve kendi katkısı somut bir örnekte ayrışır.",
+      "interview": "İki müdürün zıt şeyler istediği bir işte kaldınız mı? Nasıl çıktınız?",
+      "anchor": "Kimin ne istediğini, kararı kimin verdiğini ve iki tarafa ne söylediğini anlatır.",
       "action": "Bir karar için etkilenen taraf, karar sahibi, çekince ve iletişim zamanını çıkar.",
       "indicator": "Açık karar sahibi, çözülen çekinceler ve teyit edilmiş beklentiler.",
       "category": "Mesleki ve yönetsel uygulama"
@@ -114,8 +114,8 @@
       "subtitle": "Taahhüdü takip edip etkiyi görünür kılma",
       "expectation": "Taahhüdün sahibini ve sonucunu takip eder; engeli ve kendi katkısını açıklar.",
       "risk": "Yoğun faaliyeti sonuç sayma; gecikmeyi görünmez bırakma.",
-      "interview": "Sonuç ve sorumluluk alma gerektiren bir iş veya proje örneğini anlatır mısın? Kendi katkın, dayanağın ve sonuç neydi?",
-      "anchor": "Karar, kaynak, sınır ve kendi katkısı somut bir örnekte ayrışır.",
+      "interview": "Yetiştiremediğiniz bir işi anlatın. Ne zaman haber verdiniz?",
+      "anchor": "Gecikmede kendi payını söyler, haber verdiği günü ve sonra neyi farklı yaptığını ekler.",
       "action": "Bir taahhüt için başlangıç, hedef çıktı, kontrol tarihi ve engel kaydı tut.",
       "indicator": "Kabul edilmiş çıktı, zamanında bildirilen engel ve somut katkı.",
       "category": "Mesleki ve yönetsel uygulama"
@@ -126,8 +126,8 @@
       "subtitle": "Kısa vadeyi uzun vadeli hedef ve seçenekle bağlama",
       "expectation": "Kısa vadeli kararı uzun vadeli hedef, kapasite ve seçeneklerle ilişkilendirir.",
       "risk": "Tek senaryoya bağlanma; fırsat maliyeti ve vazgeçilen seçeneği dışlama.",
-      "interview": "Stratejik düşünme gerektiren bir iş veya proje örneğini anlatır mısın? Kendi katkın, dayanağın ve sonuç neydi?",
-      "anchor": "Karar, kaynak, sınır ve kendi katkısı somut bir örnekte ayrışır.",
+      "interview": "Bugün işe yarayacak ama ileride başınızı ağrıtacak diye vazgeçtiğiniz bir şey oldu mu?",
+      "anchor": "Neden vazgeçtiğini, o gün neye mal olduğunu ve sonradan haklı çıkıp çıkmadığını anlatır.",
       "action": "Bir büyüme kararı için üç seçenek, belirsizlikler ve yeniden değerlendirme eşikleri yaz.",
       "indicator": "Hedef bağlantısı, kaynak sınırı ve senaryolar arasında kararın değiştiği eşik.",
       "category": "Mesleki ve yönetsel uygulama"
@@ -138,8 +138,8 @@
       "subtitle": "Müşteri değeri, katkı ve koşulları birlikte değerlendirme",
       "expectation": "Müşteri değerini, katkıyı ve sözleşme koşullarını birlikte değerlendirir.",
       "risk": "İndirim veya satış hacmini tek başarı ölçütü sayma.",
-      "interview": "Ticari muhakeme gerektiren bir iş veya proje örneğini anlatır mısın? Kendi katkın, dayanağın ve sonuç neydi?",
-      "anchor": "Karar, kaynak, sınır ve kendi katkısı somut bir örnekte ayrışır.",
+      "interview": "Müşteriye hayır dediğiniz ya da indirimi reddettiğiniz bir görüşmeyi anlatır mısınız?",
+      "anchor": "İndirimin kendilerine ne bıraktığını bilir, karşılığında ne istediğini ve müşterinin ne dediğini anlatır.",
       "action": "İki teklif seçeneğini müşteri değeri, katkı, vade ve hizmet yüküyle karşılaştır.",
       "indicator": "Katkı hesabı, taahhüt sınırı ve müşteri ihtiyacına ilişkin kanıt.",
       "category": "Mesleki ve yönetsel uygulama"
@@ -151,7 +151,7 @@
       "dim": "sistem",
       "title": "İki farklı “tamamlandı”",
       "sub": "İki farklı “tamamlandı”",
-      "scene": "İki birim aynı işlem için “tamamlandı” diyor: biri dosya yüklenmesini, diğeri onayı kastediyor. Yeni ekranı tanımlayacaksın. En uygun yaklaşım hangisi?",
+      "scene": "İki birim aynı işlem için “tamamlandı” diyor: biri dosya yüklenmesini, diğeri onayı kastediyor. Yeni ekranı tanımlayacaksın. Ne yaparsın?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -167,22 +167,22 @@
         {
           "text": "Daha sık kullanılan anlamı tek tanım kabul ederim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Azınlıkta kalan birim yanlış anlamaya devam eder."
         },
         {
           "text": "İki birime aynı etiketi kullanmalarını söylerim.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Bugünkü karışıklığın sebebi zaten bu."
         },
         {
           "text": "İki durumun giriş/çıkış koşullarını, geçiş yetkisini ve kabul örneklerini ayrı tanımlarım.",
           "score": 3,
-          "why": "İş durumu ile ekran etiketini ayırır; geçişin sınanmasını sağlar."
+          "why": "İki ayrı an var, tek adla anlatılamaz."
         },
         {
           "text": "Bir durum tablosu hazırlayıp iki birime teyit ettiririm.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "İyi başlangıç ama iki durum hâlâ aynı adla duruyor."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -192,7 +192,7 @@
       "dim": "sistem",
       "title": "İstisna yolu",
       "sub": "İstisna yolu",
-      "scene": "Form için yalnız normal akış yazılmış. Yetki reddi ve eksik veri örnekleri var; geliştirme yarın başlayacak. En uygun yaklaşım hangisi?",
+      "scene": "Form için yalnız normal akış yazılmış. Yetki reddi ve eksik veri örnekleri var; geliştirme yarın başlayacak. İlk adımın ne olur?",
       "type": "info",
       "core": true,
       "roles": [
@@ -208,22 +208,22 @@
         {
           "text": "Eksik senaryoları risk listesine yazarım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Geliştirici ne yapacağını listeden çıkaramaz."
         },
         {
           "text": "İstisnaları kullanıcıya bırakırım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Eksikler canlıda, kullanıcının önünde çıkar."
         },
         {
           "text": "Normal akış çalışınca bütün işin bittiğini sayarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Reddedilen kişi ne görecek, kimse bilmiyor."
         },
         {
           "text": "Normal akışa hata/istisna koşulları ve beklenen geri dönüşleri ekleyip önceliğini teyit ederim.",
           "score": 3,
-          "why": "Sistem davranışını başarısızlık koşullarında da doğrulanabilir yapar."
+          "why": "Kullanıcı en çok hata olunca takılır; o hâl de yazılmış olur."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -233,7 +233,7 @@
       "dim": "sistem",
       "title": "Yeni alanın anlamı",
       "sub": "Yeni alanın anlamı",
-      "scene": "Aynı müşteri alanı iki sistemde farklı kod listesi kullanıyor. Aktarım kuralı isteniyor. En uygun yaklaşım hangisi?",
+      "scene": "Aynı müşteri alanı iki sistemde farklı kod listesi kullanıyor. Aktarım kuralı isteniyor. Nasıl ilerlersin?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -249,22 +249,22 @@
         {
           "text": "Kod eşlemesini, eşleşmeyen kayıt davranışını ve kaynak tanımı birlikte netleştiririm.",
           "score": 3,
-          "why": "Eşleme ile veri kaybı ve istisna kararını birlikte ele alır."
+          "why": "Aktarım çalışırken en çok eşi olmayan kodda bozulur."
         },
         {
           "text": "İki kod listesini yan yana çıkarırım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Farkı gösterir, kuralı koymaz."
         },
         {
           "text": "Aynı görünen kodları anlamını kontrol etmeden eşlerim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Sonraya kalan kodlar ilk gece hata verir."
         },
         {
           "text": "Eşleşmeyenleri sessizce silerim.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Toplam tutabilir, eksik müşteri yine eksiktir."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -274,7 +274,7 @@
       "dim": "sistem",
       "title": "Ekran mı ihtiyaç mı?",
       "sub": "Ekran mı ihtiyaç mı?",
-      "scene": "Kullanıcı mevcut Excelin bütün sütunlarını yeni ekrana istiyor. Bazı sütunlar hiç kullanılmıyor. En uygun yaklaşım hangisi?",
+      "scene": "Kullanıcı mevcut Excelin bütün sütunlarını yeni ekrana istiyor. Bazı sütunlar hiç kullanılmıyor. Sen olsan ne yapardın?",
       "type": "choice",
       "core": false,
       "roles": [
@@ -290,22 +290,22 @@
         {
           "text": "Sütunları kendi tercihime göre kaldırırım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Kimin neye baktığını sormadan silmek geri döner."
         },
         {
           "text": "Her sütunun desteklediği karar ve kullanıcı akışını inceleyip asgari kabul kapsamını belirlerim.",
           "score": 3,
-          "why": "Talep edilen çözüm ile iş ihtiyacını ayırır."
+          "why": "Sütunu değil, yapılacak işi sorduğun için liste kendiliğinden kısalır."
         },
         {
           "text": "Kullanılmayan sütunları işaretleyip teyit isterim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Doğru soru ama yalnız atılacakları konuşur, gerekeni değil."
         },
         {
           "text": "Hepsini taşımayı zorunlu gereksinim sayarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Kullanılmayan sütun ekranda da kullanılmaz."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -315,7 +315,7 @@
       "dim": "surec",
       "title": "Yerel hız, toplam bekleme",
       "sub": "Yerel hız, toplam bekleme",
-      "scene": "Bir adımı hızlandıran öneri, sonraki kontrolün önünde daha büyük kuyruk yaratıyor. En uygun yaklaşım hangisi?",
+      "scene": "Bir adımı hızlandıran öneri, sonraki kontrolün önünde daha büyük kuyruk yaratıyor. Önce ne yaparsın?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -331,22 +331,22 @@
         {
           "text": "İlk adımın hızını tek başarı ölçütü alırım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Kuyruğu sen büyüttün, ayrı proje değil."
         },
         {
           "text": "Sonraki adımın sorunu olduğunu söyleyip sonucu dışlarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "O bölümün hızı değişmedi, önüne gelen arttı."
         },
         {
           "text": "Toplam akış süresi ve sonraki kapasiteyi birlikte inceleyip öneriyi uçtan uca denerim.",
           "score": 3,
-          "why": "Yerel kazanç ile sistem sonucunu ayırır."
+          "why": "Tek adım hızlanıp iş geç bitiyorsa kazanç yoktur."
         },
         {
           "text": "Kuyruk büyüklüğünü ayrıca ölçerim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Ölçmek iyi, öneriyi yapıp yapmayacağını söylemez."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -356,7 +356,7 @@
       "dim": "surec",
       "title": "Görünmeyen bekleme",
       "sub": "Görünmeyen bekleme",
-      "scene": "Bir dosyanın işlem süresi 15 dakika, teslim süresi iki gün. Bekleme kaydı yok. En uygun yaklaşım hangisi?",
+      "scene": "Bir dosyanın işlem süresi 15 dakika, teslim süresi iki gün. Bekleme kaydı yok. Ne yaparsın?",
       "type": "info",
       "core": true,
       "roles": [
@@ -372,22 +372,22 @@
         {
           "text": "Bir haftalık teslim sürelerini toplarım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Ne kadar sürdüğünü gösterir, nerede beklediğini değil."
         },
         {
           "text": "İşlem süresini yarıya indirmenin iki günü yarıya indireceğini varsayarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "İki günün 7 dakikasını kazanırsın."
         },
         {
           "text": "İki günü çalışanların yavaşlığına bağlarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Kişi beklemiyor, dosya bekliyor."
         },
         {
           "text": "İşlem ve bekleme zamanlarını aynı dosya iziyle ayırır, kuyruk ve devir noktalarını gözlerim.",
           "score": 3,
-          "why": "İşlem dışındaki akış kaybını görünür kılar."
+          "why": "15 dakikalık iş iki gün sürüyorsa cevap bekleme yerindedir."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -397,7 +397,7 @@
       "dim": "surec",
       "title": "Kaldırılan kontrol",
       "sub": "Kaldırılan kontrol",
-      "scene": "Mükerrer görünen kontrolü kaldırmak zaman kazandıracak; iki kontrolün yakaladığı hata türleri bilinmiyor. En uygun yaklaşım hangisi?",
+      "scene": "Mükerrer görünen kontrolü kaldırmak zaman kazandıracak; iki kontrolün yakaladığı hata türleri bilinmiyor. İlk adımın ne olur?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -413,22 +413,22 @@
         {
           "text": "Aynı kayıtlar üzerinde yakalanan hata ve kaçan riskleri karşılaştırıp kaldırma koşulunu belirlerim.",
           "score": 3,
-          "why": "Tekrar görüntüsü yerine kontrol işlevini sınar."
+          "why": "Kaldırınca ne kaçacağını ancak eski kayıt söyler."
         },
         {
           "text": "İki kontrolün amaçlarını ve sürelerini çıkarırım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Süreyi gösterir, kaçacak hatayı göstermez."
         },
         {
           "text": "Adları benzer olduğu için birini kaldırırım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Benzer görünen iki kontrol farklı hata tutuyor olabilir."
         },
         {
           "text": "Kontrollerden birini haber vermeden atlarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Süreye bakarken kaçan hatayı müşteri bulur."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -438,7 +438,7 @@
       "dim": "surec",
       "title": "İyileştirme kalıcılığı",
       "sub": "İyileştirme kalıcılığı",
-      "scene": "Bir haftalık denemede süre azaldı; yöntemi yalnız denemeyi yapan kişi biliyor. En uygun yaklaşım hangisi?",
+      "scene": "Bir haftalık denemede süre azaldı; yöntemi yalnız denemeyi yapan kişi biliyor. Nasıl ilerlersin?",
       "type": "choice",
       "core": false,
       "roles": [
@@ -454,22 +454,22 @@
         {
           "text": "Denemeyi yapan kişinin sürekli yardım etmesini çözüm sayarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "O kişi izne çıkınca yöntem de çıkar."
         },
         {
           "text": "İş standardı, eğitim ve takip ölçütünü kurup başka kullanıcıyla aynı sonucu denerim.",
           "score": 3,
-          "why": "Tek kişilik başarıyı tekrarlanabilir sürece dönüştürmeyi sınar."
+          "why": "Yöntem başkasında da tutuyorsa kalıcıdır."
         },
         {
           "text": "Yöntemi dokümana eklerim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Yazmak gerekir, yapılabildiğini göstermez."
         },
         {
           "text": "Bir haftalık kazancı bütün yıla kesin sonuç diye yazarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Bir hafta ve bir kişi, yılı anlatmaz."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -479,7 +479,7 @@
       "dim": "surec",
       "title": "İşin gerçekten gerekliliği",
       "sub": "İşin gerçekten gerekliliği",
-      "scene": "Bir rapor her hafta iki saat sürüyor. Kimse son altı ayda hangi kararda kullanıldığını söyleyemiyor. En uygun yaklaşım hangisi?",
+      "scene": "Bir rapor her hafta iki saat sürüyor. Kimse son altı ayda hangi kararda kullanıldığını söyleyemiyor. Sen olsan ne yapardın?",
       "type": "info",
       "core": false,
       "roles": [
@@ -495,22 +495,22 @@
         {
           "text": "Önce raporu otomatikleştiririm.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Okunmayan rapor daha hızlı üretilmiş olur."
         },
         {
           "text": "Kimseye haber vermeden raporu keserim.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Bir okuyan varsa en kötü günde fark eder."
         },
         {
           "text": "Kullanıcı ve karar ihtiyacını doğrular, durdurma veya sadeleştirmeyi kontrollü bir denemeyle değerlendiririm.",
           "score": 3,
-          "why": "Gereksiz işi hızlandırmadan önce ihtiyacı sorgular."
+          "why": "Gerçekten okunuyor mu, en ucuz böyle anlaşılır."
         },
         {
           "text": "Kullanım kayıtlarını ve alıcıları çıkarırım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Kimin açtığını söyler, neye yaradığını söylemez."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -520,7 +520,7 @@
       "dim": "kokneden",
       "title": "Tek olaydan neden",
       "sub": "Tek olaydan neden",
-      "scene": "Bir hata yeni talimatın yayımlandığı gün arttı. Aynı gün ürün karışımı da değişti. En uygun yaklaşım hangisi?",
+      "scene": "Bir hata yeni talimatın yayımlandığı gün arttı. Aynı gün ürün karışımı da değişti. Önce ne yaparsın?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -536,22 +536,22 @@
         {
           "text": "Hata türlerini ve tarihini çıkarırım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Tarih ikisinde de aynı, ayırmaz."
         },
         {
           "text": "Aynı gün olduğu için talimatı kesin neden yazarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Ürün de o gün değişti."
         },
         {
           "text": "Talimatı hazırlayanı sorumlu ilan ederim.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Sebep talimat değilse eğitim boşa gider."
         },
         {
           "text": "Talimat ve ürün etkisini ayıracak karşılaştırmayı kurar; zaman birlikteliğini kesin neden saymam.",
           "score": 3,
-          "why": "Birliktelik ve nedenselliği ayırır."
+          "why": "Ürün aynıysa geriye talimat kalır."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -561,7 +561,7 @@
       "dim": "kokneden",
       "title": "Ayırt edici deneme",
       "sub": "Ayırt edici deneme",
-      "scene": "İki neden aynı toplam hata sayısını açıklıyor. Birinin öngörüsü yalnız belirli iş türünde hata artışı. En uygun yaklaşım hangisi?",
+      "scene": "İki neden aynı toplam hata sayısını açıklıyor. Birinin öngörüsü yalnız belirli iş türünde hata artışı. Ne yaparsın?",
       "type": "info",
       "core": true,
       "roles": [
@@ -577,22 +577,22 @@
         {
           "text": "İş türüne göre ayrıştırılmış örneklerle iki hipotezin farklı öngörüsünü sınarım.",
           "score": 3,
-          "why": "Herhangi bir ek veri yerine açıklamaları ayıran veriyi seçer."
+          "why": "İki açıklama yalnız orada farklı şey söylüyor."
         },
         {
           "text": "Daha fazla toplam hata verisi toplarım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "İkisi de toplamı açıklıyor, daha uzun toplam da ayırmaz."
         },
         {
           "text": "İlk açıklamayı destekleyen örnekleri seçerim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Hep doğrulayan örnek ararsan öbürünü eleyemezsin."
         },
         {
           "text": "İki açıklamadan popüler olanı kabul ederim.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Çoğunluk ölçüm değildir."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -602,7 +602,7 @@
       "dim": "kokneden",
       "title": "Ölçüm değişti",
       "sub": "Ölçüm değişti",
-      "scene": "Hata oranı iyileşti. Aynı dönemde hatanın kayda alınma eşiği yükseltildi. En uygun yaklaşım hangisi?",
+      "scene": "Hata oranı iyileşti. Aynı dönemde hatanın kayda alınma eşiği yükseltildi. İlk adımın ne olur?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -618,22 +618,22 @@
         {
           "text": "Eski tanımlı kayıtları silerim.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Eskisi silinirse bir daha kontrol edilemez."
         },
         {
           "text": "Eski ve yeni tanımla aynı kayıtları karşılaştırıp gerçek değişim ile ölçüm etkisini ayırırım.",
           "score": 3,
-          "why": "Sonuçtaki değişimi veri üretim sürecinden ayırır."
+          "why": "Eşik değişince sayı kendiliğinden düşer; önce onu ayırmak gerekir."
         },
         {
           "text": "Yeni eşik değişikliğini rapor notuna eklerim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Not dürüsttür ama gerçek azalmayı söylemez."
         },
         {
           "text": "Düşüşü doğrudan süreç başarısı sayarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Azalan hata değil, yazılan hata olabilir."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -643,7 +643,7 @@
       "dim": "kokneden",
       "title": "Denemenin sınırı",
       "sub": "Denemenin sınırı",
-      "scene": "Yeni yöntemi yalnız en deneyimli iki kişi denedi ve sonuç iyi çıktı. En uygun yaklaşım hangisi?",
+      "scene": "Yeni yöntemi yalnız en deneyimli iki kişi denedi ve sonuç iyi çıktı. Nasıl ilerlersin?",
       "type": "choice",
       "core": false,
       "roles": [
@@ -659,22 +659,22 @@
         {
           "text": "Sonucu bütün kullanıcılar için kesin kabul ederim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "En iyi iki kişinin sonucu herkesin sonucu değildir."
         },
         {
           "text": "Başarılı olmayan denemeleri kapsamdan çıkarırım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "İyi örnekleri seçersen oran hep iyi çıkar."
         },
         {
           "text": "Farklı deneyim düzeyinde sınırlı deneme ve kalite/süre takibiyle genellenebilirliği araştırırım.",
           "score": 3,
-          "why": "Seçilmiş deneme grubunun sınırını korur."
+          "why": "Herkes yapabiliyor mu, asıl soru bu."
         },
         {
           "text": "İki kişinin kullandığı adımları kaydederim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Nasıl yaptıklarını öğrenirsin, başkası yapabilir mi bilmezsin."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -684,7 +684,7 @@
       "dim": "kokneden",
       "title": "Sonucu görmeden ölçüt",
       "sub": "Sonucu görmeden ölçüt",
-      "scene": "Bir deneme için başarı ölçütü henüz yazılmadı; sonuç verileri yarın açılacak. En uygun yaklaşım hangisi?",
+      "scene": "Bir deneme için başarı ölçütü henüz yazılmadı; sonuç verileri yarın açılacak. Sen olsan ne yapardın?",
       "type": "info",
       "core": false,
       "roles": [
@@ -700,22 +700,22 @@
         {
           "text": "Olası ölçütleri listeleyip karar sahibine sunarım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Karar verene gitmesi iyi, bugün bitmezse geç kalır."
         },
         {
           "text": "En iyi görünen sonucu başarı ölçütü seçerim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Hedefi okun saplandığı yere çizmek olur."
         },
         {
           "text": "Sadece olumlu örnekleri raporlarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Kötü çıkanları kimse görmez."
         },
         {
           "text": "Birincil ölçütü, yan etkileri ve kabul sınırlarını sonuçları görmeden netleştiririm.",
           "score": 3,
-          "why": "Sonradan ölçüt seçiminin yanlılığını sınırlar."
+          "why": "Sonucu görmeden yazılan ölçüt sonradan eğilip bükülmez."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -725,7 +725,7 @@
       "dim": "kokneden",
       "title": "Geçici ve kalıcı önlem",
       "sub": "Geçici ve kalıcı önlem",
-      "scene": "Hata şimdilik ikinci kontrolle tutuluyor. Ek kontrol sürekli zaman harcıyor; neden henüz doğrulanmadı. En uygun yaklaşım hangisi?",
+      "scene": "Hata şimdilik ikinci kontrolle tutuluyor. Ek kontrol sürekli zaman harcıyor; neden henüz doğrulanmadı. Önce ne yaparsın?",
       "type": "choice",
       "core": false,
       "roles": [
@@ -741,22 +741,22 @@
         {
           "text": "Geçici korumayı izlerken neden hipotezini ve kalıcı önlem denemesini ayrı takip ederim.",
           "score": 3,
-          "why": "Koruma ile nedenin ortadan kaldırılmasını ayırır."
+          "why": "Müşteri korunur, asıl sebep de unutulmaz."
         },
         {
           "text": "Ek kontrolün yükünü ve hata sayısını ölçerim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Yükü gösterir, sebebi aramaz."
         },
         {
           "text": "Ek kontrol eklendiği için kök nedenin giderildiğini söylerim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Hata hâlâ üretiliyor."
         },
         {
           "text": "Neden bulunana kadar koruyucu kontrolü kaldırırım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Denemek için müşteriyi riske atarsın."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -766,7 +766,7 @@
       "dim": "proje",
       "title": "Tamamlandı yüzdesi",
       "sub": "Tamamlandı yüzdesi",
-      "scene": "Bir görev %90 bitti deniyor; son %10 kritik dış onaya bağlı ve tarihi belirsiz. En uygun yaklaşım hangisi?",
+      "scene": "Bir görev %90 bitti deniyor; son %10 kritik dış onaya bağlı ve tarihi belirsiz. Ne yaparsın?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -782,22 +782,22 @@
         {
           "text": "Bağımlılığı ilerleme raporundan çıkarırım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Raporu okuyan yolunda sanır."
         },
         {
           "text": "Teslim edilebilir çıktıyı ve dış bağımlılığı ayrı gösterip onay sahibi/tarihini netleştiririm.",
           "score": 3,
-          "why": "Emek ilerlemesini teslim güvencesinden ayırır."
+          "why": "Elinde olanla olmayanı ayırınca tarih konuşulabilir."
         },
         {
           "text": "Açık kalan işi listelerim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Listede görünür ama kimin beklendiği kaybolur."
         },
         {
           "text": "%90 olduğu için teslimi garanti sayarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Son yüzde 10 tarihi belirleyen kısım."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -807,7 +807,7 @@
       "dim": "proje",
       "title": "Kapsam ekleme",
       "sub": "Kapsam ekleme",
-      "scene": "Paydaş yeni alan istiyor. Teslim tarihi sabit; değişikliğin test ve veri etkisi var. En uygun yaklaşım hangisi?",
+      "scene": "Paydaş yeni alan istiyor. Teslim tarihi sabit; değişikliğin test ve veri etkisi var. İlk adımın ne olur?",
       "type": "info",
       "core": true,
       "roles": [
@@ -823,22 +823,22 @@
         {
           "text": "Sessizce ekleyip tarihi koruyacağıma söz veririm.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Söz verirsin, testi kısarsın."
         },
         {
           "text": "Talebi açıklama yapmadan reddederim.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Belki küçük bir şeydi, bakmadın."
         },
         {
           "text": "Etkiyi kapsam/süre/kalite seçenekleriyle sunup yetkili değişiklik kararını kaydederim.",
           "score": 3,
-          "why": "Yeni talebi görünür bir kapsam kararı yapar."
+          "why": "Karşılığını görünce karar kolaylaşır."
         },
         {
           "text": "Ek iş süresini tahmin ederim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Gerekli bir hesap, kararı tek başına verdirmez."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -848,7 +848,7 @@
       "dim": "proje",
       "title": "Kritik bağımlılık",
       "sub": "Kritik bağımlılık",
-      "scene": "İki iş paralel ilerleyebilir; üçüncü iş ikisinin de çıktısını gerektiriyor. En uygun yaklaşım hangisi?",
+      "scene": "İki iş paralel ilerleyebilir; üçüncü iş ikisinin de çıktısını gerektiriyor. Nasıl ilerlersin?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -864,22 +864,22 @@
         {
           "text": "Üç işin tarihlerini ayrı yazarım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Tarih yazar, birbirini beklediğini yazmaz."
         },
         {
           "text": "Yalnız en uzun işi takip ederim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Kısa iş gecikirse plan yine kayar."
         },
         {
           "text": "Üçüncü işi girdiler gelmeden tamamlandı sayarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Eksikler gelince baştan yapılır."
         },
         {
           "text": "İki girdinin teslim ve kabul koşullarını üçüncü işin başlangıcıyla birlikte izlerim.",
           "score": 3,
-          "why": "Takvimi bağımlılık ve kabul koşuluyla bağlar."
+          "why": "Eksik girdiyle başlayan iş iki kez yapılır."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -889,7 +889,7 @@
       "dim": "proje",
       "title": "Teslim kabulü",
       "sub": "Teslim kabulü",
-      "scene": "Çıktı teknik olarak çalışıyor fakat kullanıcı kabul örnekleri denenmedi. En uygun yaklaşım hangisi?",
+      "scene": "Çıktı teknik olarak çalışıyor fakat kullanıcı kabul örnekleri denenmedi. Sen olsan ne yapardın?",
       "type": "choice",
       "core": false,
       "roles": [
@@ -905,22 +905,22 @@
         {
           "text": "Tamamlanma durumunu teknik hazır ve kullanıcı kabulü bekliyor diye ayırır, örnekleri birlikte sınarım.",
           "score": 3,
-          "why": "Teknik üretim ve kullanım kabulünü ayırır."
+          "why": "Kullanıcı kendi işini yapabiliyorsa bitmiştir."
         },
         {
           "text": "Kullanıcıya test için dosyayı gönderirim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Denemesini istersin, neyi deneyeceği belli değil."
         },
         {
           "text": "Teknik çalışmayı nihai kabul sayarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Teknik test kullanıcının işini denemez."
         },
         {
           "text": "Kabul imzasını geriye dönük varsayarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Belki daha açmadı bile."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -930,7 +930,7 @@
       "dim": "proje",
       "title": "Kapanıştan öğrenme",
       "sub": "Kapanıştan öğrenme",
-      "scene": "Proje bitti; tekrar eden bir gecikme nedeni biliniyor ama kaydı yok. En uygun yaklaşım hangisi?",
+      "scene": "Proje bitti; tekrar eden bir gecikme nedeni biliniyor ama kaydı yok. Önce ne yaparsın?",
       "type": "info",
       "core": false,
       "roles": [
@@ -946,22 +946,22 @@
         {
           "text": "Sorunu yalnız kişisel bir yorum olarak saklarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Sen gidince ders de gider."
         },
         {
           "text": "Nedeni, işe yarayan önlemi ve sonraki projede kullanılacak kontrolü kapanışa eklerim.",
           "score": 3,
-          "why": "Deneyimi sonraki işte kullanılabilir kontrol haline getirir."
+          "why": "Aynı gecikme bir daha baştan yaşanmaz."
         },
         {
           "text": "Gecikme günlerini toplarım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Kaç gün olduğunu söyler, nedenini söylemez."
         },
         {
           "text": "Teslim edildiği için öğrenmeyi gereksiz sayarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Sonraki ekip aynı yerde takılır."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -971,7 +971,7 @@
       "dim": "finans",
       "title": "Kâr ile nakit",
       "sub": "Kâr ile nakit",
-      "scene": "Bir iş 30.000 TL gelir, 20.000 TL maliyet yaratıyor. Maliyet bugün ödenecek, tahsilat 60 gün sonra. En uygun yaklaşım hangisi?",
+      "scene": "Bir iş 30.000 TL gelir, 20.000 TL maliyet yaratıyor. Maliyet bugün ödenecek, tahsilat 60 gün sonra. Ne yaparsın?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -987,22 +987,22 @@
         {
           "text": "Katkı pozitif olduğu için nakit ihtiyacı yok derim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Kâr 60 gün sonra gelir, ödeme bugün."
         },
         {
           "text": "Gelirin tamamını bugünkü kullanılabilir para sayarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Fatura para değildir."
         },
         {
           "text": "10.000 TL katkı ile bugünkü 20.000 TL finansman ihtiyacını ayrı gösteririm.",
           "score": 3,
-          "why": "Kârlılık ile zamanlanan nakit akışını ayırır."
+          "why": "Kâr var ama iki ay parayı sen taşıyorsun."
         },
         {
           "text": "Tahsilat tarihini ve ödeme planını teyit ederim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Yerinde bir soru, ihtiyacı henüz söylemiyor."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1012,7 +1012,7 @@
       "dim": "finans",
       "title": "Hacim ve birim maliyet",
       "sub": "Hacim ve birim maliyet",
-      "scene": "Bütçe 500 adet × 40 TL; gerçekleşen 600 adet × 35 TL. En uygun yaklaşım hangisi?",
+      "scene": "Bütçe 500 adet × 40 TL; gerçekleşen 600 adet × 35 TL. İlk adımın ne olur?",
       "type": "info",
       "core": true,
       "roles": [
@@ -1028,22 +1028,22 @@
         {
           "text": "Toplam maliyetin 20.000’den 21.000’e çıktığını belirtirim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Doğru ama nedenini söylemez."
         },
         {
           "text": "Birim fiyat düştüğü için toplam maliyet de düşmüştür derim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Ucuza aldın, toplamda fazla ödedin."
         },
         {
           "text": "Toplam artışı yalnız verimsizlik sayarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Fazla adet alındı, bu verimsizlik olmayabilir."
         },
         {
           "text": "Bütçe fiyatıyla hacim +4.000 TL, gerçekleşen hacimde fiyat −3.000 TL; net +1.000 TL etkisini açıklarım.",
           "score": 3,
-          "why": "Tutarlı bazlarla fiyat ve hacim etkilerini ayrıştırır."
+          "why": "İki etkiyi ayırınca fark neden 1.000 TL, görünür."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1053,7 +1053,7 @@
       "dim": "finans",
       "title": "Batık harcama",
       "sub": "Batık harcama",
-      "scene": "Geçmişte yapılan ve geri alınamayacak ödeme iki seçenek için de aynı. Gelecek nakit etkileri farklı. En uygun yaklaşım hangisi?",
+      "scene": "Geçmişte yapılan ve geri alınamayacak ödeme iki seçenek için de aynı. Gelecek nakit etkileri farklı. Nasıl ilerlersin?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -1069,22 +1069,22 @@
         {
           "text": "Gelecekte değişen maliyet ve faydaları karşılaştırır; geri alınamayan ortak harcamayı karar farkı yapmam.",
           "score": 3,
-          "why": "İlgili gelecek farkı ile batık maliyeti ayırır."
+          "why": "Geri gelmeyecek para kararı değiştirmez."
         },
         {
           "text": "Gelecek ödeme takvimini çıkarırım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Gerekli, eski ödemeyi ayırmadıkça yanıltır."
         },
         {
           "text": "Geçmiş harcamayı kurtarmak için mutlaka devam ederim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Harcanan para devam etmek için sebep değildir."
         },
         {
           "text": "Sadece geçmiş toplam bütçeyi karşılaştırırım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "İki tarafa da aynı sayıyı ekler, bir şey ayırmaz."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1094,7 +1094,7 @@
       "dim": "finans",
       "title": "Tasarrufun gerçekleşmesi",
       "sub": "Tasarrufun gerçekleşmesi",
-      "scene": "Öneri ayda 100 saat kazandırıyor. Fazla mesai azalması veya başka işte kullanım henüz belirlenmedi. En uygun yaklaşım hangisi?",
+      "scene": "Öneri ayda 100 saat kazandırıyor. Fazla mesai azalması veya başka işte kullanım henüz belirlenmedi. Sen olsan ne yapardın?",
       "type": "choice",
       "core": false,
       "roles": [
@@ -1110,22 +1110,22 @@
         {
           "text": "Saat ücretini çarpıp bütçe düşüşünü garanti ederim.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Bordro aynı kalır, bütçe düşmez."
         },
         {
           "text": "Serbest kalan süreyi nakit tasarrufundan ayırır; kullanım ve gerçekleşme koşulunu açıklarım.",
           "score": 3,
-          "why": "Kapasite kazanımı ile gerçekleşen parasal faydayı ayırır."
+          "why": "Saat ancak bir şeyin yerine geçince paraya döner."
         },
         {
           "text": "Saatleri ve hesap varsayımını belgeleyip teyit ederim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Ölçüm doğru olabilir, paraya dönüp dönmediği başka soru."
         },
         {
           "text": "100 saati doğrudan nakit kazanç yazarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Kasada görünmeyen tasarrufu yazarsın."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1135,7 +1135,7 @@
       "dim": "risk",
       "title": "Risk sıfır mı?",
       "sub": "Risk sıfır mı?",
-      "scene": "Son üç ay olay yaşanmadı; kritik kontrolün çalıştığına dair kayıt yok. En uygun yaklaşım hangisi?",
+      "scene": "Son üç ay olay yaşanmadı; kritik kontrolün çalıştığına dair kayıt yok. Önce ne yaparsın?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -1151,22 +1151,22 @@
         {
           "text": "Olay olmadığı için riskin kalktığını yazarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Şans da üç ay sürebilir."
         },
         {
           "text": "Kontrolü gereksiz diye kapatırım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Belki o kontrol sayesinde olmuyordu."
         },
         {
           "text": "Olay olmamasını kontrol kanıtı saymadan kontrolün tasarım ve işleyişini örnekle doğrularım.",
           "score": 3,
-          "why": "Olay gözlemi ile kontrol güvencesini ayırır."
+          "why": "Olay olmaması kontrolün çalıştığını göstermez."
         },
         {
           "text": "Kontrol kayıtlarının nerede tutulduğunu sorarım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Kaydı bulursun, çalıştığını yine bilmezsin."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1176,7 +1176,7 @@
       "dim": "risk",
       "title": "Sorumlusu belirsiz risk",
       "sub": "Sorumlusu belirsiz risk",
-      "scene": "Risk listesinde yüksek etkili bir bağımlılık var; herkes başka birinin takip ettiğini düşünüyor. En uygun yaklaşım hangisi?",
+      "scene": "Risk listesinde yüksek etkili bir bağımlılık var; herkes başka birinin takip ettiğini düşünüyor. Ne yaparsın?",
       "type": "info",
       "core": true,
       "roles": [
@@ -1192,22 +1192,22 @@
         {
           "text": "Güncel durumu toplantıya taşırım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Bir toplantı daha geçer, sahibi yine yok."
         },
         {
           "text": "Listeye yazıldığı için yönetildiğini sayarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Listede olması takip edildiği anlamına gelmiyor."
         },
         {
           "text": "Sorumlu bulunana kadar riski listeden çıkarırım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Risk durur, yalnız gözden kaybolur."
         },
         {
           "text": "Risk sahibini, izleme göstergesini ve eskalasyon eşiğini yetkiliyle netleştiririm.",
           "score": 3,
-          "why": "Liste kaydını işleyen sorumluluk düzenine çevirir."
+          "why": "Herkesin sandığı iş, bir kişinin adı yazılınca takip edilir."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1217,7 +1217,7 @@
       "dim": "risk",
       "title": "Tek kontrol noktası",
       "sub": "Tek kontrol noktası",
-      "scene": "Kritik dosyayı hazırlayan kişi aynı zamanda kendi dosyasına nihai onay veriyor. En uygun yaklaşım hangisi?",
+      "scene": "Kritik dosyayı hazırlayan kişi aynı zamanda kendi dosyasına nihai onay veriyor. İlk adımın ne olur?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -1233,22 +1233,22 @@
         {
           "text": "Etkiye uygun bağımsız kontrol veya telafi edici kontrolü süreç sahibiyle tasarlarım.",
           "score": 3,
-          "why": "Hata ve çıkar çatışması riskini kişi güveninden bağımsız ele alır."
+          "why": "Kendi hatasını insan kendi göremez."
         },
         {
           "text": "Hazırlama ve onay adımlarını görünür kılarım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Sorunu gösterir, çözmez."
         },
         {
           "text": "Kişi deneyimli olduğu için kontrol gerekmez derim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Tecrübeli olan da yanılır, bakan yok."
         },
         {
           "text": "Hız için mevcut bağımsız kontrolü de kaldırırım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "İki imza, tek göz."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1258,7 +1258,7 @@
       "dim": "risk",
       "title": "Risk devri",
       "sub": "Risk devri",
-      "scene": "Bir hizmet dış firmaya verildi. Sözleşmede takip göstergeleri ve ihlal süreci açık değil. En uygun yaklaşım hangisi?",
+      "scene": "Bir hizmet dış firmaya verildi. Sözleşmede takip göstergeleri ve ihlal süreci açık değil. Nasıl ilerlersin?",
       "type": "choice",
       "core": false,
       "roles": [
@@ -1274,22 +1274,22 @@
         {
           "text": "Sorun olana kadar kayıt toplamam.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "İlk sorunda elinde kıyaslayacak bir şey olmaz."
         },
         {
           "text": "Dış kaynağın sorumluluğu ile kurumun izleme yükünü ayrı tanımlayıp göstergeleri ve ihlal yolunu kurarım.",
           "score": 3,
-          "why": "İşi devretmenin riski bütünüyle kaldırmadığını dikkate alır."
+          "why": "İşi verirsin, sonucu yine senden sorarlar."
         },
         {
           "text": "Sözleşmedeki görevleri çıkarırım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Kimin ne yaptığını bilirsin, tutmazsa ne olacağını bilmezsin."
         },
         {
           "text": "Dış firmaya geçtiği için kurumun riski kalmadı derim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Hizmet durunca müşteri seni arar."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1299,7 +1299,7 @@
       "dim": "risk",
       "title": "Düşük olasılık yüksek etki",
       "sub": "Düşük olasılık yüksek etki",
-      "scene": "İki risk aynı sıklıkta değil; nadir olanın etkisi operasyonu durdurabiliyor. En uygun yaklaşım hangisi?",
+      "scene": "İki risk aynı sıklıkta değil; nadir olanın etkisi operasyonu durdurabiliyor. Sen olsan ne yapardın?",
       "type": "info",
       "core": false,
       "roles": [
@@ -1315,22 +1315,22 @@
         {
           "text": "Yalnız en sık olanı yönetirim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Sık olan can sıkar, nadir olan durdurur."
         },
         {
           "text": "Nadir olanı hiç olmayacak sayarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Olmamış olması olmayacağını göstermez."
         },
         {
           "text": "Olasılık ve etkiyi, mevcut kontrol ve müdahale süresiyle birlikte değerlendiririm.",
           "score": 3,
-          "why": "Tek sıklık ölçüsünün kritik etkiyi gizlemesini önler."
+          "why": "Nadir ama durduran olay, sıklığına bakılırsa hep sona kalır."
         },
         {
           "text": "Etkileri parasal ve hizmet boyutuyla çıkarırım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "İki sütun iyi, hangisine hazır olduğun eksik."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1340,7 +1340,7 @@
       "dim": "kalite",
       "title": "Küçük örnek",
       "sub": "Küçük örnek",
-      "scene": "1000 üründen rastgele seçilmeyen 10 örnek hatasız. Tüm parti için karar isteniyor. En uygun yaklaşım hangisi?",
+      "scene": "1000 üründen rastgele seçilmeyen 10 örnek hatasız. Tüm parti için karar isteniyor. Önce ne yaparsın?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -1356,22 +1356,22 @@
         {
           "text": "Örneklerin nereden alındığını kaydederim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Kayda geçer, kararı değiştirmez."
         },
         {
           "text": "10 temiz olduğu için 1000 ürün kusursuz derim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Seçim rastgele değil, on ürün yalnız kendini anlatır."
         },
         {
           "text": "Kontrol edilmeyenleri hatasız kaydederim.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Bakılmamış ürüne bakıldı denmiş olur."
         },
         {
           "text": "Seçim yöntemini ve kabul planını teyit etmeden 10 örneği bütün partiye genellemem.",
           "score": 3,
-          "why": "Örnek kanıtının temsil sınırını korur."
+          "why": "Kolay ulaşılan on ürün partiyi anlatmaz."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1381,7 +1381,7 @@
       "dim": "kalite",
       "title": "Standart sürümü",
       "sub": "Standart sürümü",
-      "scene": "İki kullanıcı aynı işlemi farklı talimat sürümleriyle yapıyor; sonuçlar farklı. En uygun yaklaşım hangisi?",
+      "scene": "İki kullanıcı aynı işlemi farklı talimat sürümleriyle yapıyor; sonuçlar farklı. Ne yaparsın?",
       "type": "info",
       "core": true,
       "roles": [
@@ -1397,22 +1397,22 @@
         {
           "text": "Geçerli sürüm, yürürlük ve erişimi netleştirip etkilenen çıktıları aynı ölçütle incelerim.",
           "score": 3,
-          "why": "Standart kontrolü ile çıktı uygunluğunu birlikte izler."
+          "why": "Bundan sonrası düzelir, eskiler de gözden geçmiş olur."
         },
         {
           "text": "Kullanılan sürümleri listelerim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Durumu bilirsin, hangisi geçerli belli değil."
         },
         {
           "text": "Her kullanıcının alıştığı sürümü geçerli sayarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Farklı sonuç çıkmaya devam eder."
         },
         {
           "text": "Eski sürümün izini silerim.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Eski iş neye göre yapılmış, bir daha bulunmaz."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1422,7 +1422,7 @@
       "dim": "kalite",
       "title": "Kontrol formu dolu",
       "sub": "Kontrol formu dolu",
-      "scene": "Bütün kontrol kutuları işaretli; bazı çıktılar kabul şartını karşılamıyor. En uygun yaklaşım hangisi?",
+      "scene": "Bütün kontrol kutuları işaretli; bazı çıktılar kabul şartını karşılamıyor. İlk adımın ne olur?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -1438,22 +1438,22 @@
         {
           "text": "Kutuları yeniden işaretleyip dosyayı kapatırım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Kontrolün işi zaten bozuk çıkanı yakalamak."
         },
         {
           "text": "Kontrolün gerçekten nasıl uygulandığını ve ölçütün anlaşılmasını somut çıktıyla doğrularım.",
           "score": 3,
-          "why": "Kayıt tamlığını gerçek uygunluğun yerine koymaz."
+          "why": "Kutu işaretlemek bakmak değildir, izleyince anlaşılır."
         },
         {
           "text": "Uygun olmayan örnekleri toplarım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Ne zaman olduğunu bulursun, kontrol neden kaçırdı bilmezsin."
         },
         {
           "text": "Form dolu olduğu için çıktıyı uygun sayarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Elinde tersini gösteren ürün var."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1463,7 +1463,7 @@
       "dim": "kalite",
       "title": "Düzeltme sonrası doğrulama",
       "sub": "Düzeltme sonrası doğrulama",
-      "scene": "Hata düzeltildi deniyor; aynı koşul yeniden denenmedi. En uygun yaklaşım hangisi?",
+      "scene": "Hata düzeltildi deniyor; aynı koşul yeniden denenmedi. Nasıl ilerlersin?",
       "type": "choice",
       "core": false,
       "roles": [
@@ -1479,22 +1479,22 @@
         {
           "text": "Düzeltme yapıldı bilgisini etkinlik kanıtı sayarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Kayıt, niyeti yazar."
         },
         {
           "text": "Tekrarlayan hatayı yeni bir olay diye bağlantısız tutarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Aynı hata iki ayrı olay gibi görünür."
         },
         {
           "text": "İlk hata koşulunu ve ilgili yan etkileri tekrar sınayıp düzeltmenin etkinliğini kaydederim.",
           "score": 3,
-          "why": "Aksiyon tamamlanması ile etkinlik doğrulamasını ayırır."
+          "why": "Düzeldiğini ancak aynı durumda denemek gösterir."
         },
         {
           "text": "Yapılan değişikliği ve sorumlusunu yazarım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Kimin yaptığını bilirsin, işe yaradığını bilmezsin."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1504,7 +1504,7 @@
       "dim": "dijital",
       "title": "Bozuk veriyi hızlandırmak",
       "sub": "Bozuk veriyi hızlandırmak",
-      "scene": "Raporu otomatikleştireceksin; iki kaynak aynı sütuna farklı anlam veriyor. En uygun yaklaşım hangisi?",
+      "scene": "Raporu otomatikleştireceksin; iki kaynak aynı sütuna farklı anlam veriyor. Sen olsan ne yapardın?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -1520,22 +1520,22 @@
         {
           "text": "Kaynak alanlarını ve dönüşümleri listelerim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "İyi bir envanter, anlam farkı duruyor."
         },
         {
           "text": "Mevcut tutarsızlığı aynen daha hızlı üretirim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Yanlış, bu sefer otomatik üretilir."
         },
         {
           "text": "Hatalı satırları sessizce atarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Eksik rapor tam gibi okunur."
         },
         {
           "text": "Tanım ve veri doğrulamasını netleştirip otomasyonun hata durumlarını tasarlarım.",
           "score": 3,
-          "why": "Otomasyon öncesi veri sözleşmesi ve kontrolü kurar."
+          "why": "Makine de iki anlamı ayıramaz, yalnız daha hızlı karıştırır."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1545,7 +1545,7 @@
       "dim": "dijital",
       "title": "Tekrar çalıştırma",
       "sub": "Tekrar çalıştırma",
-      "scene": "Bir otomasyon bağlantı kesilince yeniden başlıyor. Aynı kayıt ikinci kez işlenebilir. En uygun yaklaşım hangisi?",
+      "scene": "Bir otomasyon bağlantı kesilince yeniden başlıyor. Aynı kayıt ikinci kez işlenebilir. Önce ne yaparsın?",
       "type": "info",
       "core": true,
       "roles": [
@@ -1561,22 +1561,22 @@
         {
           "text": "Tekil işlem anahtarı ve tekrar çalıştırma davranışını sınar; tamamlanmış işi çoğaltmam.",
           "score": 3,
-          "why": "Tekrar denemenin yinelenen işlem üretmesini önler."
+          "why": "Çift kayıt en çok bağlantı gidip gelince olur, orada denenir."
         },
         {
           "text": "Başarı ve hata kayıtlarını ayrı tutarım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Ne olduğunu görürsün, tekrarını önlemezsin."
         },
         {
           "text": "Her yeniden denemede yeni işlem oluştururum.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Aynı kaydı iki kez işlersin."
         },
         {
           "text": "Hata mesajını kapatıp başarılı sayarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Yarıda kalan iş bitmiş görünür."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1586,7 +1586,7 @@
       "dim": "dijital",
       "title": "Dış araca veri",
       "sub": "Dış araca veri",
-      "scene": "Yeni araç rapor üretimini kolaylaştırıyor; hangi verinin nereye gönderildiği belirsiz. En uygun yaklaşım hangisi?",
+      "scene": "Yeni araç rapor üretimini kolaylaştırıyor; hangi verinin nereye gönderildiği belirsiz. Ne yaparsın?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -1602,22 +1602,22 @@
         {
           "text": "Dosya adını değiştirerek içeriğin gizlendiğini varsayarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Ad değişir, içindeki kişi aynı kalır."
         },
         {
           "text": "Veri türü, hedef, erişim ve kurum onayını netleştirmeden gerçek veriyi dışarı aktarmam.",
           "score": 3,
-          "why": "Araç faydası ile veri aktarımı kararını ayırır."
+          "why": "Yüklenen veri geri alınamaz."
         },
         {
           "text": "Sentetik veriyle işlevi denerim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Güvenli bir deneme, gerçek veri için izin yine gerekir."
         },
         {
           "text": "Deneme olduğu için tüm gerçek dosyayı yüklerim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Deneme hesabındaki veri de gerçektir."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1627,7 +1627,7 @@
       "dim": "dijital",
       "title": "Elle devam yolu",
       "sub": "Elle devam yolu",
-      "scene": "Otomasyon durduğunda kritik günlük iş yapılamıyor; elle devam adımı tanımlı değil. En uygun yaklaşım hangisi?",
+      "scene": "Otomasyon durduğunda kritik günlük iş yapılamıyor; elle devam adımı tanımlı değil. İlk adımın ne olur?",
       "type": "choice",
       "core": false,
       "roles": [
@@ -1643,22 +1643,22 @@
         {
           "text": "Bir kez çalıştığı için elle yola gerek yok derim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Bu kez açılmazsa planın yok."
         },
         {
           "text": "Kesintide veriyi kayıtsız elle değiştiririm.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "İş biter ama iz kalmaz."
         },
         {
           "text": "Hata bildirimi, sorumlu, elle devam ve sonradan kayıt uzlaştırmasını birlikte tasarlarım.",
           "score": 3,
-          "why": "Otomasyonun başarısızlık koşulunda da iş sürekliliği kurar."
+          "why": "Durduğu gün iş yürür, kayıt da eksik kalmaz."
         },
         {
           "text": "Kesinti etkisini ve durma noktasını çıkarırım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Neyin durduğunu bilirsin, ne yapılacağı eksik."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1668,7 +1668,7 @@
       "dim": "paydas",
       "title": "Görünmeyen etkilenen taraf",
       "sub": "Görünmeyen etkilenen taraf",
-      "scene": "İki bölüm öneriyi onaylıyor; uygulamada işi yapacak üçüncü bölüm görüşe dahil edilmedi. En uygun yaklaşım hangisi?",
+      "scene": "İki bölüm öneriyi onaylıyor; uygulamada işi yapacak üçüncü bölüm görüşe dahil edilmedi. Nasıl ilerlersin?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -1684,22 +1684,22 @@
         {
           "text": "Etkilenen görevleri ve birimleri listelerim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Kim olduklarını bulursun, daha konuşmadın."
         },
         {
           "text": "İki onayı bütün uygulama için yeterli sayarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Onaylayanlar işi yapmayacak."
         },
         {
           "text": "Üçüncü bölümden itiraz gelmesini beklerim.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Cevapsız e-posta onay değildir."
         },
         {
           "text": "İşi ve karar yetkisini etkileyen üçüncü bölümü somut değişiklik üzerinden sürece katarım.",
           "score": 3,
-          "why": "Görüş alınanlarla gerçekten etkilenenleri ayırır."
+          "why": "İşi yapacak olan hayır derse onayın anlamı kalmaz."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1709,7 +1709,7 @@
       "dim": "paydas",
       "title": "Çelişen ölçüt",
       "sub": "Çelişen ölçüt",
-      "scene": "Satış hızlı teslim, operasyon düşük maliyet istiyor; aynı kaynak kısıtlı. En uygun yaklaşım hangisi?",
+      "scene": "Satış hızlı teslim, operasyon düşük maliyet istiyor; aynı kaynak kısıtlı. Sen olsan ne yapardın?",
       "type": "info",
       "core": true,
       "roles": [
@@ -1725,22 +1725,22 @@
         {
           "text": "Ortak karar sorusunu ve hizmet/maliyet seçeneklerini görünür kılıp yetkili kararını netleştiririm.",
           "score": 3,
-          "why": "Çelişkiyi gizlemek yerine açık ödünleşim kararı oluşturur."
+          "why": "Hız mı para mı, bunu seçmesi gereken kişi seçer."
         },
         {
           "text": "İki tarafın ölçütünü aynı tabloda gösteririm.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Tablo hazır, soran yok."
         },
         {
           "text": "Daha güçlü bölümün ölçütünü sessizce seçerim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Kararı güç verir, müşteri değil."
         },
         {
           "text": "Her iki hedefi koşulsuz karşılayacağıma söz veririm.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Kaynak aynı, biri tutmayacak."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1750,7 +1750,7 @@
       "dim": "paydas",
       "title": "Unvana göre iletişim",
       "sub": "Unvana göre iletişim",
-      "scene": "Aynı öneri için yönetici karar özeti, uygulayıcı işlem ayrıntısı istiyor. En uygun yaklaşım hangisi?",
+      "scene": "Aynı öneri için yönetici karar özeti, uygulayıcı işlem ayrıntısı istiyor. Önce ne yaparsın?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -1766,22 +1766,22 @@
         {
           "text": "Yöneticiye riskleri göstermemeyi seçerim.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Riski, kararı verecek kişi bilmeli."
         },
         {
           "text": "Aynı kanıtı koruyarak karar özeti ve uygulama ayrıntısını alıcı ihtiyacına göre ayırırım.",
           "score": 3,
-          "why": "Mesajı uyarlarken kanıt ve riskin tutarlılığını korur."
+          "why": "İkisi de aynı şeye bakar, kendine gerekeni okur."
         },
         {
           "text": "İki grubun sorularını toplarım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "İyi hazırlık, sunum hâlâ ortada yok."
         },
         {
           "text": "Her gruba bütün ayrıntıları aynı biçimde yollarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Yönetici aradığını 40 sayfada bulamaz."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1791,7 +1791,7 @@
       "dim": "paydas",
       "title": "Görüş birliği yok",
       "sub": "Görüş birliği yok",
-      "scene": "Paydaşlar bilgi eksikliği yüzünden değil öncelik farkıyla anlaşamıyor. En uygun yaklaşım hangisi?",
+      "scene": "Paydaşlar bilgi eksikliği yüzünden değil öncelik farkıyla anlaşamıyor. Ne yaparsın?",
       "type": "choice",
       "core": false,
       "roles": [
@@ -1807,22 +1807,22 @@
         {
           "text": "Herkes aynı düşünene kadar takvimi belirsiz bırakırım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Beklerken tarih kararı kendisi verir."
         },
         {
           "text": "Uzlaşma varmış gibi tutanak yazarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Karşı çıkanlar uygulamada karşına çıkar."
         },
         {
           "text": "Açık kalan kararın sahibini, seçenekleri ve etkilerini kayda geçirip karar yolunu işletirim.",
           "score": 3,
-          "why": "Uzlaşma ile yetkili karar mekanizmasını ayırır."
+          "why": "Bilgi eksik değil, seçim yapılacak; onu da biri yapacak."
         },
         {
           "text": "Uzlaşılmayan noktaları özetlerim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "İyi özet, kararı veren belli değil."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1832,7 +1832,7 @@
       "dim": "paydas",
       "title": "Taahhüt kaydı",
       "sub": "Taahhüt kaydı",
-      "scene": "Toplantıda üç kişi farklı takip tarihleri hatırlıyor; yazılı karar yok. En uygun yaklaşım hangisi?",
+      "scene": "Toplantıda üç kişi farklı takip tarihleri hatırlıyor; yazılı karar yok. İlk adımın ne olur?",
       "type": "info",
       "core": false,
       "roles": [
@@ -1848,22 +1848,22 @@
         {
           "text": "Katılımcılardan kendi notlarını isterim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Üç not, üç tarih demek."
         },
         {
           "text": "En yüksek unvanlının hatırladığını doğru kabul ederim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Yetkili de yanlış hatırlayabilir."
         },
         {
           "text": "Tarihi geçmişe dönük değiştirip farkı saklarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Olmamış bir kararı olmuş gibi yazarsın."
         },
         {
           "text": "Çıktı, sorumlu ve tarihi kısa teyit kaydıyla ortaklaştırırım.",
           "score": 3,
-          "why": "Ortak taahhüdü izlenebilir hale getirir."
+          "why": "Üç kişi aynı satırı onaylayınca hatırlamaya gerek kalmaz."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1873,7 +1873,7 @@
       "dim": "sonuc",
       "title": "Faaliyet ile sonuç",
       "sub": "Faaliyet ile sonuç",
-      "scene": "On eğitim verildi; işte hata azalıp azalmadığı bilinmiyor. En uygun yaklaşım hangisi?",
+      "scene": "On eğitim verildi; işte hata azalıp azalmadığı bilinmiyor. Nasıl ilerlersin?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -1889,22 +1889,22 @@
         {
           "text": "Eğitim sayısını faaliyet olarak raporlar, hedef davranış ve iş sonucu takibini ayrıca kurarım.",
           "score": 3,
-          "why": "Yapılan iş ile beklenen etkiyi ayırır."
+          "why": "Amaç eğitim vermek değil, hatayı azaltmaktı."
         },
         {
           "text": "Katılımı ve eğitim kapsamını çıkarırım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Kimin geldiğini gösterir, ne değiştiğini göstermez."
         },
         {
           "text": "Eğitim verildiği için hedefin gerçekleştiğini söylerim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Yaptığın işi sonuç diye yazarsın."
         },
         {
           "text": "Olumsuz sonuçları eğitim kapsamı dışında sayarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Bakmazsan işe yaramadığını da öğrenmezsin."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1914,7 +1914,7 @@
       "dim": "sonuc",
       "title": "Geciken kendi işim",
       "sub": "Geciken kendi işim",
-      "scene": "Kendi sorumluluğundaki iş gecikecek; bir bölümü hazır ve başka kişiye bağımlılık var. En uygun yaklaşım hangisi?",
+      "scene": "Kendi sorumluluğundaki iş gecikecek; bir bölümü hazır ve başka kişiye bağımlılık var. Sen olsan ne yapardın?",
       "type": "info",
       "core": true,
       "roles": [
@@ -1930,22 +1930,22 @@
         {
           "text": "Son gün gelene kadar bilgi vermem.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Son gün öğrenen kimse yardım edemez."
         },
         {
           "text": "Durumu erken bildirir, kendi açık işimi ve bağımlılığı ayırıp yeni seçenek ve takip zamanı sunarım.",
           "score": 3,
-          "why": "Kendi payını ve dış bağımlılığı birlikte görünür tutar."
+          "why": "Erken haber, karşı tarafa plan yapacak zaman bırakır."
         },
         {
           "text": "Bağımlılığın sahibine durum sorarım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Sorman iyi, bekleyenler hâlâ habersiz."
         },
         {
           "text": "Gecikmenin tamamını başka kişiye yüklerim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Senin payın da var, o görünmez."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1955,7 +1955,7 @@
       "dim": "sonuc",
       "title": "Aksiyon kapanışı",
       "sub": "Aksiyon kapanışı",
-      "scene": "Bir aksiyon “yapıldı” olarak kapatılmış; beklenen çıktı eklenmemiş. En uygun yaklaşım hangisi?",
+      "scene": "Bir aksiyon “yapıldı” olarak kapatılmış; beklenen çıktı eklenmemiş. Önce ne yaparsın?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -1971,22 +1971,22 @@
         {
           "text": "Durum alanı kapalıysa sonucu olmuş sayarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Boş kapanış altı ay sonra geri gelir."
         },
         {
           "text": "Kanıt eksikliğini sonradan kayıtla gizlerim.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Hedefi sonuca uydurursan hep tutar."
         },
         {
           "text": "Çıktı ve kabul kanıtını kontrol ederek kapanışı doğrularım.",
           "score": 3,
-          "why": "Kapanış etiketini sonuç kanıtından ayırır."
+          "why": "Kapalı yazısı iş yapıldı demek değildir."
         },
         {
           "text": "Sorumludan yapılan işi özetlemesini isterim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Ne dediğini öğrenirsin, ne çıktığını görmezsin."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -1996,7 +1996,7 @@
       "dim": "sonuc",
       "title": "Bir sonraki sahibin işi",
       "sub": "Bir sonraki sahibin işi",
-      "scene": "Kendi bölümün bitti fakat sonraki kişi eksik bilgi yüzünden başlayamıyor. En uygun yaklaşım hangisi?",
+      "scene": "Kendi bölümün bitti fakat sonraki kişi eksik bilgi yüzünden başlayamıyor. Ne yaparsın?",
       "type": "choice",
       "core": false,
       "roles": [
@@ -2012,22 +2012,22 @@
         {
           "text": "Dosyayı ve gönderim tarihini kaydederim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Kendini korursun, iş bekler."
         },
         {
           "text": "Gönderdim diyerek sonucu ilgisiz sayarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Dosyayı attın, iş yürümüyor."
         },
         {
           "text": "Eksik bilgiyi biliyorken tamamlandı yazarım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Kâğıtta devredildi, masada duruyor."
         },
         {
           "text": "Devir çıktısının kullanılabilirliğini ve açık girdileri sonraki kişiyle doğrularım.",
           "score": 3,
-          "why": "Sorumluluğu yalnız gönderime değil kullanılabilir devre bağlar."
+          "why": "Karşı taraf başlayınca senin işin de bitmiş olur."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -2037,7 +2037,7 @@
       "dim": "strateji",
       "title": "Kısa kazanç, kalıcı yük",
       "sub": "Kısa kazanç, kalıcı yük",
-      "scene": "Bir öneri bu ay maliyeti düşürüyor ama sonraki yıl zorunlu bakım ve hizmet etkisi yaratıyor. En uygun yaklaşım hangisi?",
+      "scene": "Bir öneri bu ay maliyeti düşürüyor ama sonraki yıl zorunlu bakım ve hizmet etkisi yaratıyor. İlk adımın ne olur?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -2053,22 +2053,22 @@
         {
           "text": "Zaman ufuklarını ve toplam etkiyi aynı karar çerçevesinde karşılaştırırım.",
           "score": 3,
-          "why": "Kısa vadeli kazanç ile kalıcı sonucu birlikte değerlendirir."
+          "why": "Bugünkü kazanç yarınki faturayla birlikte anlamlı."
         },
         {
           "text": "Gelecek yükleri ve varsayımları listelerim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Kalemler hazır, karşılaştırma eksik."
         },
         {
           "text": "Yalnız bu ayın sonucuna bakarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Yükü gelecek yılın bütçesine atarsın."
         },
         {
           "text": "Gelecek etkileri rapordan çıkarırım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Yarısı görünen tabloyla karar verilir."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -2078,7 +2078,7 @@
       "dim": "strateji",
       "title": "Her girişim öncelikli",
       "sub": "Her girişim öncelikli",
-      "scene": "Aynı ekip beş girişimi aynı anda üstlenemiyor; hepsi stratejik diye adlandırılıyor. En uygun yaklaşım hangisi?",
+      "scene": "Aynı ekip beş girişimi aynı anda üstlenemiyor; hepsi stratejik diye adlandırılıyor. Nasıl ilerlersin?",
       "type": "info",
       "core": true,
       "roles": [
@@ -2094,22 +2094,22 @@
         {
           "text": "Yalnız en görünür yöneticinin işini seçerim.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Çok sorulan iş en önemli iş olmayabilir."
         },
         {
           "text": "Hedef katkısı, bağımlılık ve kapasiteyle girişimleri sıralayıp vazgeçme/erteleme kararını görünür kılarım.",
           "score": 3,
-          "why": "Stratejiyi kaynak ve açık tercih kararına bağlar."
+          "why": "Beşi birden önemliyse hiçbiri bitmez."
         },
         {
           "text": "Girişimlerin kaynak ihtiyacını çıkarırım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Hesap gerekli, sırayı koymaz."
         },
         {
           "text": "Hepsini aynı anda başlatmayı taahhüt ederim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Beşi de yarım kalır."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -2119,7 +2119,7 @@
       "dim": "strateji",
       "title": "Tek tahmin",
       "sub": "Tek tahmin",
-      "scene": "Karar yalnız tek talep tahmininde iyi görünüyor; talep belirsiz. En uygun yaklaşım hangisi?",
+      "scene": "Karar yalnız tek talep tahmininde iyi görünüyor; talep belirsiz. Sen olsan ne yapardın?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -2135,22 +2135,22 @@
         {
           "text": "En olumlu tahmini kesin kabul ederim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "En iyi ihtimale göre borca girersin."
         },
         {
           "text": "Belirsizliği göstermekten kaçınırım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Belirsizlik gizlenir, geçmez."
         },
         {
           "text": "Alternatif talep koşullarında sonucu ve geri dönüş seçeneğini incelerim.",
           "score": 3,
-          "why": "Tek noktaya bağlı kararı senaryolar ve esneklikle sınar."
+          "why": "Tek tahminle iyi görünen karar, ilk sapmada bozulur."
         },
         {
           "text": "Temel tahminin kaynağını teyit ederim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Tahmini anlarsın, tutmazsa ne olacağını bilmezsin."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -2160,7 +2160,7 @@
       "dim": "strateji",
       "title": "Hedef ile gösterge",
       "sub": "Hedef ile gösterge",
-      "scene": "Yeni gösterge kolay ölçülüyor fakat kurumun hedeflediği müşteri sonucunu temsil etmeyebilir. En uygun yaklaşım hangisi?",
+      "scene": "Yeni gösterge kolay ölçülüyor fakat kurumun hedeflediği müşteri sonucunu temsil etmeyebilir. Önce ne yaparsın?",
       "type": "choice",
       "core": false,
       "roles": [
@@ -2176,22 +2176,22 @@
         {
           "text": "Gösterge tanımını açık yazarım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Doğru hesaplanan yanlış ölçü olabilir."
         },
         {
           "text": "Kolay ölçüldüğü için başarı ölçütü kabul ederim.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Kolay ölçülen, önemli olan demek değil."
         },
         {
           "text": "Göstergeyi tutturmak için müşteri kapsamını daraltırım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Sayı güzelleşir, müşteri aynı kalır."
         },
         {
           "text": "Gösterge ile hedef sonucu arasındaki varsayımı ve olası ters teşvikleri sınarım.",
           "score": 3,
-          "why": "Ölçüm kolaylığı ile stratejik anlamı ayırır."
+          "why": "Sayı yükselirken müşteri gidiyorsa yanlış şeyi ölçüyorsun."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -2201,7 +2201,7 @@
       "dim": "ticari",
       "title": "Ciro var, katkı düşük",
       "sub": "Ciro var, katkı düşük",
-      "scene": "Bir sözleşme 100.000 TL ciro, 85.000 TL değişken maliyet ve 20.000 TL ek özel hizmet gerektiriyor. En uygun yaklaşım hangisi?",
+      "scene": "Bir sözleşme 100.000 TL ciro, 85.000 TL değişken maliyet ve 20.000 TL ek özel hizmet gerektiriyor. Ne yaparsın?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -2217,22 +2217,22 @@
         {
           "text": "Ek hizmetle katkının −5.000 TL olduğunu gösterir; fiyat, kapsam ve stratejik gerekçeyi ayrı değerlendiririm.",
           "score": 3,
-          "why": "Ciro ile kararın değişen maliyet sonrası katkısını ayırır."
+          "why": "100.000 gelir, 105.000 gider."
         },
         {
           "text": "Ek hizmetin maliyetini teyit ederim.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Pazarlıkta işe yarar, önce zararı söylemek gerekir."
         },
         {
           "text": "100.000 TL ciroyu kâr sayarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Ciro kazanç değildir."
         },
         {
           "text": "Özel hizmeti maliyete katmam.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "O hizmet olmadan sözleşme de olmuyor."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -2242,7 +2242,7 @@
       "dim": "ticari",
       "title": "Ucuz teklif",
       "sub": "Ucuz teklif",
-      "scene": "Bir teklif daha ucuz; daha uzun teslim, yüksek minimum miktar ve iade kısıtı var. En uygun yaklaşım hangisi?",
+      "scene": "Bir teklif daha ucuz; daha uzun teslim, yüksek minimum miktar ve iade kısıtı var. İlk adımın ne olur?",
       "type": "info",
       "core": true,
       "roles": [
@@ -2258,22 +2258,22 @@
         {
           "text": "Riskli koşulları karşılaştırmadan çıkarırım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Hesaplaması zor olan risk yok olmaz."
         },
         {
           "text": "Fiyatı toplam maliyet, stok/teslim riski ve koşullarla birlikte karşılaştırırım.",
           "score": 3,
-          "why": "Görünür fiyat ile toplam ticari etkiyi ayırır."
+          "why": "Ucuz mal depoda beklerken pahalanır."
         },
         {
           "text": "Teklif koşullarını aynı tabloda toplarım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Tablo hazır, para karşılığı eksik."
         },
         {
           "text": "Yalnız birim fiyatı karşılaştırırım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Fazla alınan malın parasını unutursun."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -2283,7 +2283,7 @@
       "dim": "ticari",
       "title": "İndirim karşılığı",
       "sub": "İndirim karşılığı",
-      "scene": "Müşteri indirim istiyor; miktar, ödeme ve hizmet kapsamı değişebilir. En uygun yaklaşım hangisi?",
+      "scene": "Müşteri indirim istiyor; miktar, ödeme ve hizmet kapsamı değişebilir. Nasıl ilerlersin?",
       "type": "choice",
       "core": true,
       "roles": [
@@ -2299,22 +2299,22 @@
         {
           "text": "Onay yetkim dışında koşulsuz indirim sözü veririm.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Tutamayacağın sözü verirsin."
         },
         {
           "text": "Satış artsın diye katkıyı gizlerim.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Çok satıp az kazanabilirsin."
         },
         {
           "text": "İndirimin katkı etkisini ve karşılığındaki koşulları birlikte müzakere seçeneği yaparım.",
           "score": 3,
-          "why": "İndirimi tek başına değil koşul ve değer değişimiyle ele alır."
+          "why": "Karşılıksız indirim, bir dahaki sefere başlangıç fiyatı olur."
         },
         {
           "text": "Müşterinin asıl ihtiyacını netleştiririm.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "İyi soru; cevabı gelince karşılığını da istemek gerekir."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -2324,7 +2324,7 @@
       "dim": "ticari",
       "title": "Yoğunlaşan müşteri",
       "sub": "Yoğunlaşan müşteri",
-      "scene": "Yeni büyük müşteri kapasitenin çoğunu kullanacak; mevcut müşterilerin hizmeti etkilenebilir. En uygun yaklaşım hangisi?",
+      "scene": "Yeni büyük müşteri kapasitenin çoğunu kullanacak; mevcut müşterilerin hizmeti etkilenebilir. Sen olsan ne yapardın?",
       "type": "choice",
       "core": false,
       "roles": [
@@ -2340,22 +2340,22 @@
         {
           "text": "Gerekli kapasiteyi ve zamanlamayı çıkarırım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Yükü görürsün, kimin bekleyeceğini görmezsin."
         },
         {
           "text": "Büyük ciroyu tek karar gerekçesi sayarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Kapasite aynı, söz ikiye katlandı."
         },
         {
           "text": "Mevcut müşterilerin etkisini görünmez bırakırım.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Kararı verenler bunu sonradan öğrenir."
         },
         {
           "text": "Katkıyı kapasite, bağımlılık ve mevcut hizmet etkisiyle birlikte senaryolarım.",
           "score": 3,
-          "why": "Tek müşteri fırsatını sistem ve yoğunlaşma riskiyle birlikte ele alır."
+          "why": "Yeni müşteri gelirken eskisi gidebilir."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"
@@ -2365,7 +2365,7 @@
       "dim": "ticari",
       "title": "Sözleşme kazanıldı",
       "sub": "Sözleşme kazanıldı",
-      "scene": "Teklif kazanıldı fakat hizmetin sürdürülebilir maliyeti ve kapsam dışı işler izlenmiyor. En uygun yaklaşım hangisi?",
+      "scene": "Teklif kazanıldı fakat hizmetin sürdürülebilir maliyeti ve kapsam dışı işler izlenmiyor. Önce ne yaparsın?",
       "type": "info",
       "core": false,
       "roles": [
@@ -2381,22 +2381,22 @@
         {
           "text": "Taahhüt kapsamı, değişen maliyet ve ek hizmetleri takip ederek gerçek katkıyı kontrol ederim.",
           "score": 3,
-          "why": "Ticari kararı satış anıyla sınırlamaz."
+          "why": "Kazanılan iş, ek hizmetlerle zarara dönebilir."
         },
         {
           "text": "Sözleşme kapsamını teslim ekibine aktarırım.",
           "score": 2,
-          "why": "İlgili bilgi veya ilk adımı sağlar; tek başına senaryodaki karar, uygulama veya doğrulama koşulunu tamamlamaz."
+          "why": "Ekip sözü bilir, fazlasını kimse saymaz."
         },
         {
           "text": "Satış tamamlandığı için sonraki etkiyi ilgisiz sayarım.",
           "score": 1,
-          "why": "Durumdaki önemli koşulların bir bölümünü dışarıda bırakır."
+          "why": "Yenilemede öğrenirsen bir yıl geçmiş olur."
         },
         {
           "text": "Kapsam dışı işi kayıtsız ücretsiz sürdürürüm.",
           "score": 0,
-          "why": "Verilen kayıt, yetki veya karar bütünlüğünü korumaz."
+          "why": "Yazılmayan ek iş, hakkı sayılır."
         }
       ],
       "status": "Özgün hazırlık durumu · uzman incelemesi bekliyor"

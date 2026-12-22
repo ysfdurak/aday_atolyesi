@@ -24,6 +24,9 @@ const base = oku('content/role-base-v020.json');
 const exp = oku('content/role-expansion.json');
 const dims = new Map([...comp.dimensions, ...base.dimensions].map(d => [d.id, d]));
 const bank = [...posItems, ...comp.items, ...base.items, ...exp];
+// Şıkların son hâli editoryal dosyadadır; sayfalar uygulamayla aynı metni göstersin.
+const sonMetin = oku('content/role-editorial-v041.json').options;
+for (const q of bank) (sonMetin[q.id] || []).forEach((metin, i) => (q.options[i].text = metin));
 
 const esc = t =>
   String(t ?? '')

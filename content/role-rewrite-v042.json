@@ -47,7 +47,7 @@
       "scene": "Müşteri bugün teslimat istiyor. Tamamı yarın çıkabiliyor. 40 kalemden 6'sı yarın sabahki montaj için şart, müşteri bunu yazmış. Bu 6 kalem bugün yetişiyor. Müşteriye ne dersin?",
       "options": {
         "3": {
-          "text": "6 kalemi bugün, kalanı yarın gönderirim, saatlerini yazarım.",
+          "text": "6 kalem bugün, kalanı yarın çıkar, saatlerini yazarım.",
           "why": "İhtiyacı karşılar, verilen söz de tutulur."
         },
         "2": {
@@ -110,7 +110,7 @@
       "scene": "Proje paydaşı her gün ayrıntılı tablo istiyor. Hazırlaması bir saat. Sordun: yalnız geciken işleri görüp ilgili ekibi arıyormuş. Bundan sonra ona ne yollarsın?",
       "options": {
         "3": {
-          "text": "Her sabah yalnız geciken işlerin listesini yollarım.",
+          "text": "Her gün geciken işlerin kısa listesini yollarım.",
           "why": "Kullanılan bilgiyi verir, kalan zamanı kurtarır."
         },
         "2": {
@@ -261,7 +261,7 @@
           "why": "Yalnız bundan sonra ödenecek paraya bakar."
         },
         "2": {
-          "text": "Yenisini, aylık gideri daha düşük.",
+          "text": "Yenisini. Ayda 8.000 TL az tutuyor, hemen kâra geçeriz.",
           "why": "Seçim doğru ama geçiş bedelini hesaba katmıyor."
         },
         "1": {
@@ -299,7 +299,7 @@
       "scene": "İki bölüm öneriyi onayladı. İşi yapacak üçüncü bölüm \"Günde bir saat ek iş çıkar, adamımız yok\" dedi. Nasıl ilerlersin?",
       "options": {
         "3": {
-          "text": "Bir saati kim karşılayacak, üç bölüme birden sorarım.",
+          "text": "Ek bir saati kim karşılayacak, üç bölüme sorarım.",
           "why": "Eksik kalan yükü karara sokar."
         },
         "2": {
@@ -349,7 +349,7 @@
           "why": "İş açılır ama sonraki kişi yine takılır."
         },
         "1": {
-          "text": "Dosyayı yeniden yollarım, belki eski sürümü gitmiştir.",
+          "text": "Dosyayı yeniden yollarım, eski sürümü gitmiştir.",
           "why": "Eksik olan dosya değil, birim."
         },
         "0": {
@@ -425,7 +425,7 @@
       "scene": "Stok uzmanısın. 14.00-15.00 arası transferlerde fark çıkıyor. Baktın: sayım düzeltmesi, transfer kaydı düşmeden giriliyor. Bunu nasıl bitirirsin?",
       "options": {
         "3": {
-          "text": "Transferler bitmeden düzeltme girilmesin diye kural koyarım.",
+          "text": "Transfer bitene kadar düzeltme girilmesin diye kural koyarım.",
           "why": "Farkı doğuran sırayı değiştirir."
         },
         "2": {
@@ -450,11 +450,11 @@
           "why": "Boşalan saatin nereye gideceğini gösterir."
         },
         "2": {
-          "text": "Haftada 40 saat boş kapasite.",
+          "text": "Haftada 40 saat boş kapasite, işlere dağıtılır.",
           "why": "Doğru ama ne işe yarayacağını söylemez."
         },
         "1": {
-          "text": "40 saatin ücreti kadar tasarruf.",
+          "text": "Haftada 40 saatin ücreti kadar tasarruf eder.",
           "why": "Aynı maaşlar ödenmeye devam ediyor."
         },
         "0": {
@@ -514,11 +514,237 @@
         "0": {
           "text": "Hangisi daha yeni kaydedilmiş, bakar, onu alırım.",
           "why": "Yeni kaydedilmiş olması doğru sürüm olduğunu göstermez."
+        },
+        "1": {
+          "text": "İkisine de aynı bölümü koyar, hangisi kalsın sorarım."
         }
       }
     },
     "S39": {
       "options": {}
+    },
+    "P015": {
+      "options": {
+        "3": {
+          "text": "100 işlemde kaç şikâyet düştüğünü hesaplarım, tekrarları ayırırım."
+        },
+        "1": {
+          "text": "Hizmet kötüleşmiş, en çok hangi şubede arttıysa oradan başlarım."
+        }
+      }
+    },
+    "S25": {
+      "options": {
+        "2": {
+          "text": "Bilen kişi adımları yazar, yedeğe de bir kez baştan sona gösterir."
+        },
+        "3": {
+          "text": "Kritik adımları bugünden ona yaptırır, izinden önce bir kez denerim."
+        }
+      }
+    },
+    "S19": {
+      "options": {
+        "3": {
+          "text": "Bir işi onlarla sonuna kadar yapar, ikinci girişi yerinde görürüm."
+        }
+      }
+    },
+    "S30": {
+      "options": {
+        "3": {
+          "text": "Vakti olana veririm, yarısında bir gün birlikte bakarız."
+        },
+        "1": {
+          "text": "İlk bölümü ikisi de yapsın, hangisi daha iyi yazdıysa o devam etsin."
+        }
+      }
+    },
+    "R34": {
+      "options": {
+        "0": {
+          "text": "Önce kazancı anlatırım, ek yük sonra konuşulur."
+        }
+      }
+    },
+    "T041": {
+      "options": {
+        "2": {
+          "text": "Kimin neden ayrı düşündüğünü yazar, dağıtırım."
+        }
+      }
+    },
+    "R28": {
+      "options": {
+        "1": {
+          "text": "Adet yüzde 20 artmış, maliyet de 4.000 TL artmış, fark bu kadar."
+        }
+      }
+    },
+    "T012": {
+      "options": {
+        "0": {
+          "text": "Eski kayıtları yeni eşiğe çevirir, eskisini silerim, tek seri kalır."
+        }
+      }
+    },
+    "S22": {
+      "options": {
+        "2": {
+          "text": "Kontrol adımını ekibe hatırlatır, ona nedenini sorarım."
+        }
+      }
+    },
+    "T022": {
+      "options": {
+        "0": {
+          "text": "1.000 TL fazla ödemişiz, 100 adet fazla almak pahalıya gelmiş."
+        }
+      }
+    },
+    "P011": {
+      "options": {
+        "3": {
+          "text": "Yeni mezunu yeni mezunla, kıdemliyi kıdemliyle kıyaslarım."
+        },
+        "2": {
+          "text": "İki kanalın bütün başvurularını toplar, tek oran çıkarırım."
+        }
+      }
+    },
+    "S42": {
+      "options": {
+        "1": {
+          "text": "Eskilerden biri baksın, bir tur daha çalışsın."
+        },
+        "2": {
+          "text": "Durdurur, servis gelene kadar beklerim."
+        }
+      }
+    },
+    "S43": {
+      "options": {
+        "3": {
+          "text": "Küçük başlarım, hangi sonuçta duracağımı baştan yazarım."
+        },
+        "1": {
+          "text": "İki hafta beklerim, eksik veriyle karar verip geri dönmek istemem."
+        }
+      }
+    },
+    "P005": {
+      "options": {
+        "2": {
+          "text": "Kontrolü yapacak kişiyi bulur, yaptın mı diye sorarım."
+        }
+      }
+    },
+    "T014": {
+      "options": {
+        "3": {
+          "text": "Neye başarı diyeceğimizi bugün yazar, yarın değiştirmem."
+        },
+        "1": {
+          "text": "Yarın bakarız, 3 ölçütten en çok hangisi iyileştiyse onu alırız."
+        }
+      }
+    },
+    "R10": {
+      "options": {
+        "2": {
+          "text": "A'da 20, B'de 10 hata var, önce A'nın toplam kaybına bakılmalı."
+        }
+      }
+    },
+    "R33": {
+      "options": {
+        "0": {
+          "text": "İlk vardiya 200 iş fazla çıkarmış, o daha verimli."
+        }
+      }
+    },
+    "S66": {
+      "options": {
+        "1": {
+          "text": "A'da 20 hata var, B'nin iki buçuk katı, önce A'yla konuşurum."
+        }
+      }
+    },
+    "T021": {
+      "options": {
+        "1": {
+          "text": "10.000 TL kâr ediyoruz, bugünkü ödemeyi de o karşılar."
+        }
+      }
+    },
+    "T051": {
+      "options": {
+        "0": {
+          "text": "85.000 TL maliyet, 15.000 TL kalır, 20.000 TL'yi sonra konuşuruz."
+        }
+      }
+    },
+    "S57": {
+      "options": {
+        "3": {
+          "text": "Kendi cümleleriyle anlattırır, bir de istisna sorarım."
+        },
+        "1": {
+          "text": "Talimatı e-postayla da atarım, lazım olunca bakar."
+        }
+      }
+    },
+    "P004": {
+      "options": {
+        "1": {
+          "text": "Hangisi yeni yüklendiyse onu doğru sayar, öbürünü ona eşitlerim."
+        }
+      }
+    },
+    "R05": {
+      "options": {
+        "2": {
+          "text": "Önce iki saatlik notu bitirir, kalan sürede raporun taslağına başlarım."
+        }
+      }
+    },
+    "T001": {
+      "options": {
+        "3": {
+          "text": "\"Yüklendi\" ve \"onaylandı\" diye iki ayrı durum yazarım."
+        },
+        "2": {
+          "text": "Bir durum tablosu hazırlar, iki birime de hangisini istediklerini sorarım."
+        }
+      }
+    },
+    "T018": {
+      "options": {
+        "1": {
+          "text": "En uzun iş hangisiyse planı ona göre kurar, öbürlerini boşluğa koyarım."
+        }
+      }
+    },
+    "T030": {
+      "options": {
+        "2": {
+          "text": "Örneklerin alındığı yeri yazar, on ürünü rapora eklerim."
+        }
+      }
+    },
+    "S41": {
+      "options": {
+        "2": {
+          "text": "Kuralı hatırlatır, bir hafta bütün devirlere kendim bakarım."
+        }
+      }
+    },
+    "R35": {
+      "options": {
+        "1": {
+          "text": "Ayrıntılı bir kılavuz yazar, okumalarını isterim."
+        }
+      }
     }
   }
 }

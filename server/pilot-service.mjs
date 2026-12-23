@@ -260,6 +260,9 @@ async function pseudonym(key, id) {
   );
 }
 const maskedName = name => 'teslim.' + String(name).toLowerCase().split('.').at(-1);
+const ownerEmail = (env, email) =>
+  !!env.PILOT_OWNER_EMAIL?.trim() &&
+  String(email).trim().toLowerCase() === env.PILOT_OWNER_EMAIL.trim().toLowerCase();
 export async function handlePilot(request, env) {
   try {
     const url = new URL(request.url),
@@ -283,10 +286,14 @@ export async function handlePilot(request, env) {
       .bind(
         uid,
         email,
-        email.toLowerCase() === env.PILOT_OWNER_EMAIL?.trim().toLowerCase() ? 'admin' : 'candidate',
+        ownerEmail(env, email) ? 'admin' : 'candidate',
         now
       )
       .run();
+    // Kurulum ayarındaki yönetici her girişte denetlenir (ADY-03, 24 Aralık 2026): yönetici ayrılınca BT ayarı değiştirir ve daha
+    // önce aday olarak girmiş yeni kişi yönetici olur. Eskiden yalnız ilk girişte bakılıyordu; tek çözüm veritabanına elle yazmaktı.
+    if (ownerEmail(env, email))
+      await db.prepare("UPDATE pilot_members SET role='admin' WHERE id=? AND role<>'admin'").bind(uid).run();
     const member = await db.prepare('SELECT id,email,role FROM pilot_members WHERE id=?').bind(uid).first();
     const scope = vitrinScope(env, uid);
     member.scope = scope;
@@ -670,7 +677,8 @@ export async function handlePilot(request, env) {
     if (op === 'role' && method === 'POST') {
       if (!admin) fail('Yetkin yok.', 403);
       const b = await json(request);
-      if (!['candidate', 'reviewer'].includes(b.role) || b.id === uid) fail('Yetki değişikliği geçersiz.');
+      if (b.id === uid) fail('Kendi rolünü değiştiremezsin; başka bir yönetici değiştirir.');
+      if (!['candidate', 'reviewer', 'admin'].includes(b.role)) fail('Yetki değişikliği geçersiz.');
       // Ortak demo kurulumlarında belirli hesapların (PROTECTED_MEMBERS) rolü düşürülemez.
       const protectedIds = String(env.PROTECTED_MEMBERS || '')
         .split(',')
@@ -691,10 +699,21 @@ export async function handlePilot(request, env) {
                 .first()
             ).n
           : 0;
-      await db
-        .prepare("UPDATE pilot_members SET role=? WHERE id=? AND role<>'admin' AND id LIKE '%' || ?")
+      const target = await db
+        .prepare("SELECT email FROM pilot_members WHERE id=? AND id LIKE '%' || ?")
+        .bind(text(b.id, 200), scope)
+        .first();
+      if (!target) fail('Kullanıcı bulunamadı.', 404);
+      if (b.role !== 'admin' && ownerEmail(env, target.email))
+        fail('Bu kişi kurulum ayarındaki yönetici (PILOT_OWNER_EMAIL). Önce BT ayarı değiştirmeli.', 409);
+      // Son yönetici düşürülemez: iki yönetici aynı anda birbirini düşürse de koşul veritabanında bakılır.
+      const done = await db
+        .prepare(
+          "UPDATE pilot_members SET role=?1 WHERE id=?2 AND id LIKE '%' || ?3 AND (?1='admin' OR role<>'admin' OR (SELECT COUNT(*) FROM pilot_members WHERE role='admin' AND id LIKE '%' || ?3)>1)"
+        )
         .bind(b.role, text(b.id, 200), scope)
         .run();
+      if (!done.meta.changes) fail('Son yöneticinin rolü değiştirilemez.', 409);
       return reply({ ok: true, pending });
     }
     // This endpoint is always own-only, including administrators and reviewers.

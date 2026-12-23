@@ -125,12 +125,12 @@ ${canReview ? '</details>' : ''}${
         : '<p>Henüz teslim yok.</p>'
     }</section>${
       admin
-        ? `<section class="card" style="margin-top:20px"><h2>Pilot kullanıcıları</h2><p>Burada yalnız uygulamaya giriş yapmış kişiler görünür. Rol atamak, sitenin erişim iznini değiştirmez.</p>${
+        ? `<section class="card" style="margin-top:20px"><h2>Pilot kullanıcıları</h2><p>Burada yalnız uygulamaya giriş yapmış kişiler görünür. Rol atamak, sitenin erişim iznini değiştirmez. Yönetici bütün teslimleri ve kullanıcıları görür; izin ya da ayrılık için ikinci bir yönetici ata.</p>${
             members
-              .filter(m => m.role !== 'admin')
+              .filter(m => m.id !== me.user.id)
               .map(
                 m =>
-                  `<form data-role="${e(m.id)}"><span>${e(m.email)}</span><label class="field">Rol<select name="role"><option value="candidate" ${m.role === 'candidate' ? 'selected' : ''}>Aday</option><option value="reviewer" ${m.role === 'reviewer' ? 'selected' : ''}>Değerlendirici</option></select></label><button>Rolü kaydet</button></form>`
+                  `<form data-role="${e(m.id)}"><span>${e(m.email)}</span><label class="field">Rol<select name="role"><option value="candidate" ${m.role === 'candidate' ? 'selected' : ''}>Aday</option><option value="reviewer" ${m.role === 'reviewer' ? 'selected' : ''}>Değerlendirici</option><option value="admin" ${m.role === 'admin' ? 'selected' : ''}>Yönetici</option></select></label><button>Rolü kaydet</button></form>`
               )
               .join('') || '<p>Diğer pilot kullanıcıları henüz giriş yapmadı.</p>'
           }</section>`
@@ -604,6 +604,13 @@ ${canReview ? '</details>' : ''}${
               !confirm(
                 `Bu kişiye atanmış, geri bildirim bekleyen ${waiting} teslim var. Rolü değişirse bu teslimler atanmamış listesine düşer ve yeniden atanmaları gerekir. Devam edilsin mi?`
               )
+            )
+              return;
+            const member = members.find(m => m.id === form.dataset.role);
+            if (
+              role === 'admin' &&
+              member?.role !== 'admin' &&
+              !confirm(`${member?.email || 'Bu kişi'} yönetici olacak: bütün teslimleri, kullanıcıları ve atamaları görür ve değiştirir. Devam edilsin mi?`)
             )
               return;
             const r = await api('role', { id: form.dataset.role, role });

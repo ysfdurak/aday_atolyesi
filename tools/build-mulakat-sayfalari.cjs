@@ -27,6 +27,14 @@ const bank = [...posItems, ...comp.items, ...base.items, ...exp];
 // Şıkların son hâli editoryal dosyadadır; sayfalar uygulamayla aynı metni göstersin.
 const sonMetin = oku('content/role-editorial-v041.json').options;
 for (const q of bank) (sonMetin[q.id] || []).forEach((metin, i) => (q.options[i].text = metin));
+// Sahnesiyle birlikte baştan yazılan sorular (eski hâli previousItems'ta kalır)
+const yeniden = oku('content/role-rewrite-v042.json').items;
+for (const q of bank) {
+  const y = yeniden[q.id];
+  if (!y) continue;
+  if (y.scene) q.scene = y.scene;
+  for (const o of q.options) Object.assign(o, y.options[o.score]);
+}
 
 const esc = t =>
   String(t ?? '')
@@ -130,7 +138,10 @@ function rolSayfasi(p) {
   const aciklama = `${ad} mülakatında ne sorulur? ${odak
     .slice(0, 3)
     .map(d => d.name.toLocaleLowerCase('tr'))
-    .join(', ')} sorularına örnek senaryolar, güçlü cevabın özellikleri ve sık yapılan hatalar.`.slice(0, 160);
+    .join(', ')} sorularına örnek senaryolar, güçlü cevabın özellikleri ve sık yapılan hatalar.`.slice(
+    0,
+    160
+  );
   const yet = odak
     .map(
       d => `<section class="yet" id="${d.id}"><h3>${esc(d.name)}</h3><p class="m">${esc(d.subtitle)}</p>
@@ -145,7 +156,9 @@ function rolSayfasi(p) {
       const d = dims.get(i.dim);
       return `<details><summary><span class="etiket">${esc(d ? d.name : '')}</span>${esc(i.title)}</summary><p>${esc(i.scene)}</p>
 <p class="iyi"><b>En güçlü yaklaşım:</b> ${esc(iyi.text)} <span class="m">${esc(iyi.why)}</span></p>${
-        zayif ? `<p class="zayif"><b>Zayıf yaklaşım:</b> ${esc(zayif.text)} <span class="m">${esc(zayif.why)}</span></p>` : ''
+        zayif
+          ? `<p class="zayif"><b>Zayıf yaklaşım:</b> ${esc(zayif.text)} <span class="m">${esc(zayif.why)}</span></p>`
+          : ''
       }</details>`;
     })
     .join('\n');
@@ -259,7 +272,8 @@ function enSayfasi() {
   const url = `${SITE}/mulakat-sorulari/ingilizce/`;
   const html = `<div class="ozet"><b>Kısaca</b><p>İngilizce mülakatta en sık sorulan 12 soru, görüşmecinin aslında neye baktığı, kısa örnek cevaplar ve sık yapılan hata. Örnek cevapları ezberleme; kendi deneyiminle değiştir ve yüksek sesle prova et.</p></div>
 ${EN.map(
-  ([q, bak, cev, hata], i) => `<section class="yet"><h3 lang="en">${i + 1}. ${esc(q)}</h3><ul><li><b>Neye bakılır:</b> ${esc(bak)}</li><li><b>Örnek cevap:</b> <span lang="en">${esc(cev)}</span></li><li><b>Kaçın:</b> ${esc(hata)}</li></ul></section>`
+  ([q, bak, cev, hata], i) =>
+    `<section class="yet"><h3 lang="en">${i + 1}. ${esc(q)}</h3><ul><li><b>Neye bakılır:</b> ${esc(bak)}</li><li><b>Örnek cevap:</b> <span lang="en">${esc(cev)}</span></li><li><b>Kaçın:</b> ${esc(hata)}</li></ul></section>`
 ).join('\n')}
 <div class="cta"><p>Cevaplarını kendi örneklerinle hazırla ve görüşme provası yap.</p><a class="git" href="../../workspace.html#plan">Hazırlığa başla</a></div>`;
   return kabuk({
@@ -303,18 +317,27 @@ for (const p of positions) istenen.set(`${KOK}/${slug(p.name)}/index.html`, rolS
 
 const bugun = new Date().toISOString().slice(0, 10);
 const eskiHarita = fs.existsSync('web/sitemap.xml') ? fs.readFileSync('web/sitemap.xml', 'utf8') : '';
-const tarih = u => (eskiHarita.match(new RegExp(`<loc>${u.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc><lastmod>([^<]+)`)) || [])[1] || bugun;
-const adresler = [`${SITE}/workspace`, ...[...istenen.keys()].map(k => SITE + '/' + k.slice(4).replace(/index\.html$/, ''))];
+const tarih = u =>
+  (eskiHarita.match(new RegExp(`<loc>${u.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc><lastmod>([^<]+)`)) ||
+    [])[1] || bugun;
+const adresler = [
+  `${SITE}/workspace`,
+  ...[...istenen.keys()].map(k => SITE + '/' + k.slice(4).replace(/index\.html$/, '')),
+];
 istenen.set(
   'web/sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${adresler.map(u => `<url><loc>${u}</loc><lastmod>${tarih(u)}</lastmod></url>`).join('\n')}\n</urlset>\n`
 );
 istenen.set('web/robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
-const fark = [...istenen].filter(([f, c]) => !fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== c).map(([f]) => f);
+const fark = [...istenen]
+  .filter(([f, c]) => !fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== c)
+  .map(([f]) => f);
 if (KONTROL) {
   if (fark.length) {
-    console.error(`Mülakat sayfaları güncel değil (${fark.length} dosya): node tools/build-mulakat-sayfalari.cjs. İlk: ${fark[0]}`);
+    console.error(
+      `Mülakat sayfaları güncel değil (${fark.length} dosya): node tools/build-mulakat-sayfalari.cjs. İlk: ${fark[0]}`
+    );
     process.exit(1);
   }
   console.log(`${istenen.size} dosya güncel (mülakat sayfaları, sitemap, robots).`);

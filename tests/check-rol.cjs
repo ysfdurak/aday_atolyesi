@@ -17,10 +17,21 @@ assert.equal(C.dimensions.length, 24);
 assert.equal(new Set(C.items.map(q => q.id)).size, 187);
 assert.equal(E.roleTemplates.length, 7);
 const base = JSON.parse(fs.readFileSync('content/role-base-v020.json'));
+const yeniden = JSON.parse(fs.readFileSync('content/role-rewrite-v042.json')).items;
 for (const old of base.items) {
   const current = C.items.find(q => q.id === old.id);
+  const yeni = yeniden[old.id];
   for (const key of ['id', 'dim', 'scene', 'title', 'type', 'core'])
-    assert.deepEqual(JSON.parse(JSON.stringify(current[key])), old[key], old.id + ' changed');
+    assert.deepEqual(
+      JSON.parse(JSON.stringify(current[key])),
+      key === 'scene' && yeni?.scene ? yeni.scene : old[key],
+      old.id + ' changed'
+    );
+  assert.deepEqual(
+    Array.from(current.options, o => o.score),
+    old.options.map(o => o.score)
+  );
+  if (yeni) continue;
   assert.deepEqual(
     Array.from(current.options, o => [o.score, o.why]),
     old.options.map(o => [o.score, o.why])

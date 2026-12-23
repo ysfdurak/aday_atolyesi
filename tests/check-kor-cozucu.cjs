@@ -18,7 +18,7 @@ const r = olc(
     }))
 );
 console.log(yaz('Rol kararları', r));
-assert(r.kor <= 0.55, 'şıklar cevabı ele veriyor; en kolaylar: ' + r.eleVerenler.slice(0, 12).map(x => x.id));
+assert(r.kor <= 0.5, 'şıklar cevabı ele veriyor; en kolaylar: ' + r.eleVerenler.slice(0, 12).map(x => x.id));
 assert(r.enUzun <= 0.36 && r.enKisa <= 0.36, 'doğru şık boyundan anlaşılıyor');
 const say = (liste, kalip) => liste.filter(t => kalip.test(t)).length;
 const sahne = C.items.map(q => q.scene),

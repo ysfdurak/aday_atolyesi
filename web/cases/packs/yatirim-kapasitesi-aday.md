@@ -40,7 +40,7 @@ Personel sayısında değişiklik planı onaylanmış değildir. Fazla mesai, ta
 
 ## D05 / Karşılaştırma talebi
 
-Komite 12 aylık değerlendirme dosyası istiyor. Vergi, finansman, iskonto ve hurda değeri tabloda bulunmuyor. İkinci bir gerçekleşme senaryosu için%50 kullanım varsayımı görüşülmüş; veriyle doğrulanmamış.
+Komite 12 aylık değerlendirme dosyası istiyor. Vergi, finansman, iskonto ve hurda değeri tabloda bulunmuyor. İkinci bir gerçekleşme senaryosu için %50 kullanım varsayımı görüşülmüş; veriyle doğrulanmamış.
 
 ## D06 / Son altı ay işlem hacmi
 

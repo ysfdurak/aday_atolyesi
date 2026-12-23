@@ -22,7 +22,7 @@
     ],
     "S04": [
       "Her değişiklik için on dakikalık onay saati koyar, gecikmeyi her gün izlerim.",
-      "Neye kendisi karar verir, hangi durumda beni arar, bunu baştan konuşuruz.",
+      "Hangi kararı kendisi verir, ne zaman beni arar, baştan konuşuruz.",
       "Günlük süre hedefi verir, önemli kararları bana getirmesini söylerim.",
       "En çok sorduğu kararları örnekle anlatır, haftada bir bakarım."
     ],
@@ -109,7 +109,7 @@
     "S22": [
       "Bu kadar iş çıkaran biri için sözlü bir hatırlatma yeter.",
       "Toplantıda adını vererek anlatırım ki herkes ders alsın.",
-      "İşi kontrole sokar, baş başa konuşurum. Kural herkese aynı.",
+      "İşi kontrole sokar, baş başa konuşurum. Kural herkes için bir.",
       "Kontrol adımını ekibe hatırlatır, ona neden atladığını ayrıca sorarım."
     ],
     "S23": [
@@ -155,7 +155,7 @@
       "Yeni ürünü başkasına verir, onu bildiği üründe tutarım."
     ],
     "S30": [
-      "Deneyimlinin bir işini ertelerim, rapor onda kalır.",
+      "Deneyimlinin işini ertelerim, rapor onda kalır.",
       "İlk bölümü ikisi de yapsın, iyi giden devam etsin.",
       "Vakti olana tamamını verir, teslimde kontrol ederim.",
       "Vakti olana veririm, ortada bir kez bakarım, takılırsa kime soracağını da söylerim."
@@ -206,7 +206,7 @@
       "Dikkati için teşekkür eder, adedi başka gün konuşurum.",
       "Övgüyü hedefini tuttuğu bir güne saklarım, karışmasın.",
       "Bu olaydan sonra adedi değerlendirmeden çıkarmayı öneririm.",
-      "Yakaladığı hatanın kaç işi kurtardığını söylerim."
+      "Yakaladığı hatanın ne kadar iş kurtardığını söylerim."
     ],
     "S39": [
       "Yarısını onun, yarısını öbürünün yöntemiyle yaparız.",
@@ -230,7 +230,7 @@
       "Durdurur, servis gelene kadar beklerim.",
       "Eskilerden biri baksın, bir tur daha çalışsın.",
       "Uyarıyı yazarım, teslimattan sonra baktırırız.",
-      "Durdurur, servisi çağırır, işi başka makineye alırım."
+      "Durdurur, servisi arar, işi öbür makineye alırım."
     ],
     "S43": [
       "İki hafta beklerim, eksik veriyle karar vermem.",
@@ -269,8 +269,8 @@
       "Herkese eşit iş düşsün diye sırayla döndürürüm."
     ],
     "S49": [
-      "İşin ortasına bir kontrol koyarım.",
-      "Her iş için saat başı durum yazılsın.",
+      "Yarısına gelince bir kez bakarım.",
+      "Her iş için saatte bir durum yazılsın.",
       "On dakikada bir nereye geldin diye sorarım.",
       "İşi eskilere verir, bitince haber vermelerini isterim."
     ],
@@ -336,7 +336,7 @@
     ],
     "S60": [
       "Kendi notuma göre işleri dağıtır, takibe başlarım.",
-      "Bitmeden kim, neyi, ne zaman diye okur, yazarım.",
+      "Bitmeden kim, neyi, hangi gün diye okur, yazarım.",
       "Sonunda kararları sözlü tekrar eder, onay alırım.",
       "Konuşma dökümünü olduğu gibi herkese gönderirim."
     ],
@@ -432,7 +432,7 @@
     ],
     "S76": [
       "Gecikme çözüldü, önüme bakarım.",
-      "Neyi gözden kaçırdım, yazar, kontrol koyarım.",
+      "Neyi gözden kaçırdım, bakar, kontrol koyarım.",
       "Neden geciktiğini not eder, benzer işi erken takip ederim.",
       "Kendime daha dikkatli ol diye hatırlatma kurarım."
     ],
@@ -440,7 +440,7 @@
       "Geçen seferki gibi hazırlar, teslimde böyle varsaydım diye yazarım.",
       "İkisini de hazırlarım, tamam dedi sonuçta.",
       "Yazılı ve ayrıntılı bir tanım gelene kadar beklerim.",
-      "\"Hangisine tamam dedin?\" diye yazarım, ortak kısma başlarım."
+      "\"Hangisine tamam dedin?\" diye sorar, ortak kısma başlarım."
     ],
     "R02": [
       "Geciken ve zamanında gelen birkaç teslimi karşılaştırırım.",
@@ -475,7 +475,7 @@
     "R08": [
       "Tam bitince tek seferde söylerim, akşamı beklerim.",
       "Dosyayı paylaşırım, eksik yerler zaten görünür.",
-      "Neyin hazır olduğunu, neyin sabaha kaldığını yazarım.",
+      "Neyin hazır, neyin sabaha kadar biteceğini yazarım.",
       "Gecikeceğimi yazarım, ne zaman biteceğini sonra söylerim."
     ],
     "R10": [
@@ -541,7 +541,7 @@
     "R20": [
       "Yeni şablonla birkaç rapor daha yapıp hataları yazmak.",
       "15 dakikayı yıllık rapor sayısıyla çarpmak.",
-      "Aynı kapsamda iki raporun süresi ve hatası.",
+      "İki şablonla, benzer raporda süre ve hata sayısı.",
       "Şablonu kullanana kaç puan verdiğini sormak."
     ],
     "R21": [
@@ -589,7 +589,7 @@
     "R28": [
       "Birim yüzde 10 ucuzlamış, hacme de bakmak lazım.",
       "Adet yüzde 20 artmış, maliyet de aynı oranda artmıştır.",
-      "Fazla adet 4.000 TL artırmış, ucuz birim 2.400 TL azaltmış, aradaki 1.600 TL.",
+      "Çok adet 4.000 TL artırmış, ucuz birim 2.400 azaltmış, net 1.600 TL.",
       "Toplam arttığına göre birim fiyat neden artmış, sorarım."
     ],
     "R29": [
@@ -613,24 +613,24 @@
     "R32": [
       "96 diye not düşer, bakılsın diye iletirim.",
       "Doğrusu 96, belgeyi de öyle düzeltirim.",
-      "Bir daha sayarım, yine 96'ysa yetkiliyi ararım.",
+      "Bir daha sayarım, sayı yine tutmazsa yetkiliyi ararım.",
       "Sürücü beklemesin, 100 diye onaylar, farka sonra bakarım."
     ],
     "R33": [
       "İkinci vardiya yüzde 20 daha verimli.",
       "İlk vardiya daha çok iş çıkarmış, o daha verimli.",
       "Çalışılan saatleri ve iş türlerini de toplarım.",
-      "Kişi başı 100'e 120. Saatleri bilmeden fazlası söylenmez."
+      "Kişi başı 100'e 120. Saatler yok, daha fazlası söylenmez."
     ],
     "R34": [
-      "Kazancı da artacak yükü de yazar, karar verene götürürüm.",
+      "Kazancı da ek yükü de yazar, karar verene götürürüm.",
       "Önce kazancı anlatırım, ek yük uygulamada konuşulur.",
       "İki birimden de görüş alır, önerinin arkasına eklerim.",
       "Teknik bir engel var mı, bakar, yoksa başlayın diye yazarım."
     ],
     "R35": [
       "Hesap doğru mu, bir daha bakar, kapatırım.",
-      "Birine gerçek bir iş verir, nerede şaşırıyor bakarım.",
+      "Birine gerçek bir iş verir, en çok nerede şaşırıyor bakarım.",
       "Daha ayrıntılı bir kılavuz yazar, okumalarını isterim.",
       "Anlamadıkları alanları işaretleyip göndersinler."
     ],
@@ -650,7 +650,7 @@
       "Eksik senaryoları risk listesine yazar, geliştiriciye yollarım.",
       "Normal akışı veririm, ne eksik kalmış, kullananlara sorarım.",
       "Normal akış açılıyor mu, bakar, tamam derim.",
-      "Yetki yoksa, veri eksikse ne olacak, onu da yazarım."
+      "Yetki yoksa, veri eksikse ne çıkar, onu da yazarım."
     ],
     "T003": [
       "Eşi olmayan kod gelirse ne olacak, onu da yazarım.",
@@ -708,9 +708,9 @@
     ],
     "T012": [
       "Eski kayıtları yeni eşiğe çevirir, eskisini silerim.",
-      "Aynı kayıtları iki eşikle de sayarım.",
+      "Geçen dönemi de yeni eşikle bir daha sayarım.",
       "Raporun altına eşik değişti diye not düşerim.",
-      "Oran ne kadar düşmüş, bakar, kazanç yazarım."
+      "Oran düştüğüne göre kazanç yazarım."
     ],
     "T013": [
       "İyi sonuç çıktı, herkese geçiririm.",
@@ -756,7 +756,7 @@
     ],
     "T020": [
       "Neye geç kaldık, kendi defterime yazarım.",
-      "Ne işe yaradı, yazar, yeni plana koyarım.",
+      "Ne işe yaradı, çıkarır, yeni plana koyarım.",
       "Hangi kalemde kaç gün gecikmişiz, toplarım.",
       "Bütçe tutmuş mu, bakar, işi kapatırım."
     ],
@@ -797,14 +797,14 @@
       "Bir kişinin adını yazar, eşiğini koyarım."
     ],
     "T027": [
-      "Onayı başka birinin vereceği bir yol bulurum.",
+      "Onayı ondan alır, başka birine veririm.",
       "Kim hazırlıyor, kim onaylıyor, akışta gösteririm.",
       "Yıllardır yapıyor, kendi kontrolü yeter.",
       "İkinci imzayı da ona veririm, iş hızlansın."
     ],
     "T028": [
       "Bir sorun çıksın, o zaman takibe başlarım.",
-      "Neye bakacağım, tutmazsa ne olacak, yazarım.",
+      "Neye bakacağım, hedef tutmazsa ne olacak, yazarım.",
       "Sözleşmede kim neyi üstlenmiş, çıkarırım.",
       "Neyi üstlenmişler, bakarım, risk artık onların."
     ],
@@ -859,7 +859,7 @@
     "T037": [
       "Geçen sefer nasıl açılmış, bakar, yeniden başlatırım.",
       "Elle yaparız, kaydına bakılmaz.",
-      "Durunca kim ne yapacak, yazar, denerim.",
+      "Durunca kim ne yapacak, çıkarır, denerim.",
       "Durunca hangi iş, nerede kalıyor, çıkarırım."
     ],
     "T038": [
@@ -869,7 +869,7 @@
       "İşi yapacak olanlara giderim: sizde şu değişiyor, olur mu?"
     ],
     "T039": [
-      "İki seçenek yazar, yetkiliye sorarım.",
+      "İki seçenek çıkarır, yetkiliye sorarım.",
       "İki tarafın istediğini ve bugünkü sayıları tabloya koyarım.",
       "Hangi bölüm daha güçlüyse onun dediği olur.",
       "İkisini de yaparız derim."
@@ -883,7 +883,7 @@
     "T041": [
       "Anlaşsınlar diye beklerim, acelesi yok.",
       "Kaç kişi tamam demiş, sayar, çoğunluğa göre yazarım.",
-      "Karar kimin, seçenekler ne, yazıp ona götürürüm.",
+      "Karar kimin, seçenekler ne, bakar, ona götürürüm.",
       "Kim neden ayrı düşünüyor, özetlerim."
     ],
     "T042": [
@@ -941,7 +941,7 @@
       "Sayı artınca müşteri gerçekten memnun mu, bakarım."
     ],
     "T051": [
-      "Bu hâliyle 5.000 TL zarar, ya fiyat ya hizmet değişmeli derim.",
+      "Bu hâliyle 5.000 TL zarar, daha yüksek fiyat ya da az hizmet gerekir.",
       "20.000 TL'lik ek hizmet ne zaman gerekiyor, sorarım.",
       "100.000 TL'lik iş başka nerede var, bakar, kaçırmam.",
       "85.000 TL maliyet, 15.000 TL kalır, ek hizmeti ayrı konuşuruz."
@@ -965,7 +965,7 @@
       "Bu müşteri gelirse kim bekler, hesaplarım."
     ],
     "T055": [
-      "Sözleşmede olmayan işleri de ay ay yazarım.",
+      "Sözleşmede olmayan ek işleri ay ay yazarım.",
       "Sözleşmede ne söz vermişiz, ekibe anlatırım.",
       "Satış bitti, yenilemede bakarız.",
       "Müşteri küsmesin, ek işleri kayda geçirmeden yaparız."
@@ -989,7 +989,7 @@
       "Toplam artmış, gelir nereden kaçıyormuş, ona bakarım."
     ],
     "P004": [
-      "Aynı on kaydı iki panoda açar, saatleri karşılaştırırım.",
+      "Aynı on kaydı iki panoda açar, saatlerine bakarım.",
       "İki panonun filtresine ve güncelleme tarihine bakarım.",
       "Hangisi yeni yüklendiyse o doğrudur.",
       "Birini kapatırım, kafa karışmaz."
@@ -1057,7 +1057,7 @@
     "P015": [
       "Tekrarları siler, kalanı geçen dönemle kıyaslarım.",
       "100 işlemde kaç şikâyet var, kaçı aynı kişiden, adet tek başına bir şey demez.",
-      "İşlem ve şikâyet nasıl sayılıyor, sorarım.",
+      "İşlem ve şikâyetin nasıl sayıldığını sorarım.",
       "Hizmet kötüleşmiş, hangi şubede kötüleşmiş, ona bakarım."
     ],
     "P016": [

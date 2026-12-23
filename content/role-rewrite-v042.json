@@ -47,7 +47,7 @@
       "scene": "Müşteri bugün teslimat istiyor. Tamamı yarın çıkabiliyor. 40 kalemden 6'sı yarın sabahki montaj için şart, müşteri bunu yazmış. Bu 6 kalem bugün yetişiyor. Müşteriye ne dersin?",
       "options": {
         "3": {
-          "text": "6 kalemi bugün, kalanı yarın gönderirim, saatlerini yazarım.",
+          "text": "6 kalem bugün, kalanı yarın çıkar, saatlerini yazarım.",
           "why": "İhtiyacı karşılar, verilen söz de tutulur."
         },
         "2": {
@@ -110,7 +110,7 @@
       "scene": "Proje paydaşı her gün ayrıntılı tablo istiyor. Hazırlaması bir saat. Sordun: yalnız geciken işleri görüp ilgili ekibi arıyormuş. Bundan sonra ona ne yollarsın?",
       "options": {
         "3": {
-          "text": "Her sabah yalnız geciken işlerin listesini yollarım.",
+          "text": "Her gün geciken işlerin kısa listesini yollarım.",
           "why": "Kullanılan bilgiyi verir, kalan zamanı kurtarır."
         },
         "2": {
@@ -299,7 +299,7 @@
       "scene": "İki bölüm öneriyi onayladı. İşi yapacak üçüncü bölüm \"Günde bir saat ek iş çıkar, adamımız yok\" dedi. Nasıl ilerlersin?",
       "options": {
         "3": {
-          "text": "Bir saati kim karşılayacak, üç bölüme birden sorarım.",
+          "text": "Ek bir saati kim karşılayacak, üç bölüme sorarım.",
           "why": "Eksik kalan yükü karara sokar."
         },
         "2": {
@@ -349,7 +349,7 @@
           "why": "İş açılır ama sonraki kişi yine takılır."
         },
         "1": {
-          "text": "Dosyayı yeniden yollarım, belki eski sürümü gitmiştir.",
+          "text": "Dosyayı yeniden yollarım, eski sürümü gitmiştir.",
           "why": "Eksik olan dosya değil, birim."
         },
         "0": {
@@ -425,7 +425,7 @@
       "scene": "Stok uzmanısın. 14.00-15.00 arası transferlerde fark çıkıyor. Baktın: sayım düzeltmesi, transfer kaydı düşmeden giriliyor. Bunu nasıl bitirirsin?",
       "options": {
         "3": {
-          "text": "Transferler bitmeden düzeltme girilmesin diye kural koyarım.",
+          "text": "Transfer bitene kadar düzeltme girilmesin diye kural koyarım.",
           "why": "Farkı doğuran sırayı değiştirir."
         },
         "2": {
@@ -546,14 +546,14 @@
     "S19": {
       "options": {
         "3": {
-          "text": "Bir işi onlarla baştan sona yapar, ikinci girişi yerinde görürüm."
+          "text": "Bir işi onlarla sonuna kadar yapar, ikinci girişi yerinde görürüm."
         }
       }
     },
     "S30": {
       "options": {
         "3": {
-          "text": "Vakti olana veririm, yarısında bir kez birlikte bakarız."
+          "text": "Vakti olana veririm, yarısında bir gün birlikte bakarız."
         },
         "1": {
           "text": "İlk bölümü ikisi de yapsın, hangisi daha iyi yazdıysa o devam etsin."
@@ -570,7 +570,7 @@
     "T041": {
       "options": {
         "2": {
-          "text": "Kim neden ayrı düşünüyor, yazar, herkese dağıtırım."
+          "text": "Kimin neden ayrı düşündüğünü yazar, dağıtırım."
         }
       }
     },
@@ -687,7 +687,7 @@
     "S57": {
       "options": {
         "3": {
-          "text": "Kendi cümleleriyle anlattırır, bir istisnayı da ona sorarım."
+          "text": "Kendi cümleleriyle anlattırır, bir de istisna sorarım."
         },
         "1": {
           "text": "Talimatı e-postayla da atarım, lazım olunca bakar."

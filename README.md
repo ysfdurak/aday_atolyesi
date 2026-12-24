@@ -15,7 +15,7 @@ Aday Atölyesi, başvuru hazırlığını **hedef → pratik → vaka → geri b
 | İK incelemesi | Atanmış teslimi ekranda açar, her ölçüt için 0–3 seviye seçer ve çıktı bazında dayanaklı görüş yazar. Her ölçütte zayıf/yeterli/güçlü cevap örnekleri (uzman incelemesi bekleyen taslak) görünür. Kalibrasyon ekranında iki değerlendirici aynı sentetik teslimi puanlar, farkın hangi ölçütten geldiğini görür. Yönetici kör değerlendirmeyi açabilir, bekleyen teslimleri toplu atar. |
 
 
-**Projeyi anlatırken:** Mülakatta sorulabilecek 10 soru, kısa cevaplar ve verilen kararlar (sorun → karar → bedel): [docs/MULAKAT.md](docs/MULAKAT.md).
+**Projeyi anlatırken:** Mülakatta sorulabilecek 10 soru, kısa cevaplar ve verilen kararlar (sorun → karar → bedel): [docs/MULAKAT.md](docs/MULAKAT.md). İçeride nasıl çalıştığı ve kod turu: [docs/PROJE.md](docs/PROJE.md).
 
 ## Canlı demo
 
@@ -77,7 +77,7 @@ npm run build
 - **Try it:** https://aday.ysfdurak.com/?lang=en — sign in by picking a role (candidate, HR reviewer or pilot admin), no password. The app is written for candidates in Turkey, so the interface and content stay in Turkish; `?lang=en` opens a guide that explains every screen, shows English labels under menus and headings, and opens the **Koru Distribution** case fully in English.
 - **Workshops:** preparation plan for 20 roles, Role Workshop (187 scenarios in 24 competencies), Zihin Parkuru (numerical, verbal and spatial practice with an error notebook), work-style preferences, 20 fictional company cases with Word/Excel files, and interview preparation.
 - **HR review:** each criterion gets a 0–3 level and an evidence note per output; blind review, waiting time and bulk assignment. Levels are never combined into a single score.
-- **Live demo note:** it is a public showcase; reviewer and admin accounts are shared, so do not upload files with real personal data. All records and files are deleted every night.
+- **Live demo note:** it is a public showcase; every visitor gets a separate workspace and only the ready-made sample file can be submitted. All records and files are deleted every night.
 - **Stack:** JavaScript, Cloudflare Workers, D1 (SQLite) and R2. Run locally with `npm run demo` (Node.js 22.13+) and open http://127.0.0.1:5173. No AI calls.
 
 ## Kapsam ve sınırlar

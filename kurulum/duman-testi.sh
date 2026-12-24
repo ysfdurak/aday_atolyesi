@@ -29,7 +29,10 @@ temizle
 # 1) Ters vekil sırrı olmadan açılmaz
 calistir -e PILOT_OWNER_EMAIL=yonetici@kurum.test
 sleep 3
-if [ "$(docker inspect -f '{{.State.Running}}' "$AD")" = true ] || ! docker logs "$AD" 2>&1 | grep -q AUTH_PROXY_SECRET; then
+# Çıktı önce değişkene alınır: "docker logs | grep -q" içinde grep ilk eşleşmede çıkar, docker yazamayıp hata verir ve
+# pipefail doğru sonucu yanlış sayar (24 Aralık 2026).
+KAYIT=$(docker logs "$AD" 2>&1 || true)
+if [ "$(docker inspect -f '{{.State.Running}}' "$AD")" = true ] || ! grep -q AUTH_PROXY_SECRET <<<"$KAYIT"; then
   docker logs "$AD"; echo "Sırsız başladı ya da hata iletisi yok"; exit 1
 fi
 temizle

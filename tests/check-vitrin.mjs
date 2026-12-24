@@ -278,7 +278,7 @@ assert.equal(
 assert.equal((await call(bAdmin, 'review', { id: aSubmission, items: [] })).status, 403);
 assert.equal((await call(bAdmin, 'reviewdraft', null, '&id=' + aSubmission)).status, 403);
 assert.equal((await call(bAdmin, 'file-workspace', null, '&id=' + aSubmission)).status, 403);
-const bMembers = (await call(bAdmin, 'members')).body.map(m => m.id);
+const bMembers = (await call(bAdmin, 'members')).body.people.map(m => m.id);
 assert(
   bMembers.every(id => id.endsWith(B.scope)),
   'üye listesi yalnız kendi alanı'

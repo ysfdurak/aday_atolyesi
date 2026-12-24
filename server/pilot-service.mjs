@@ -263,6 +263,20 @@ const maskedName = name => 'teslim.' + String(name).toLowerCase().split('.').at(
 const ownerEmail = (env, email) =>
   !!env.PILOT_OWNER_EMAIL?.trim() &&
   String(email).trim().toLowerCase() === env.PILOT_OWNER_EMAIL.trim().toLowerCase();
+const PAGE = 200,
+  TARGET_DAYS = 3; // web/review-ui.js ile aynı (tests/check-kuyruk-buyuk.mjs denetler)
+/** Liste isteğinin arama metni ve başlangıcı. q Türkçe küçük harf; ascii, SQLite lower() gibi I → i. */
+const paging = url => {
+  const q = String(url.searchParams.get('q') || '')
+    .trim()
+    .toLocaleLowerCase('tr-TR')
+    .slice(0, 80);
+  return {
+    q,
+    ascii: q.replaceAll('ı', 'i'),
+    offset: Math.min(1e6, Math.max(0, Math.floor(Number(url.searchParams.get('offset')) || 0))),
+  };
+};
 export async function handlePilot(request, env) {
   try {
     const url = new URL(request.url),
@@ -283,12 +297,7 @@ export async function handlePilot(request, env) {
       .prepare(
         'INSERT INTO pilot_members (id,email,role,created) VALUES (?,?,?,?) ON CONFLICT(id) DO NOTHING'
       )
-      .bind(
-        uid,
-        email,
-        ownerEmail(env, email) ? 'admin' : 'candidate',
-        now
-      )
+      .bind(uid, email, ownerEmail(env, email) ? 'admin' : 'candidate', now)
       .run();
     // Kurulum ayarındaki yönetici her girişte denetlenir (ADY-03, 24 Aralık 2026): yönetici ayrılınca BT ayarı değiştirir ve daha
     // önce aday olarak girmiş yeni kişi yönetici olur. Eskiden yalnız ilk girişte bakılıyordu; tek çözüm veritabanına elle yazmaktı.
@@ -663,16 +672,31 @@ export async function handlePilot(request, env) {
     }
     if (op === 'members' && method === 'GET') {
       if (!admin) fail('Yetkin yok.', 403);
-      return reply(
-        (
-          await db
-            .prepare(
-              "SELECT id,email,role FROM pilot_members WHERE id LIKE '%' || ? ORDER BY created DESC LIMIT 200"
-            )
-            .bind(scope)
-            .all()
-        ).results
-      );
+      // Atama kutusunun kişileri (değerlendirici, yönetici) ayrı ve sınırsız gelir. Tek listede son 200 kişi dönerken
+      // 200 aday kaydolunca ilk kaydolan İK kişileri düşüyor, teslim kimseye atanamıyordu (denetim ADY-01).
+      const reviewers = (
+        await db
+          .prepare(
+            "SELECT m.id,m.email,m.role,(SELECT COUNT(*) FROM pilot_submissions s LEFT JOIN pilot_reviews r ON r.submission_id=s.id WHERE s.reviewer_id=m.id AND r.id IS NULL) AS pending FROM pilot_members m WHERE m.id LIKE '%' || ? AND m.role IN ('reviewer','admin') ORDER BY m.email"
+          )
+          .bind(scope)
+          .all()
+      ).results;
+      const { ascii: q, offset } = paging(url),
+        where = "id LIKE '%' || ?1 AND (?2='' OR instr(lower(email),?2)>0)";
+      const people = (
+        await db
+          .prepare(
+            `SELECT id,email,role FROM pilot_members WHERE ${where} ORDER BY role='candidate',created DESC,id LIMIT 50 OFFSET ?3`
+          )
+          .bind(scope, q, offset)
+          .all()
+      ).results;
+      const { n } = await db
+        .prepare(`SELECT COUNT(*) AS n FROM pilot_members WHERE ${where}`)
+        .bind(scope, q)
+        .first();
+      return reply({ reviewers, people, total: n });
     }
     if (op === 'role' && method === 'POST') {
       if (!admin) fail('Yetkin yok.', 403);
@@ -730,28 +754,52 @@ export async function handlePilot(request, env) {
       });
     }
     if (op === 'submissions' && method === 'GET') {
+      // Kuyruk (liste=1): bekleyenler önce ve en eskisi başta; liste kesilirse toplam da söylenir. Yeniden eskiye
+      // kesilen 200 satırda en uzun bekleyen aday kuyruktan düşüyordu (denetim ADY-02).
+      const paged = canReview && url.searchParams.get('liste') === '1',
+        { q, ascii, offset } = paging(url),
+        search = paged && admin ? q : '',
+        cases = search
+          ? catalog.filter(c => c.title.toLocaleLowerCase('tr-TR').includes(search)).map(c => c.id)
+          : [];
+      const visible = `s.user_id LIKE '%' || ? ${admin ? '' : 'AND (s.user_id=? OR (s.reviewer_id=? AND ?=1))'}`,
+        visibleArgs = [scope, ...(admin ? [] : [uid, uid, canReview ? 1 : 0])],
+        found = search
+          ? ` AND (instr(lower(m.email),?)>0 OR instr(lower(s.name),?)>0 OR lower(s.id)=?${cases.length ? ` OR s.case_id IN (${cases.map(() => '?').join(',')})` : ''})`
+          : '',
+        foundArgs = search ? [ascii, ascii, search, ...cases] : [];
       const rows = await db
         .prepare(
-          `SELECT s.rowid AS sequence,s.id,s.user_id,s.case_id,s.version,s.name,s.size,s.created,s.parent_id,s.revision_note,s.reviewer_id,rv.role AS reviewer_role,s.outputs,m.email,r.payload AS feedback,r.created AS reviewed${admin ? ',(SELECT pm.email FROM pilot_assignments a LEFT JOIN pilot_members pm ON pm.id=a.previous_reviewer_id WHERE a.submission_id=s.id AND a.previous_reviewer_id IS NOT NULL ORDER BY a.created DESC,a.rowid DESC LIMIT 1) AS previous_reviewer_email' : ''} FROM pilot_submissions s JOIN pilot_members m ON m.id=s.user_id LEFT JOIN pilot_members rv ON rv.id=s.reviewer_id LEFT JOIN pilot_reviews r ON r.submission_id=s.id WHERE s.user_id LIKE '%' || ? ${admin ? '' : 'AND (s.user_id=? OR (s.reviewer_id=? AND ?=1))'} ORDER BY s.created DESC,s.rowid DESC LIMIT 200`
+          `SELECT s.rowid AS sequence,s.id,s.user_id,s.case_id,s.version,s.name,s.size,s.created,s.parent_id,s.revision_note,s.reviewer_id,rv.role AS reviewer_role,s.outputs,m.email,r.payload AS feedback,r.created AS reviewed${admin ? ',(SELECT pm.email FROM pilot_assignments a LEFT JOIN pilot_members pm ON pm.id=a.previous_reviewer_id WHERE a.submission_id=s.id AND a.previous_reviewer_id IS NOT NULL ORDER BY a.created DESC,a.rowid DESC LIMIT 1) AS previous_reviewer_email' : ''} FROM pilot_submissions s JOIN pilot_members m ON m.id=s.user_id LEFT JOIN pilot_members rv ON rv.id=s.reviewer_id LEFT JOIN pilot_reviews r ON r.submission_id=s.id WHERE ${visible}${found} ORDER BY ${canReview ? 'r.id IS NOT NULL,CASE WHEN r.id IS NULL THEN s.created END,' : ''}s.created DESC,s.rowid DESC LIMIT ${PAGE} OFFSET ${offset}`
         )
-        .bind(scope, ...(admin ? [] : [uid, uid, canReview ? 1 : 0]))
+        .bind(...visibleArgs, ...foundArgs)
         .all();
       const blind = !admin && (await blindReview(db, scope)),
         key = blind ? await loadPseudonymKey(db) : null;
-      return reply(
-        await Promise.all(
-          rows.results.map(async r => {
-            const out = {
-              ...r,
-              outputs: JSON.parse(r.outputs),
-              feedback: r.feedback ? JSON.parse(r.feedback) : null,
-            };
-            if (!blind || r.user_id === uid) return out;
-            const alias = await pseudonym(key, r.user_id);
-            return { ...out, user_id: alias, email: 'Aday ' + alias, name: maskedName(r.name), blind: true };
-          })
-        )
+      const list = await Promise.all(
+        rows.results.map(async r => {
+          const out = {
+            ...r,
+            outputs: JSON.parse(r.outputs),
+            feedback: r.feedback ? JSON.parse(r.feedback) : null,
+          };
+          if (!blind || r.user_id === uid) return out;
+          const alias = await pseudonym(key, r.user_id);
+          return { ...out, user_id: alias, email: 'Aday ' + alias, name: maskedName(r.name), blind: true };
+        })
       );
+      if (!paged) return reply(list);
+      // Sayaçlar yüklenen satırlardan değil veritabanından: 206 bekleyen varken "200 bekliyor" yazmasın.
+      const late = new Date(Date.now() - TARGET_DAYS * 86400000).toISOString(),
+        orphan = "(s.reviewer_id IS NULL OR rv.id IS NULL OR rv.role NOT IN ('reviewer','admin'))",
+        mine = admin ? '1=1' : 's.reviewer_id=?';
+      const counts = await db
+        .prepare(
+          `SELECT COUNT(*) AS total,COALESCE(SUM(r.id IS NULL),0) AS pending,COALESCE(SUM(r.id IS NULL AND ${orphan}),0) AS unassigned,COALESCE(SUM(r.id IS NULL AND s.reviewer_id=?),0) AS mine,COALESCE(SUM(r.id IS NULL AND s.created<=? AND ${mine}),0) AS late FROM pilot_submissions s LEFT JOIN pilot_members rv ON rv.id=s.reviewer_id LEFT JOIN pilot_reviews r ON r.submission_id=s.id WHERE ${visible}`
+        )
+        .bind(uid, late, ...(admin ? [] : [uid]), ...visibleArgs)
+        .first();
+      return reply({ rows: list, counts, more: rows.results.length === PAGE });
     }
     if (op === 'submit' && method === 'POST') {
       const caseId = url.searchParams.get('case'),

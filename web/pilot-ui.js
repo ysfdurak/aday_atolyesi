@@ -2,7 +2,12 @@
   'use strict';
   let me = null,
     rows = [],
-    members = [],
+    members = [], // atama kutusu: bütün değerlendirici ve yöneticiler
+    people = [], // Pilot kullanıcıları listesinin yüklenen kısmı
+    peopleTotal = 0,
+    peopleSearch = '',
+    counts = null, // kuyruk sayaçları sunucudan (aday için yok)
+    loaded = 0,
     busy = false,
     bindTicket = 0;
   let queueSearch = '',
@@ -70,7 +75,15 @@
       pending = rows.filter(r => !r.feedback),
       unassigned = pending.filter(r => root.ReviewUI.needsReviewer(r)),
       mine = pending.filter(r => r.reviewer_id === me.user.id),
-      late = (admin ? pending : mine).filter(r => root.ReviewUI.ageDays(r) >= root.ReviewUI.TARGET_DAYS);
+      late = (admin ? pending : mine).filter(r => root.ReviewUI.ageDays(r) >= root.ReviewUI.TARGET_DAYS),
+      say = counts || {
+        total: rows.length,
+        pending: pending.length,
+        mine: mine.length,
+        late: late.length,
+        unassigned: unassigned.length,
+      },
+      missing = say.total - rows.length;
     const vitrinNote = me.vitrin
       ? `<div class="static-banner vitrin-note" role="note"><b>Canlı demo · ${e({ candidate: 'Aday', reviewer: 'İK değerlendiricisi', admin: 'Pilot yöneticisi' }[me.user.role] || '')} olarak girişlisin.</b> Bu alan sana özel: üç rol de bu tarayıcıya ait; başka ziyaretçiler kayıtlarını görmez. Teslim için hazır kurgusal örnek dosyalar kullanılır, kendi dosyan yüklenmez. Bütün kayıtlar her gece 03.00'te (TSİ) silinir. <a href="/signin-with-chatgpt" target="_top">Rolü değiştir</a></div>`
       : '';
@@ -83,7 +96,7 @@
       )}</select></label><div id="pilot-outputs"></div><label class="field">Teslim biçimi<select name="parent" id="pilot-parent"><option value="">Yeni çalışma</option></select></label><label class="field">Revizyonda neleri değiştirdin?<textarea name="note" maxlength="2000" rows="3"></textarea></label>${me.vitrin ? `<div class="note vitrin-file" role="note"><b>Teslim dosyası: hazır kurgusal örnek.</b> Canlı demoda kendi dosyanı yükleyemezsin; seçtiğin vakanın örnek cevabı gönderilir. <a href="#" id="pilot-sample-link" download>Örnek dosyayı indir</a><label class="field local-check">Kendi dosyanı yalnız bu tarayıcıda kontrol et (hiçbir yere gönderilmez) · PDF / DOCX / XLSX<input type="file" id="pilot-local-check" accept=".pdf,.docx,.xlsx"></label><div id="pilot-local-result" aria-live="polite"></div></div>` : `<label class="field">Tek yanıt dosyası · PDF / DOCX / XLSX · En fazla 10 MB<input name="file" type="file" accept=".pdf,.docx,.xlsx" required></label>`}<label class="check"><input name="confirmed" type="checkbox" required> Beklenen tüm çıktıları dosyamda aynı numaralarla yanıtladım.</label><p class="muted">Dosya biçimi ve boyutu kontrol edilir. Numaralı yanıtların içeriği insan tarafından incelenir. Şifresiz, makrosuz dosya kullan. Dosyanı sen, yönetici ve atanmış değerlendirici görebilir.</p><button class="primary">Dosyamı teslim et</button></form></section>
 ${canReview ? '</details>' : ''}${
       canReview
-        ? `<section class="card queue-summary" style="margin-top:20px"><div class="stats"><div><strong>${admin ? pending.length : mine.length}</strong><span>${admin ? 'geri bildirim bekleyen teslim' : 'sana atanmış, bekleyen teslim'}</span></div><div><strong class="${late.length ? 'late-text' : ''}">${late.length}</strong><span>${root.ReviewUI.TARGET_DAYS} günlük hedefi aşan</span></div>${admin ? `<div><strong>${unassigned.length}</strong><span>atanmamış teslim</span></div>` : ''}</div>${
+        ? `<section class="card queue-summary" style="margin-top:20px"><div class="stats"><div><strong>${admin ? say.pending : say.mine}</strong><span>${admin ? 'geri bildirim bekleyen teslim' : 'sana atanmış, bekleyen teslim'}</span></div><div><strong class="${say.late ? 'late-text' : ''}">${say.late}</strong><span>${root.ReviewUI.TARGET_DAYS} günlük hedefi aşan</span></div>${admin ? `<div><strong>${say.unassigned}</strong><span>atanmamış teslim</span></div>` : ''}</div>${
             me.blindReview && !admin
               ? '<p class="muted">Kör değerlendirme açık: değerlendiriciler aday e-postasını ve dosya adını görmez.</p>'
               : ''
@@ -103,6 +116,10 @@ ${canReview ? '</details>' : ''}${
           }</section>`
         : ''
     }<section class="card" style="margin-top:20px"><div class="sectionhead"><h2>${canReview ? 'Teslimler ve incelemeler' : 'Teslimlerim'}</h2><button id="pilot-refresh">Teslimleri yenile</button></div><label class="field">Teslimlerde ara<input id="pilot-search" type="search" placeholder="Vaka, dosya veya kişi"></label><label class="field">Görüş durumu<select id="pilot-status-filter"><option value="all">Tümü</option><option value="pending">Geri bildirim bekleyen</option><option value="reviewed">Geri bildirim verilen</option></select></label><p id="pilot-list-count" role="status"></p>${
+      missing > 0
+        ? `<div class="actions" id="pilot-more-box"><button type="button" id="pilot-more">Sonraki ${Math.min(200, missing)} teslimi yükle</button>${admin ? '<button type="button" id="pilot-search-all">Aranan metni bütün teslimlerde ara</button>' : ''}</div>`
+        : ''
+    }${
       rows.length
         ? list
             .map(
@@ -125,15 +142,18 @@ ${canReview ? '</details>' : ''}${
         : '<p>Henüz teslim yok.</p>'
     }</section>${
       admin
-        ? `<section class="card" style="margin-top:20px"><h2>Pilot kullanıcıları</h2><p>Burada yalnız uygulamaya giriş yapmış kişiler görünür. Rol atamak, sitenin erişim iznini değiştirmez. Yönetici bütün teslimleri ve kullanıcıları görür; izin ya da ayrılık için ikinci bir yönetici ata.</p>${
-            members
+        ? `<section class="card" style="margin-top:20px"><h2>Pilot kullanıcıları</h2><p>Burada yalnız uygulamaya giriş yapmış kişiler görünür. Rol atamak, sitenin erişim iznini değiştirmez. Yönetici bütün teslimleri ve kullanıcıları görür; izin ya da ayrılık için ikinci bir yönetici ata.</p>${`<form id="pilot-people-search" class="inline-form"><label class="field">Kullanıcı ara<input type="search" name="q" value="${e(peopleSearch)}" placeholder="E-postanın bir parçası"></label><button>Ara</button></form><p role="status" id="pilot-people-count">${people.length} / ${peopleTotal} kullanıcı gösteriliyor. Değerlendirici ve yöneticiler başta.</p>`}${
+            people
               .filter(m => m.id !== me.user.id)
               .map(
                 m =>
                   `<form data-role="${e(m.id)}"><span>${e(m.email)}</span><label class="field">Rol<select name="role"><option value="candidate" ${m.role === 'candidate' ? 'selected' : ''}>Aday</option><option value="reviewer" ${m.role === 'reviewer' ? 'selected' : ''}>Değerlendirici</option><option value="admin" ${m.role === 'admin' ? 'selected' : ''}>Yönetici</option></select></label><button>Rolü kaydet</button></form>`
               )
-              .join('') || '<p>Diğer pilot kullanıcıları henüz giriş yapmadı.</p>'
-          }</section>`
+              .join('') ||
+            (peopleSearch
+              ? '<p>Aramana uyan kullanıcı yok.</p>'
+              : '<p>Diğer pilot kullanıcıları henüz giriş yapmadı.</p>')
+          }${people.length < peopleTotal ? '<button type="button" id="pilot-people-more">Daha fazla kullanıcı göster</button>' : ''}</section>`
         : ''
     }`;
     const target = location.hash.split('/')[1];
@@ -275,14 +295,32 @@ ${canReview ? '</details>' : ''}${
   async function refresh() {
     const target = document.getElementById('pilot-content');
     await root.PilotProgress?.refresh(true);
-    const loaded = await Promise.all([
-      api('submissions'),
-      me.user.role === 'admin' ? api('members') : Promise.resolve([]),
-    ]);
+    const canReview = ['reviewer', 'admin'].includes(me.user.role),
+      [queue, people_] = await Promise.all([
+        api(canReview ? 'submissions&liste=1' : 'submissions'),
+        me.user.role === 'admin' ? api('members&q=' + encodeURIComponent(peopleSearch)) : null,
+      ]);
     if (!target?.isConnected || target !== document.getElementById('pilot-content')) return;
-    [rows, members] = loaded;
+    // Bu istek sürerken rol değiştiyse sunucu eski biçimi (dizi) döndürür
+    rows = Array.isArray(queue) ? queue : queue.rows;
+    counts = Array.isArray(queue) ? null : queue.counts;
+    loaded = rows.length;
+    members = people_?.reviewers || [];
+    people = people_?.people || [];
+    peopleTotal = people_?.total || 0;
     draw();
   }
+  /** Yüklenmiş listeye ekler; aynı teslim iki kez görünmez. */
+  function addRows(more) {
+    const have = new Set(rows.map(r => r.id));
+    rows = rows.concat(more.filter(r => !have.has(r.id)));
+  }
+  /** Liste yeniden çizilince açık formdaki yazı kaybolur; önce sorulur. */
+  const mayRedraw = () =>
+    !document.querySelector('#pilot-content .review-details[open]') ||
+    confirm(
+      'Açık bir değerlendirme formun var. Kaydetmediğin metin varsa önce taslağını kaydet. Devam edilsin mi?'
+    );
   function wire() {
     document.querySelectorAll('[data-preview]').forEach(
       b =>
@@ -319,9 +357,7 @@ ${canReview ? '</details>' : ''}${
             pool = reviewers.filter(m => m.role === 'reviewer').length
               ? reviewers.filter(m => m.role === 'reviewer')
               : reviewers,
-            load = Object.fromEntries(
-              pool.map(m => [m.id, rows.filter(r => !r.feedback && r.reviewer_id === m.id).length])
-            ),
+            load = Object.fromEntries(pool.map(m => [m.id, m.pending])),
             targets = root.ReviewUI.sortQueue(rows.filter(r => root.ReviewUI.needsReviewer(r)));
           if (!pool.length) throw Error('Önce bir kullanıcıya değerlendirici rolü ver.');
           let skipped = 0;
@@ -356,6 +392,53 @@ ${canReview ? '</details>' : ''}${
         await refresh();
         message('Teslimler ve geri bildirimler güncellendi.');
       });
+    const on = (id, fn) => {
+      const b = document.getElementById(id);
+      if (b) b.onclick = () => mayRedraw() && job(fn);
+    };
+    on('pilot-more', async () => {
+      const r = await api('submissions&liste=1&offset=' + loaded);
+      loaded += r.rows.length;
+      counts = r.counts;
+      addRows(r.rows);
+      draw();
+    });
+    on('pilot-search-all', async () => {
+      const q = document.getElementById('pilot-search').value.trim();
+      if (!q) throw Error('Önce “Teslimlerde ara” alanına vaka, dosya ya da kişi yaz.');
+      const r = await api('submissions&liste=1&q=' + encodeURIComponent(q));
+      addRows(r.rows);
+      draw();
+      message(
+        r.rows.length
+          ? r.rows.length +
+              ' teslim bulundu.' +
+              (r.more ? ' Aramayı daralt; yalnız ilk 200 sonuç geldi.' : '')
+          : 'Bütün teslimlerde arandı; uyan yok.'
+      );
+    });
+    on('pilot-people-more', async () => {
+      const r = await api('members&q=' + encodeURIComponent(peopleSearch) + '&offset=' + people.length),
+        have = new Set(people.map(m => m.id));
+      people = people.concat(r.people.filter(m => !have.has(m.id)));
+      peopleTotal = r.total;
+      draw();
+    });
+    const peopleForm = document.getElementById('pilot-people-search');
+    if (peopleForm)
+      peopleForm.onsubmit = ev => {
+        ev.preventDefault();
+        if (!mayRedraw()) return;
+        const q = new FormData(peopleForm).get('q').trim();
+        job(async () => {
+          const r = await api('members&q=' + encodeURIComponent(q));
+          peopleSearch = q;
+          people = r.people;
+          peopleTotal = r.total;
+          draw();
+          document.querySelector('#pilot-people-search input')?.focus();
+        });
+      };
     let requestId = AA.uuid();
     const search = document.getElementById('pilot-search'),
       statusSelect = document.getElementById('pilot-status-filter');
@@ -380,6 +463,9 @@ ${canReview ? '</details>' : ''}${
         ' / ' +
         cards.length +
         ' teslim gösteriliyor.' +
+        (counts && counts.total > cards.length
+          ? ' Toplam ' + counts.total + ' teslim var; bekleyenler en eskiden başlayarak yüklendi.'
+          : '') +
         (count ? '' : ' Filtreleri değiştirerek diğer teslimleri görebilirsin.');
     };
     document.getElementById('pilot-search').oninput = filterQueue;
@@ -597,7 +683,7 @@ ${canReview ? '</details>' : ''}${
           ev.preventDefault();
           job(async () => {
             const role = new FormData(form).get('role'),
-              waiting = rows.filter(r => !r.feedback && r.reviewer_id === form.dataset.role).length;
+              waiting = members.find(m => m.id === form.dataset.role)?.pending || 0;
             if (
               role === 'candidate' &&
               waiting &&
@@ -606,11 +692,13 @@ ${canReview ? '</details>' : ''}${
               )
             )
               return;
-            const member = members.find(m => m.id === form.dataset.role);
+            const member = people.find(m => m.id === form.dataset.role);
             if (
               role === 'admin' &&
               member?.role !== 'admin' &&
-              !confirm(`${member?.email || 'Bu kişi'} yönetici olacak: bütün teslimleri, kullanıcıları ve atamaları görür ve değiştirir. Devam edilsin mi?`)
+              !confirm(
+                `${member?.email || 'Bu kişi'} yönetici olacak: bütün teslimleri, kullanıcıları ve atamaları görür ve değiştirir. Devam edilsin mi?`
+              )
             )
               return;
             const r = await api('role', { id: form.dataset.role, role });

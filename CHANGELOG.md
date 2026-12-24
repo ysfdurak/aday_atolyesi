@@ -2,6 +2,7 @@
 
 ## Yayımlanmamış · 18 Aralık 2026 (gece ön testi)
 
+- **200 kişi ve 200 teslimden sonra kuyruk (24 Aralık 2026, ADY-01/02):** atama kutusuna bütün değerlendirici ve yöneticiler gelir; önce son 200 kayıt geliyordu, adaylar kaydoldukça İK kişileri düşüyordu. Bekleyen teslimler en eskiden başlar, sayaçlar bütün kayıtlardan gelir, kesilen liste "Toplam 450 teslim var" diye söylenir ve devamı yüklenir. Yönetici bütün teslimlerde ve kullanıcılarda arar.
 - **Yönetici devri (24 Aralık 2026):** yönetici ikinci bir yönetici atayabilir ya da başka yöneticinin rolünü düşürebilir; son yönetici ve kurulum ayarındaki kişi düşürülemez. `PILOT_OWNER_EMAIL` her girişte denetlenir: ayar değişince daha önce aday olarak girmiş kişi de yönetici olur.
 - **Ortak çatı (22 Aralık 2026):** Ortak arayüz ve arama parçaları bağlandı: vaka araması I/ı farkına takılmaz, odaktaki sayı alanı tekerlekle değişmez.
 - **Pilot verisi Türkçe Excel'den okunur (22 Aralık 2026):** Mizaç araştırma merkezindeki CSV yüklemesi ortak çatının içe aktarma paketini kullanır (`web/ice-aktarma.js`). Noktalı virgüllü ve Windows-1254 dosya okunur; `0,2` yazılan form sürümü `0.2` sayılır (önceden bütün kayıtlar "sürüm dışı" oluyordu).

@@ -12,12 +12,13 @@ Tarayıcıdaki hazırlık alanı, vaka motorları ve modüller `web/` dizininded
 | Değerlendirici taslağı (ölçüt seviyeleri dahil) | D1 ve sekme taslağı | Taslağın yazarı ve geçerli atama |
 | Pilot ayarları (kör değerlendirme) | D1 `pilot_settings` | Yönetici değiştirir; değerlendiriciler etkisini görür |
 | Değerlendirici atama izi | D1 `pilot_assignments` | Yönetici atar; kim, kimden kime, ne zaman (yalnız eklenir) |
+| Geri çekilen teslim izi | D1 `pilot_withdrawals` | Aday geri çekince yazılır; dosya adı yok, yalnız yönetici görür |
 
 CV metni ve Mizaç yanıtları (`mizac-v2`) hesap kaydına girmez; sunucu eski sekmelerden gelse de saklamaz. 0.25.0 öncesi kayıtlarda Mizaç yanıtı bulunabilir; kullanıcının sonraki kaydında silinir.
 
 Hesap kaydı koruması (`web/account-sync.js`, `server/save-guard.mjs`): elle ve otomatik kayıt aynı yoldan geçer. Cihazın bilmediği bir sürüm varsa sorulur, çalışma içermeyen kayıt dolu kaydın yerine geçemez (sunucu 409 döner), başka hesapla yapılmış çalışma gönderilmez. Cihazdaki kaydın sahibi `aa-autosync-v1` içinde tutulur; sahip yazılmamışsa tahmin edilmez, sorulur. Otomatik kayıt yalnız onayı veren hesapla girişliyken çalışır. `PUT op=save` gövdesindeki `userId` girişli hesapla aynı değilse ya da yoksa sunucu 409 (`code: account`) döner; API'yi doğrudan kullanan betikler bu alanı göndermelidir.
 
-Kör değerlendirmede indirilen kopyadan Word ve Excel özelliklerindeki ve PDF'in açık üst verisindeki yazar, başlık, konu, açıklama ve anahtar sözcükler ile Word/Excel yorum yazarları silinir (`server/anonymize.mjs`); saklanan özgün dosya değişmez. Belgenin içine yazılmış ad ve sıkıştırılmış PDF özellikleri silinemez.
+Kör değerlendirmede indirilen kopyadan Word ve Excel özelliklerindeki ve PDF'in açık üst verisindeki yazar, başlık, konu, açıklama ve anahtar sözcükler ile Word/Excel yorum yazarları silinir (`server/anonymize.mjs`); saklanan özgün dosya değişmez. Belgenin içine yazılmış ad ve sıkıştırılmış PDF özellikleri silinemez. Kör ayar açıkken yönetici de yalnız kendine atadığı teslimi değerlendirir ve o vaka zinciri geri bildirim yayımlanana kadar onda da takma adla görünür (24 Aralık 2026).
  Cihaz yedeği yerel kayıtları taşıyabilir. Bir cihazdan diğerine aktarmak için uygulamadaki yedekleme veya hesaba kaydetme seçenekleri kullanılır.
 
 ## Canlı demo (Cloudflare)

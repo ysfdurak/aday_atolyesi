@@ -168,7 +168,9 @@ assert(
 );
 assert(ui.includes('data-self-assign'), 'yönetici için "Kendime ata"');
 assert(
-  ui.includes('r.user_id !== me.user.id && (r.reviewer_id === me.user.id || (admin && !r.reviewer_id))'),
+  ui.includes(
+    'r.user_id !== me.user.id && (r.reviewer_id === me.user.id || (admin && !r.reviewer_id && !me.blindReview))'
+  ),
   'form koşulu sunucuyla aynı'
 );
 console.log(

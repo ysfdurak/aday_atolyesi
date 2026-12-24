@@ -82,3 +82,16 @@ export const assignments = sqliteTable('pilot_assignments', {
   assignedBy: text('assigned_by').notNull(),
   created: text('created').notNull(),
 });
+
+// Geri çekilen teslimin izi (ADY-06, 24 Aralık 2026): aday, değerlendirme başlamadan yanlış dosyasını geri çeker; dosya ve
+// teslim silinir, burada yalnız kimin hangi vakada ne zaman geri çektiği kalır (dosya adı kişisel olabilir, yazılmaz).
+export const withdrawals = sqliteTable('pilot_withdrawals', {
+  id: text('id').primaryKey(),
+  submissionId: text('submission_id').notNull(),
+  userId: text('user_id').notNull(),
+  caseId: text('case_id').notNull(),
+  version: text('version').notNull(),
+  reviewerId: text('reviewer_id'),
+  submitted: text('submitted').notNull(),
+  created: text('created').notNull(),
+});

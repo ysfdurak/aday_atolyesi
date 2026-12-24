@@ -259,6 +259,13 @@ async function pseudonym(key, id) {
       .toUpperCase()
   );
 }
+/**
+ * Kör değerlendirme yöneticiyi de kapsar (ADY-04, 24 Aralık 2026): küçük kurumda yönetici aynı zamanda İK değerlendiricisidir.
+ * Yönetici bir teslimi kendine atayınca o vaka zinciri, geri bildirim verilene kadar onda da takma adla görünür.
+ * SQL parçası arama içindir: dış sorgudaki pilot_submissions s satırına bakar; iki parametresi de yöneticinin kimliğidir.
+ */
+const ADMIN_BLIND =
+  'EXISTS(SELECT 1 FROM pilot_submissions b LEFT JOIN pilot_reviews br ON br.submission_id=b.id WHERE b.reviewer_id=? AND br.id IS NULL AND b.user_id<>? AND b.user_id=s.user_id AND b.case_id=s.case_id AND b.version=s.version)';
 const maskedName = name => 'teslim.' + String(name).toLowerCase().split('.').at(-1);
 const ownerEmail = (env, email) =>
   !!env.PILOT_OWNER_EMAIL?.trim() &&
@@ -313,6 +320,25 @@ export async function handlePilot(request, env) {
      * bozulmasın); değerlendirici yalnız kendine atananı, yönetici atanmamış ya da kendine atanmış teslimi değerlendirir.
      * Başkasına atanmış teslimi yönetici önce kendine atar: "başkası adına onay yok, önce devral" (atama izi kalır).
      */
+    const blindOn = await blindReview(db, scope);
+    /** Bu satırın sahibi, isteği yapan değerlendiriciden (yönetici dahil) gizlenir mi? */
+    const chainKey = r => JSON.stringify([r.user_id, r.case_id, r.version]);
+    let adminBlind;
+    const hidden = async row => {
+      if (!blindOn || row.user_id === uid) return false;
+      if (!admin) return true;
+      adminBlind ??= new Set(
+        (
+          await db
+            .prepare(
+              'SELECT DISTINCT b.user_id,b.case_id,b.version FROM pilot_submissions b LEFT JOIN pilot_reviews br ON br.submission_id=b.id WHERE b.reviewer_id=? AND br.id IS NULL AND b.user_id<>?'
+            )
+            .bind(uid, uid)
+            .all()
+        ).results.map(chainKey)
+      );
+      return adminBlind.has(chainKey(row));
+    };
     const reviewGate = row => {
       if (!row) fail('Bu teslim için yetkin yok.', 403);
       if (row.user_id === uid)
@@ -323,6 +349,13 @@ export async function handlePilot(request, env) {
         );
       if (!canReview) fail('Değerlendirme yetkin yok.', 403);
       if (row.reviewer_id === uid) return;
+      // Kör değerlendirmede yönetici de önce kendine atar; atanmamış teslimi kimliği görerek puanlayamaz.
+      if (admin && !row.reviewer_id && blindOn)
+        fail(
+          'Kör değerlendirme açık. Değerlendirmek için teslimi önce kendine ata; aday kimliği sende de gizlenir.',
+          409,
+          'assign_first'
+        );
       if (admin && !row.reviewer_id) return;
       if (admin)
         fail(
@@ -348,7 +381,7 @@ export async function handlePilot(request, env) {
         now,
         catalog,
         reviewCatalog,
-        { maskName: !admin && (await blindReview(db, scope)) ? maskedName : null }
+        { maskName: blindOn ? async row => ((await hidden(row)) ? maskedName : null) : null }
       );
     if (op === 'settings' && method === 'POST') {
       if (!admin) fail('Yetkin yok.', 403);
@@ -371,7 +404,7 @@ export async function handlePilot(request, env) {
         ...(scope ? { vitrinCases: SAMPLES.map(x => x.case) } : {}),
         // Ölçütler yalnız değerlendirme yetkisi olanlara gönderilir.
         ...(canReview ? { rubrics: reviewCatalog } : {}),
-        blindReview: await blindReview(db, scope),
+        blindReview: blindOn,
         maxBytes: MAX,
         maxFiles: 100,
         maxStorageBytes: 262144000,
@@ -605,6 +638,14 @@ export async function handlePilot(request, env) {
             .all()
         ).results.map(r => ({ ...r, payload: JSON.parse(r.payload) })),
         learning: learning.map(l => ({ ...l, payload: JSON.parse(l.payload) })),
+        withdrawals: (
+          await db
+            .prepare(
+              'SELECT submission_id,case_id,version,submitted,created FROM pilot_withdrawals WHERE user_id=? ORDER BY created'
+            )
+            .bind(uid)
+            .all()
+        ).results,
         note: 'Özgün dosyalar ayrıca Teslimlerim alanından indirilebilir. Bu dosya cihaz yedeği yerine doğrudan içe aktarılmaz.',
       });
     }
@@ -662,12 +703,14 @@ export async function handlePilot(request, env) {
         })),
         ...(criteria ? { criteria } : {}),
       };
-      await db
+      // WHERE: aday bu sırada teslimi geri çektiyse sahipsiz taslak kalmaz.
+      const kept = await db
         .prepare(
-          'INSERT INTO pilot_review_drafts(id,reviewer_id,submission_id,payload,updated) VALUES (?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,updated=excluded.updated'
+          'INSERT INTO pilot_review_drafts(id,reviewer_id,submission_id,payload,updated) SELECT ?1,?2,?3,?4,?5 WHERE EXISTS(SELECT 1 FROM pilot_submissions WHERE id=?3) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,updated=excluded.updated'
         )
         .bind(key, uid, row.id, JSON.stringify(payload), now)
         .run();
+      if (kept.meta.changes !== 1) fail('Aday bu teslimi geri çekti. Teslimleri yenile.', 409, 'withdrawn');
       return reply({ ok: true });
     }
     if (op === 'members' && method === 'GET') {
@@ -764,18 +807,18 @@ export async function handlePilot(request, env) {
           : [];
       const visible = `s.user_id LIKE '%' || ? ${admin ? '' : 'AND (s.user_id=? OR (s.reviewer_id=? AND ?=1))'}`,
         visibleArgs = [scope, ...(admin ? [] : [uid, uid, canReview ? 1 : 0])],
+        // Gizlenen teslim ad ya da e-posta aranınca çıkmaz; yoksa arama kimliği ele verir.
         found = search
-          ? ` AND (instr(lower(m.email),?)>0 OR instr(lower(s.name),?)>0 OR lower(s.id)=?${cases.length ? ` OR s.case_id IN (${cases.map(() => '?').join(',')})` : ''})`
+          ? ` AND ((${blindOn ? `NOT ${ADMIN_BLIND} AND ` : ''}(instr(lower(m.email),?)>0 OR instr(lower(s.name),?)>0)) OR lower(s.id)=?${cases.length ? ` OR s.case_id IN (${cases.map(() => '?').join(',')})` : ''})`
           : '',
-        foundArgs = search ? [ascii, ascii, search, ...cases] : [];
+        foundArgs = search ? [...(blindOn ? [uid, uid] : []), ascii, ascii, search, ...cases] : [];
       const rows = await db
         .prepare(
           `SELECT s.rowid AS sequence,s.id,s.user_id,s.case_id,s.version,s.name,s.size,s.created,s.parent_id,s.revision_note,s.reviewer_id,rv.role AS reviewer_role,s.outputs,m.email,r.payload AS feedback,r.created AS reviewed${admin ? ',(SELECT pm.email FROM pilot_assignments a LEFT JOIN pilot_members pm ON pm.id=a.previous_reviewer_id WHERE a.submission_id=s.id AND a.previous_reviewer_id IS NOT NULL ORDER BY a.created DESC,a.rowid DESC LIMIT 1) AS previous_reviewer_email' : ''} FROM pilot_submissions s JOIN pilot_members m ON m.id=s.user_id LEFT JOIN pilot_members rv ON rv.id=s.reviewer_id LEFT JOIN pilot_reviews r ON r.submission_id=s.id WHERE ${visible}${found} ORDER BY ${canReview ? 'r.id IS NOT NULL,CASE WHEN r.id IS NULL THEN s.created END,' : ''}s.created DESC,s.rowid DESC LIMIT ${PAGE} OFFSET ${offset}`
         )
         .bind(...visibleArgs, ...foundArgs)
         .all();
-      const blind = !admin && (await blindReview(db, scope)),
-        key = blind ? await loadPseudonymKey(db) : null;
+      const key = blindOn ? await loadPseudonymKey(db) : null;
       const list = await Promise.all(
         rows.results.map(async r => {
           const out = {
@@ -783,7 +826,7 @@ export async function handlePilot(request, env) {
             outputs: JSON.parse(r.outputs),
             feedback: r.feedback ? JSON.parse(r.feedback) : null,
           };
-          if (!blind || r.user_id === uid) return out;
+          if (!(await hidden(r))) return out;
           const alias = await pseudonym(key, r.user_id);
           return { ...out, user_id: alias, email: 'Aday ' + alias, name: maskedName(r.name), blind: true };
         })
@@ -898,6 +941,69 @@ export async function handlePilot(request, env) {
       }
       return reply({ id, created: now }, 201);
     }
+    // Aday yanlış dosyasını değerlendirme başlamadan geri çeker (ADY-06). Yalnız teslimin sahibi; yönetici dahil başkası çekemez.
+    if (op === 'withdraw' && method === 'POST') {
+      const b = await json(request),
+        row = await db
+          .prepare('SELECT * FROM pilot_submissions WHERE id=? AND user_id=?')
+          .bind(text(b.id, 100), uid)
+          .first();
+      if (!row) fail('Teslim bulunamadı.', 404);
+      const state = await db
+        .prepare(
+          'SELECT EXISTS(SELECT 1 FROM pilot_reviews WHERE submission_id=?1) AS reviewed,EXISTS(SELECT 1 FROM pilot_review_drafts WHERE submission_id=?1) AS started,EXISTS(SELECT 1 FROM pilot_submissions WHERE parent_id=?1) AS revised'
+        )
+        .bind(row.id)
+        .first();
+      if (state.reviewed) fail('Bu teslime geri bildirim verildi; geri çekilemez. Revizyon gönder.', 409);
+      if (state.started)
+        fail(
+          'Değerlendirici bu teslim üzerinde çalışmaya başladı; geri çekilemez. Revizyon gönder.',
+          409,
+          'review_started'
+        );
+      if (state.revised) fail('Bu teslimin revizyonu var. Önce son revizyonu geri çek.', 409);
+      const traceId = crypto.randomUUID();
+      await db
+        .prepare(
+          'INSERT INTO pilot_withdrawals(id,submission_id,user_id,case_id,version,reviewer_id,submitted,created) VALUES (?,?,?,?,?,?,?,?)'
+        )
+        .bind(traceId, row.id, uid, row.case_id, row.version, row.reviewer_id, row.created, now)
+        .run();
+      // Koşullar silme sorgusunda yeniden bakılır: tam bu sırada taslak ya da revizyon gelmiş olabilir.
+      const gone = await db
+        .prepare(
+          'DELETE FROM pilot_submissions WHERE id=?1 AND user_id=?2 AND NOT EXISTS(SELECT 1 FROM pilot_reviews WHERE submission_id=?1) AND NOT EXISTS(SELECT 1 FROM pilot_review_drafts WHERE submission_id=?1) AND NOT EXISTS(SELECT 1 FROM pilot_submissions c WHERE c.parent_id=?1)'
+        )
+        .bind(row.id, uid)
+        .run();
+      if (gone.meta.changes !== 1) {
+        await db.prepare('DELETE FROM pilot_withdrawals WHERE id=?').bind(traceId).run();
+        fail('Teslimin durumu bu sırada değişti. Teslimleri yenileyip tekrar bak.', 409);
+      }
+      await db
+        .prepare('DELETE FROM pilot_file_work WHERE submission_id=? AND user_id=?')
+        .bind(row.id, uid)
+        .run();
+      let fileDeleted = true;
+      try {
+        await env.BUCKET.delete(row.file_key);
+      } catch {
+        fileDeleted = false;
+        console.error('Withdrawn file could not be deleted', row.id);
+      }
+      return reply({ ok: true, fileDeleted });
+    }
+    if (op === 'withdrawals' && method === 'GET') {
+      if (!admin) fail('Yetkin yok.', 403);
+      const rows = await db
+        .prepare(
+          "SELECT w.submission_id,m.email,w.case_id,w.version,w.submitted,w.created FROM pilot_withdrawals w JOIN pilot_members m ON m.id=w.user_id WHERE w.user_id LIKE '%' || ? ORDER BY w.created DESC LIMIT 200"
+        )
+        .bind(scope)
+        .all();
+      return reply(rows.results);
+    }
     if (op === 'file' && method === 'GET') {
       const row = await db
         .prepare("SELECT * FROM pilot_submissions WHERE id=? AND user_id LIKE '%' || ?")
@@ -906,7 +1012,7 @@ export async function handlePilot(request, env) {
       if (!(await fileAccess(db, member, row))) fail('Dosya bulunamadı.', 404);
       const file = await env.BUCKET.get(row.file_key);
       if (!file) fail('Dosya bulunamadı.', 404);
-      const blind = !admin && row.user_id !== uid && (await blindReview(db, scope)),
+      const blind = await hidden(row),
         downloadName = blind
           ? maskedName(row.name).replace(
               'teslim.',
@@ -988,12 +1094,14 @@ export async function handlePilot(request, env) {
         ...(criteria ? { criteria } : {}),
       };
       try {
-        await db
+        const published = await db
           .prepare(
-            'INSERT INTO pilot_reviews(id,submission_id,reviewer_id,payload,created) VALUES (?,?,?,?,?)'
+            'INSERT INTO pilot_reviews(id,submission_id,reviewer_id,payload,created) SELECT ?1,?2,?3,?4,?5 WHERE EXISTS(SELECT 1 FROM pilot_submissions WHERE id=?2)'
           )
           .bind(crypto.randomUUID(), row.id, uid, JSON.stringify(feedback), now)
           .run();
+        if (published.meta.changes !== 1)
+          fail('Aday bu teslimi geri çekti. Teslimleri yenile.', 409, 'withdrawn');
         // Yönetici atanmamış teslimi değerlendirdiyse atama da ona yazılır: değerlendiren ile atanan aynı kişi kalır.
         if (!row.reviewer_id) {
           await db

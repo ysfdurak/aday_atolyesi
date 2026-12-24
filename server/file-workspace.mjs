@@ -101,6 +101,8 @@ export async function fileWorkspace(request, db, member, input, now, catalog, cr
   const stored = own
     ? await db.prepare('SELECT payload,updated FROM pilot_file_work WHERE id=?').bind(key).first()
     : null;
+  // Kör değerlendirmede teslim sahibi olmayan kişi dosya adını görmez (ad soyad içerebilir).
+  const mask = options.maskName && !own ? await options.maskName(row) : null;
   if (request.method === 'GET')
     return response({
       userId: member.id,
@@ -110,8 +112,7 @@ export async function fileWorkspace(request, db, member, input, now, catalog, cr
       criteria: criteria.find(c => c.id === row.case_id && c.version === row.version)?.rubric || [],
       chain: chain.map(r => ({
         id: r.id,
-        // Kör değerlendirmede teslim sahibi olmayan kişi dosya adını görmez (ad soyad içerebilir).
-        name: !own && options.maskName ? options.maskName(r.name) : r.name,
+        name: mask ? mask(r.name) : r.name,
         created: r.created,
         revisionNote: r.revision_note,
         feedback: r.feedback ? JSON.parse(r.feedback) : null,

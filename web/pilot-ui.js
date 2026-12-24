@@ -54,6 +54,8 @@
     if (!r.feedback) return '<span class="tag">Geri bildirim bekleniyor</span>';
     return `<details><summary>Geri bildirimi incele · ${e(AA.day(r.reviewed))}</summary>${root.ReviewUI.feedback(r.feedback)}</details>`;
   }
+  /** Geri çekme düğmesi: kendi teslimi, geri bildirim verilmemiş ve üstüne revizyon gönderilmemiş. Başlamış değerlendirmeyi sunucu bilir. */
+  const canWithdraw = r => r.user_id === me.user.id && !r.feedback && !rows.some(n => n.parent_id === r.id);
   // Değerlendirici ve yönetici aday metinleri yerine kendi işlerine uygun bir başlık görür.
   function heroFor(role) {
     const hero = document.getElementById('pilot-hero');
@@ -102,7 +104,7 @@ ${canReview ? '</details>' : ''}${
               : ''
           }${
             admin
-              ? `<div class="admin-tools"><label class="check"><input type="checkbox" id="pilot-blind" ${me.blindReview ? 'checked' : ''}> Kör değerlendirme · değerlendiriciler aday kimliğini görmesin</label><p class="muted">E-posta, dosya adı ve dosya özellikleri (yazar, başlık, konu, açıklama, anahtar sözcük) ile yorumların yazarı gizlenir. Gizlenemeyenler: belgenin ve kapağın içine yazılmış ad, sayfa adı, resim, PDF yorumu ve sıkıştırılmış PDF özellikleri.</p>${
+              ? `<div class="admin-tools"><label class="check"><input type="checkbox" id="pilot-blind" ${me.blindReview ? 'checked' : ''}> Kör değerlendirme · değerlendiriciler aday kimliğini görmesin</label><p class="muted">Yönetici de kapsanır: kendine atadığın teslimde aday, geri bildirimi yayımlayana kadar sende de gizlenir. E-posta, dosya adı ve dosya özellikleri (yazar, başlık, konu, açıklama, anahtar sözcük) ile yorumların yazarı gizlenir. Gizlenemeyenler: belgenin ve kapağın içine yazılmış ad, sayfa adı, resim, PDF yorumu ve sıkıştırılmış PDF özellikleri.</p>${
                   unassigned.length
                     ? `<form id="pilot-bulk-assign" class="inline-form"><label class="field">Atanmamış ${unassigned.length} teslimi ata<select name="reviewer">${members
                         .filter(m => ['reviewer', 'admin'].includes(m.role))
@@ -124,7 +126,7 @@ ${canReview ? '</details>' : ''}${
         ? list
             .map(
               r =>
-                `<article class="pilot-delivery" data-queue-text="${e((r.name + ' ' + r.email + ' ' + (me.cases.find(c => c.id === r.case_id)?.title || r.case_id)).toLocaleLowerCase('tr-TR'))}" data-reviewed="${r.feedback ? 'yes' : 'no'}"><h3>${e(me.cases.find(c => c.id === r.case_id)?.title || r.case_id)}</h3><p>${e(r.email)} · ${e(AA.when(r.created))} · ${e(r.version)}${r.parent_id ? ' · Revizyon' : ''} ${canReview ? root.ReviewUI.waitLabel(r) : ''}</p><p>Teslim kodu: <code>${e(r.id)}</code></p><button type="button" data-preview="${e(r.id)}">Ekranda aç</button><a class="btn" href="/api/pilot?op=file&id=${encodeURIComponent(r.id)}">${e(r.name)} · İndir</a>${`<a class="btn" href="#file-work/${e(r.id)}">${r.user_id === me.user.id ? 'Dosya karşılaştırması ve görüşme özeti' : 'Teslim zincirini ve ölçütleri incele'} →</a>`}${r.revision_note ? `<p>Değişiklik notu: ${e(r.revision_note)}</p>` : ''}${feedback(r)}${r.user_id === me.user.id && !rows.some(n => n.user_id === r.user_id && n.case_id === r.case_id && n.version === r.version && (n.created > r.created || (n.created === r.created && ((n.sequence || 0) > (r.sequence || 0) || ((n.sequence || 0) === (r.sequence || 0) && n.id > r.id))))) ? `<details data-cycle="${e(r.case_id)}" data-version="${e(r.version)}"><summary>Gelişim adımlarım</summary><div data-cycle-content>Yüklemek için aç.</div></details>` : ''}${
+                `<article class="pilot-delivery" data-queue-text="${e((r.name + ' ' + r.email + ' ' + (me.cases.find(c => c.id === r.case_id)?.title || r.case_id)).toLocaleLowerCase('tr-TR'))}" data-reviewed="${r.feedback ? 'yes' : 'no'}"><h3>${e(me.cases.find(c => c.id === r.case_id)?.title || r.case_id)}</h3><p>${e(r.email)} · ${e(AA.when(r.created))} · ${e(r.version)}${r.parent_id ? ' · Revizyon' : ''} ${canReview ? root.ReviewUI.waitLabel(r) : ''}</p><p>Teslim kodu: <code>${e(r.id)}</code></p><button type="button" data-preview="${e(r.id)}">Ekranda aç</button><a class="btn" href="/api/pilot?op=file&id=${encodeURIComponent(r.id)}">${e(r.name)} · İndir</a>${`<a class="btn" href="#file-work/${e(r.id)}">${r.user_id === me.user.id ? 'Dosya karşılaştırması ve görüşme özeti' : 'Teslim zincirini ve ölçütleri incele'} →</a>`}${canWithdraw(r) ? ` <button type="button" class="danger" data-withdraw="${e(r.id)}">Teslimi geri çek</button>` : ''}${r.revision_note ? `<p>Değişiklik notu: ${e(r.revision_note)}</p>` : ''}${feedback(r)}${r.user_id === me.user.id && !rows.some(n => n.user_id === r.user_id && n.case_id === r.case_id && n.version === r.version && (n.created > r.created || (n.created === r.created && ((n.sequence || 0) > (r.sequence || 0) || ((n.sequence || 0) === (r.sequence || 0) && n.id > r.id))))) ? `<details data-cycle="${e(r.case_id)}" data-version="${e(r.version)}"><summary>Gelişim adımlarım</summary><div data-cycle-content>Yüklemek için aç.</div></details>` : ''}${
                   admin && !r.feedback
                     ? `<form data-assignment="${e(r.id)}">${r.reviewer_id && root.ReviewUI.needsReviewer(r) ? '<p class="late-text">Atanan kişi artık değerlendirici değil; bu teslim yeni bir değerlendirici bekliyor.</p>' : ''}<label class="field">Değerlendirici<select name="reviewer">${root.ReviewUI.needsReviewer(r) ? '<option value="" selected disabled>Değerlendirici seç</option>' : ''}${members
                         .filter(m => ['reviewer', 'admin'].includes(m.role) && m.id !== r.user_id)
@@ -136,13 +138,13 @@ ${canReview ? '</details>' : ''}${
                           ''
                         )}</select></label><button>Değerlendirici ata</button>${r.previous_reviewer_email ? `<p class="muted">Atama izi: önceki değerlendirici ${e(r.previous_reviewer_email)}</p>` : ''}</form>`
                     : ''
-                }${canReview && !r.feedback && r.user_id !== me.user.id && admin && r.reviewer_id && r.reviewer_id !== me.user.id ? `<p class="muted">Bu teslim başka bir değerlendiriciye atanmış. Onun yerine değerlendirmek için önce kendine ata; atama izi kalır. <button type="button" data-self-assign="${e(r.id)}">Kendime ata</button></p>` : ''}${canReview && !r.feedback && r.user_id !== me.user.id && (r.reviewer_id === me.user.id || (admin && !r.reviewer_id)) ? `<details class="review-details"><summary>Geri bildirim hazırla</summary><p class="muted">Önce dosyayı “Ekranda aç” ile incele. Ölçüt seviyeleri ve çıktı notları adaya açılır; tek bir uygunluk puanı oluşmaz.</p>${root.ReviewUI.form(r, me)}</details>` : ''}<div class="preview-box" data-preview-box="${e(r.id)}"></div></article>`
+                }${canReview && !r.feedback && r.user_id !== me.user.id && admin && r.reviewer_id !== me.user.id && (r.reviewer_id || me.blindReview) ? `<p class="muted">${r.reviewer_id ? 'Bu teslim başka bir değerlendiriciye atanmış. Onun yerine değerlendirmek için önce kendine ata; atama izi kalır.' : 'Kör değerlendirme açık. Değerlendirmek için önce kendine ata; aday kimliği sende de gizlenir.'} <button type="button" data-self-assign="${e(r.id)}">Kendime ata</button></p>` : ''}${canReview && !r.feedback && r.user_id !== me.user.id && (r.reviewer_id === me.user.id || (admin && !r.reviewer_id && !me.blindReview)) ? `<details class="review-details"><summary>Geri bildirim hazırla</summary><p class="muted">Önce dosyayı “Ekranda aç” ile incele. Ölçüt seviyeleri ve çıktı notları adaya açılır; tek bir uygunluk puanı oluşmaz.</p>${root.ReviewUI.form(r, me)}</details>` : ''}<div class="preview-box" data-preview-box="${e(r.id)}"></div></article>`
             )
             .join('')
         : '<p>Henüz teslim yok.</p>'
     }</section>${
       admin
-        ? `<section class="card" style="margin-top:20px"><h2>Pilot kullanıcıları</h2><p>Burada yalnız uygulamaya giriş yapmış kişiler görünür. Rol atamak, sitenin erişim iznini değiştirmez. Yönetici bütün teslimleri ve kullanıcıları görür; izin ya da ayrılık için ikinci bir yönetici ata.</p>${`<form id="pilot-people-search" class="inline-form"><label class="field">Kullanıcı ara<input type="search" name="q" value="${e(peopleSearch)}" placeholder="E-postanın bir parçası"></label><button>Ara</button></form><p role="status" id="pilot-people-count">${people.length} / ${peopleTotal} kullanıcı gösteriliyor. Değerlendirici ve yöneticiler başta.</p>`}${
+        ? `<section class="card" style="margin-top:20px"><details id="pilot-withdrawals"><summary>Geri çekilen teslimler</summary><div data-withdrawals>Yüklemek için aç.</div></details></section><section class="card" style="margin-top:20px"><h2>Pilot kullanıcıları</h2><p>Burada yalnız uygulamaya giriş yapmış kişiler görünür. Rol atamak, sitenin erişim iznini değiştirmez. Yönetici bütün teslimleri ve kullanıcıları görür; izin ya da ayrılık için ikinci bir yönetici ata.</p>${`<form id="pilot-people-search" class="inline-form"><label class="field">Kullanıcı ara<input type="search" name="q" value="${e(peopleSearch)}" placeholder="E-postanın bir parçası"></label><button>Ara</button></form><p role="status" id="pilot-people-count">${people.length} / ${peopleTotal} kullanıcı gösteriliyor. Değerlendirici ve yöneticiler başta.</p>`}${
             people
               .filter(m => m.id !== me.user.id)
               .map(
@@ -725,11 +727,52 @@ ${canReview ? '</details>' : ''}${
           });
         })
     );
+    document.querySelectorAll('[data-withdraw]').forEach(
+      button =>
+        (button.onclick = () =>
+          job(async () => {
+            const r = rows.find(x => x.id === button.dataset.withdraw);
+            if (
+              !confirm(
+                `“${r.name}” geri çekilecek: dosya silinir ve geri alınamaz. Yalnız vaka ve tarih izde kalır. Devam edilsin mi?`
+              )
+            )
+              return;
+            const done = await api('withdraw', { id: r.id });
+            await refresh();
+            message(
+              done.fileDeleted
+                ? 'Teslim geri çekildi, dosya silindi. Doğru dosyanı teslim edebilirsin.'
+                : `Teslim geri çekildi ama dosyanın silinmesi tamamlanamadı. Yöneticine şu teslim kodunu ilet: ${r.id}`
+            );
+          }))
+    );
+    const withdrawn = document.getElementById('pilot-withdrawals');
+    if (withdrawn)
+      withdrawn.ontoggle = async () => {
+        if (!withdrawn.open) return;
+        const box = withdrawn.querySelector('[data-withdrawals]');
+        try {
+          const list = await api('withdrawals');
+          box.innerHTML = list.length
+            ? `<ul>${list.map(w => `<li>${e(me.cases.find(c => c.id === w.case_id)?.title || w.case_id)} · ${e(w.email)} · teslim ${e(AA.when(w.submitted))} · geri çekildi ${e(AA.when(w.created))}</li>`).join('')}</ul>`
+            : '<p>Geri çekilen teslim yok.</p>';
+        } catch (err) {
+          box.textContent = err.message;
+        }
+      };
     document.querySelectorAll('[data-self-assign]').forEach(
       button =>
         (button.onclick = () =>
           job(async () => {
-            if (!confirm('Bu teslim sana atanacak; önceki değerlendirici izde kalır. Devam edilsin mi?'))
+            const r = rows.find(x => x.id === button.dataset.selfAssign);
+            if (
+              !confirm(
+                r?.reviewer_id
+                  ? 'Bu teslim sana atanacak; önceki değerlendirici izde kalır. Devam edilsin mi?'
+                  : 'Bu teslim sana atanacak ve geri bildirimi yayımlayana kadar aday kimliği sende de gizlenecek. Devam edilsin mi?'
+              )
+            )
               return;
             await api('assign', { id: button.dataset.selfAssign, reviewer: me.user.id });
             await refresh();

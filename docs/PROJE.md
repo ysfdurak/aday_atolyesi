@@ -36,7 +36,7 @@ Yaşayan belge: kod değişince aynı değişiklikte güncellenir. Kurulum ve ve
 | --- | --- | --- |
 | Tek puan yok; her ölçüt için 0–3 seviye | Toplam puan neyin geliştirileceğini söylemez, sahte bir kesinlik verir | "Bu aday kaç aldı?" sorusunun kısa cevabı yok |
 | Metin yapay zekâya gönderilmez | Aday verisi dışarı çıkmaz, kullanıcı başına maliyet oluşmaz | Serbest metne anında yorum gelmez; insan değerlendirici beklenir |
-| Kör değerlendirme açılabilir | Ad, tanıdıklık ve dosya adı görüşü etkilemesin | Belgenin içine yazılmış ad silinemez |
+| Kör değerlendirme açılabilir | Ad, tanıdıklık ve dosya adı görüşü etkilemesin | Belgenin içine yazılmış ad silinemez; yönetici atamadan önce kimliği görmüş olabilir |
 | Kimse kendi teslimini değerlendiremez (19 Aralık 2026) | Kör değerlendirme ve kalibrasyon anlamını yitirmesin | Tek kişilik kurulumda ikinci bir kişi gerekir |
 | Yönetici başkasına atanmış teslimi önce kendine atar (19 Aralık 2026) | "Başkası adına onay" olmasın, kimin üstlendiği görünsün | Bir tık fazla |
 | Her demo ziyaretçisinin alanı ayrı | İlk sürümde demo hesapları ortaktı; yüklenen dosyayı başka ziyaretçi görebiliyordu | Demoda kendi dosyanla deneme yok, hazır örnek dosya var |
@@ -79,6 +79,7 @@ Aday geri bildirimi görür → kısa alıştırma → aynı teslimin düzeltilm
 | `pilot_reviews` | Yayımlanmış görüş; `submission_id` tekil | Aynı teslime iki yayımlanmış görüş olamaz, veritabanı engeller |
 | `pilot_review_drafts` | Değerlendiricinin taslağı | Taslağı yalnız yazan görür |
 | `pilot_assignments` | Kim, kimden kime, ne zaman atadı | `reviewer_id` yalnız son durumu tutar; iz burada kalır |
+| `pilot_withdrawals` | Geri çekilen teslimin vakası ve tarihleri | Dosya silinir; dosya adı kişisel olabileceği için yazılmaz |
 | `pilot_saves` | Adayın hesap yedeği ve sürüm numarası (`revision`) | Sürüm, iki cihazın birbirini ezmesini önler |
 | `pilot_settings` | Kör değerlendirme ve takma ad anahtarı | Anahtar istemciye gönderilmez |
 
@@ -118,6 +119,7 @@ const reviewGate = row => {
   if (row.user_id === uid) fail('Kendi teslimini değerlendiremezsin; …', 403, 'own_submission');
   if (!canReview) fail('Değerlendirme yetkin yok.', 403);
   if (row.reviewer_id === uid) return;            // bana atanmış
+  if (admin && !row.reviewer_id && blindOn) fail('… önce kendine ata …', 409);   // kör ayarda yönetici de devralır
   if (admin && !row.reviewer_id) return;          // yönetici, kimseye atanmamış teslim
   if (admin) fail('… Değerlendirmek için önce kendine ata.', 409, 'assign_first');
   fail('Bu teslim için yetkin yok.', 403);
@@ -137,6 +139,16 @@ Değerlendirici adayı `A-3F09C2` gibi bir kodla görür. Aynı adayın kodu hep
 **Doğru:** özete gizli bir anahtar katmak (HMAC). Anahtar her kurulumda rastgele üretilir, `pilot_settings`'te durur, istemciye gitmez. Anahtarı bilmeyen aynı kodu hesaplayamaz (19 Aralık 2026, `tests/check-blind-pseudonym.mjs`).
 
 Dosya da ele verebilir: Word ve Excel "yazar" alanı taşır. İndirirken bu alanlar silinir, saklanan özgün dosyaya dokunulmaz.
+
+**Yönetici de kör (ADY-04, 24 Aralık 2026).** Küçük kurumda yönetici aynı zamanda değerlendiricidir. Kör ayar açıkken teslimi önce kendine atar; o andan geri bildirimi yayımlayana kadar aday onda da kodla görünür. İki sızıntı ayrıca kapatıldı: aynı adayın aynı vakadaki eski teslimi de gizlenir ve e-posta aranınca gizli teslim çıkmaz. Sınırı: yönetici atamadan önce listede adı görmüştür. Tam körlük için teslimi başka bir değerlendirici almalı.
+
+### 5.2.1 Teslimi geri çekme (ADY-06)
+
+Aday yanlış dosya gönderdiyse, değerlendirici taslak açmadan önce geri çeker. Dosya silinir; yalnız "kim, hangi vaka, ne zaman" izi kalır.
+
+- **Neden taslaktan sonra olmaz?** Değerlendiricinin emeği ve notu sahipsiz kalır; o noktada doğru yol revizyondur.
+- **Neden koşula iki kez bakılıyor?** Aday düğmeye basarken değerlendirici taslak açabilir. Koşul silme sorgusunun içinde yeniden denetlenir; aynı nedenle geri bildirim de yalnız teslim hâlâ duruyorsa yazılır.
+- **Depodaki karşılığı:** Yanlış etiketlenen koli raftan alınmadan düzeltilir; toplama başladıysa iade süreci işler.
 
 ### 5.3 Hesap kaydı: boş cihaz dolu hesabı silemez
 
@@ -210,14 +222,14 @@ Oran %36'yı geçerse test kırmızı olur. "Ortak parçadan" ölçüsü, öteki
 
 ## 8. Testler ve ölçülmüş sayılar
 
-`npm test` 56 betiği sırayla koşar (24 Aralık 2026'da çalıştırıldı, hepsi geçti). Bölgelere göre:
+`npm test` 58 betiği sırayla koşar (24 Aralık 2026'da çalıştırıldı, hepsi geçti). Bölgelere göre:
 
 | Bölge | Örnek test | Neyi yakalar |
 | --- | --- | --- |
 | Soru kalitesi | `check-kor-cozucu`, `check-zihin-numeric`, `check-zihin-figures` | Ele veren şık, iki doğru cevap, yanlış anahtar |
-| Yetki | `check-kararlar-19`, `check-reviewer-role-change`, `check-yonetici-devri` | Kendi teslimini değerlendirme, sahipsiz kalan teslim |
+| Yetki | `check-kararlar-19`, `check-reviewer-role-change`, `check-yonetici-devri`, `check-geri-cek` | Kendi teslimini değerlendirme, sahipsiz kalan teslim, başkasının teslimini çekme |
 | Kayıt koruması | `check-save-guard`, `check-account-ownership` | Boş cihazın dolu hesabı ezmesi |
-| Gizlilik | `check-blind-pseudonym`, `check-vitrin` | Takma addan kimliğe dönüş, ziyaretçilerin birbirini görmesi |
+| Gizlilik | `check-blind-pseudonym`, `check-kor-yonetici`, `check-vitrin` | Takma addan kimliğe dönüş, ziyaretçilerin birbirini görmesi |
 | Büyük veri | `check-kuyruk-buyuk` | 200 kayıttan sonra listeden düşen kişi ya da teslim |
 | Form | `check-hedef-tarihi` | Nedenini söylemeyen ret, iki kez yazılan süre |
 
@@ -257,7 +269,7 @@ CI'da ayrıca kod denetimi, Word/Excel paket denetimi, derleme, Docker denemesi 
 
 **"Neden tek puan yok?"** 72 alan aday ne yapacağını bilmez. "Hesap doğru, dayanağı eksik" görüşünü alan aday neyi düzelteceğini bilir.
 
-**"Kör değerlendirme gerçekten kör mü?"** Büyük ölçüde. Ad, e-posta, dosya adı ve belge özellikleri gizleniyor. Adayın belgenin içine yazdığı adı silemiyoruz.
+**"Kör değerlendirme gerçekten kör mü?"** Büyük ölçüde. Ad, e-posta, dosya adı ve belge özellikleri gizleniyor. Yönetici de kendine atadığı teslimde kimliği görmüyor. Adayın belgenin içine yazdığı adı silemiyoruz.
 
 **"Sorunun iyi olduğunu nereden biliyorsun?"** İki şeyi ölçebiliyorum: şık metni cevabı ele vermiyor ve sayısal sorularda tek doğru var. Sorunun iş başarısını öngördüğünü ölçmedim; bunun için gerçek aday verisi gerekir.
 
@@ -299,6 +311,7 @@ CI'da ayrıca kod denetimi, Word/Excel paket denetimi, derleme, Docker denemesi 
 
 | Tarih | Değişiklik |
 | --- | --- |
+| 24 Aralık 2026 | Aday teslimini geri çekebiliyor (ADY-06); kör değerlendirme yöneticiyi de kapsıyor (ADY-04) |
 | 24 Aralık 2026 | Rehber yazıldı. Hedef tarihi sınırı formda ve iletide (ADY-05); ilk adım kartında süre bir kez (ADY-07) |
 | 24 Aralık 2026 | Kuyruk 200 kaydın ötesinde doğru (#98), yönetici devri (#97) |
 | 23 Aralık 2026 | Rol soruları elden geçti; kör çözücü %51 → %31 (`DURUM.md`) |

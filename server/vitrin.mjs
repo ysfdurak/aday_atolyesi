@@ -41,6 +41,7 @@ const TABLES = [
   'pilot_learning',
   'pilot_file_work',
   'pilot_assignments',
+  'pilot_withdrawals',
   'pilot_saves',
   'pilot_submissions',
   'pilot_settings',

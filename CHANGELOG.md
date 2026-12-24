@@ -2,6 +2,9 @@
 
 ## Yayımlanmamış · 18 Aralık 2026 (gece ön testi)
 
+- **Hedef tarihi nedenini söyler (24 Aralık 2026, ADY-05):** Bir yıldan uzak tarih seçilince form yalnız "tarihi kontrol et" diyordu. Sınır artık alanın altında yazar, takvim daha uzağı seçtirmez, ileti en geç tarihi verir (`tests/check-hedef-tarihi.cjs`).
+- **İlk adım kartında süre bir kez yazar (24 Aralık 2026, ADY-07):** "Yaklaşık 2 dakika" varken altta "2 dk çalışma bloğu" da yazıyordu.
+- **Docker denemesi (24 Aralık 2026):** `kurulum/duman-testi.sh` günlüğü önce değişkene alır; `docker logs | grep -q` pipefail altında doğru sonucu yanlış sayabiliyordu.
 - **200 kişi ve 200 teslimden sonra kuyruk (24 Aralık 2026, ADY-01/02):** atama kutusuna bütün değerlendirici ve yöneticiler gelir; önce son 200 kayıt geliyordu, adaylar kaydoldukça İK kişileri düşüyordu. Bekleyen teslimler en eskiden başlar, sayaçlar bütün kayıtlardan gelir, kesilen liste "Toplam 450 teslim var" diye söylenir ve devamı yüklenir. Yönetici bütün teslimlerde ve kullanıcılarda arar.
 - **Yönetici devri (24 Aralık 2026):** yönetici ikinci bir yönetici atayabilir ya da başka yöneticinin rolünü düşürebilir; son yönetici ve kurulum ayarındaki kişi düşürülemez. `PILOT_OWNER_EMAIL` her girişte denetlenir: ayar değişince daha önce aday olarak girmiş kişi de yönetici olur.
 - **Ortak çatı (22 Aralık 2026):** Ortak arayüz ve arama parçaları bağlandı: vaka araması I/ı farkına takılmaz, odaktaki sayı alanı tekerlekle değişmez.

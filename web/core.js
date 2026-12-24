@@ -198,6 +198,16 @@
     }
     return chosen.map(t => ({ ...t, done: t.done || !!state.checks[t.id], estimated: true }));
   }
+  // Hedef tarihi en çok bir yıl sonrası olabilir. Boş dönerse tarih uygundur; doluysa kullanıcıya söylenecek neden.
+  const MAX_PLAN_DAYS = 365;
+  function deadlineProblem(start, deadline) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(deadline || '')) return 'Hedef tarihini gün, ay ve yıl olarak seç.';
+    const n = days(start, deadline);
+    if (n < 0) return 'Hedef tarihin geçmişte kalmış. Bugünü ya da sonraki bir günü seç.';
+    if (!(n <= MAX_PLAN_DAYS))
+      return `Hedef tarihin en çok 1 yıl sonrası olabilir. En geç ${day(plusDay(start, MAX_PLAN_DAYS))} seç.`;
+    return '';
+  }
   function validProfile(p) {
     return (
       p &&
@@ -211,7 +221,7 @@
       /^\d{4}-\d{2}-\d{2}$/.test(p.start) &&
       /^\d{4}-\d{2}-\d{2}$/.test(p.deadline) &&
       days(p.start, p.deadline) >= 0 &&
-      days(p.start, p.deadline) <= 365 &&
+      days(p.start, p.deadline) <= MAX_PLAN_DAYS &&
       typeof p.people === 'boolean' &&
       typeof p.employed === 'boolean' &&
       typeof p.job === 'string' &&
@@ -584,6 +594,8 @@
     examTaken,
     doneBefore,
     validProfile,
+    deadlineProblem,
+    MAX_PLAN_DAYS,
     keys,
     validateBackup,
     deviceOnly,

@@ -61,7 +61,7 @@
         Object.keys(s.m?.answers || {}).length > 0 ||
         co.started > 0 ||
         (st.examples || []).length > 0;
-    return `<div id="dashboard-account">${accountCard()}</div><section class="dashboard-hero"><div><span class="eyebrow">${p ? 'Kendi hızında, somut bir sonraki adım' : 'Hazırlığına buradan başla'}</span><h1>${p ? 'Bugün neye<br><em>odaklanalım?</em>' : 'Hedefin belli olsun.<br><em>İlk adımın da.</em>'}</h1><p class="muted">${p ? safe(pos?.name || p.title) + ' · Günde ' + p.minutes + ' dakika. Çalışmalarını kendi deneyiminle ilişkilendir.' : 'Pozisyonunu seç; sınav pratiği, rol kararları ve şirket vakaları için bir çalışma sırası oluştur.'}</p><div class="pillrow">${p ? `<span>${days < 0 ? 'Hedef tarihi geçti' : days === 0 ? 'Hedef günün bugün' : days + ' gün kaldı'}</span><span>${safe(displayDate(p.deadline + 'T12:00Z'))}</span>` : '<span>Sınav, deneyim ve vaka hazırlığı tek yerde</span>'}</div>${p ? btn('#settings', 'Hedefimi düzenle') : ''}</div><article class="next-action" id="dashboard-next"><span class="eyebrow">${p ? 'Sıradaki çalışman' : 'İlk adım · yaklaşık 2 dakika'}</span><h2>${safe(n.title)}</h2><p>${safe(n.detail)}</p><div class="actions">${btn(n.href, p ? 'Kaldığım yerden devam et' : 'Hedefimi belirle', true)}</div><small>${n.minutes || 10} dk çalışma bloğu${p ? ' · ' + btn('#plan', 'Günlük planın tamamı') : ''}</small></article></section>
+    return `<div id="dashboard-account">${accountCard()}</div><section class="dashboard-hero"><div><span class="eyebrow">${p ? 'Kendi hızında, somut bir sonraki adım' : 'Hazırlığına buradan başla'}</span><h1>${p ? 'Bugün neye<br><em>odaklanalım?</em>' : 'Hedefin belli olsun.<br><em>İlk adımın da.</em>'}</h1><p class="muted">${p ? safe(pos?.name || p.title) + ' · Günde ' + p.minutes + ' dakika. Çalışmalarını kendi deneyiminle ilişkilendir.' : 'Pozisyonunu seç; sınav pratiği, rol kararları ve şirket vakaları için bir çalışma sırası oluştur.'}</p><div class="pillrow">${p ? `<span>${days < 0 ? 'Hedef tarihi geçti' : days === 0 ? 'Hedef günün bugün' : days + ' gün kaldı'}</span><span>${safe(displayDate(p.deadline + 'T12:00Z'))}</span>` : '<span>Sınav, deneyim ve vaka hazırlığı tek yerde</span>'}</div>${p ? btn('#settings', 'Hedefimi düzenle') : ''}</div><article class="next-action" id="dashboard-next"><span class="eyebrow">${p ? 'Sıradaki çalışman' : 'İlk adım · yaklaşık 2 dakika'}</span><h2>${safe(n.title)}</h2><p>${safe(n.detail)}</p><div class="actions">${btn(n.href, p ? 'Kaldığım yerden devam et' : 'Hedefimi belirle', true)}</div>${p ? `<small>${n.minutes || 10} dk çalışma bloğu · ${btn('#plan', 'Günlük planın tamamı')}</small>` : ''}</article></section>
 ${hasActivity ? `<section class="card growth-entry"><h2>Cevaplarım bana ne söylüyor?</h2><p>Kendi seçimini, dayanağını ve önce çalışabileceğin iki alanı birlikte incele.</p>${btn('#growth', 'Gelişim raporumu aç', true)}</section>` : ''}${
       p
         ? ''
@@ -86,7 +86,7 @@ ${hasActivity ? `<section class="card growth-entry"><h2>Cevaplarım bana ne söy
       .map(([id, label]) => `<option value="${id}">${safe(label)}</option>`)
       .join(
         ''
-      )}</select></label><label class="field">Hazırlık hedef tarihin<input name="deadline" type="date" required min="${AA.today()}" value="${AA.plusDay(AA.today(), 14)}"></label><label class="field">Günlük çalışma süren<select name="minutes">${[15, 30, 45, 60, 90].map(n => `<option value="${n}" ${n === 30 ? 'selected' : ''}>${n} dakika</option>`).join('')}</select></label><p>Yönetim pozisyonlarında sorumluluk kapsamı yönetim olarak kaydedilir. Başlangıç tarihi bugün olur. İlanı ve diğer ayrıntıları hedef ayarlarından sonra ekleyebilirsin.</p><p class="muted">Yazdıkların bu cihazda tutulur. Hesaba kaydetme ve dosya teslimi ayrı işlemdir; dosyalarını sen, yönetici ve atanmış değerlendirici görebilir.</p><button class="primary">Planımı oluştur</button><p id="quick-start-status" role="status"></p></form>${btn('#settings', 'Ayrıntılı hedef ayarları')}`;
+      )}</select></label><label class="field">Hazırlık hedef tarihin<input name="deadline" type="date" required min="${AA.today()}" max="${AA.plusDay(AA.today(), AA.MAX_PLAN_DAYS)}" value="${AA.plusDay(AA.today(), 14)}"><small class="muted">En çok 1 yıl sonrası.</small></label><label class="field">Günlük çalışma süren<select name="minutes">${[15, 30, 45, 60, 90].map(n => `<option value="${n}" ${n === 30 ? 'selected' : ''}>${n} dakika</option>`).join('')}</select></label><p>Yönetim pozisyonlarında sorumluluk kapsamı yönetim olarak kaydedilir. Başlangıç tarihi bugün olur. İlanı ve diğer ayrıntıları hedef ayarlarından sonra ekleyebilirsin.</p><p class="muted">Yazdıkların bu cihazda tutulur. Hesaba kaydetme ve dosya teslimi ayrı işlemdir; dosyalarını sen, yönetici ve atanmış değerlendirici görebilir.</p><button class="primary">Planımı oluştur</button><p id="quick-start-status" role="status"></p></form>${btn('#settings', 'Ayrıntılı hedef ayarları')}`;
   }
   // Zorunlu üç alan açık durur; anlatımı güçlendiren alanlar katlanır bölümdedir (doluysa açık gelir).
   const REQUIRED = ['situation', 'action', 'result'];
@@ -197,7 +197,7 @@ ${hasActivity ? `<section class="card growth-entry"><h2>Cevaplarım bana ne söy
     if (!box || box.contains(document.activeElement)) return;
     const n = E.next(st, AA.snapshot(localStorage)),
       p = st.profile;
-    box.innerHTML = `<span class="eyebrow">${p ? 'Sıradaki çalışman' : 'İlk adım · yaklaşık 2 dakika'}</span><h2>${safe(n.title)}</h2><p>${safe(n.detail)}</p><div class="actions">${btn(n.href, p ? 'Kaldığım yerden devam et' : 'Hedefimi belirle', true)}</div><small>${n.minutes || 10} dk çalışma bloğu${p ? ' · ' + btn('#plan', 'Günlük planın tamamı') : ''}</small>`;
+    box.innerHTML = `<span class="eyebrow">${p ? 'Sıradaki çalışman' : 'İlk adım · yaklaşık 2 dakika'}</span><h2>${safe(n.title)}</h2><p>${safe(n.detail)}</p><div class="actions">${btn(n.href, p ? 'Kaldığım yerden devam et' : 'Hedefimi belirle', true)}</div>${p ? `<small>${n.minutes || 10} dk çalışma bloğu · ${btn('#plan', 'Günlük planın tamamı')}</small>` : ''}`;
     const co = AA.caseOverview(st),
       counts = document.getElementById('dashboard-case-progress');
     if (counts)
@@ -210,7 +210,15 @@ ${hasActivity ? `<section class="card growth-entry"><h2>Cevaplarım bana ne söy
         ' insan incelemesi bulunan vaka.';
   }
   function bind() {
-    document.getElementById('quick-start')?.addEventListener('submit', ev => {
+    const quick = document.getElementById('quick-start');
+    // Tarayıcı max sınırını aşan tarihte formu göndermez, yalnız kendi balonunu gösterir; neden formda da yazar.
+    quick?.querySelector('[name="deadline"]')?.addEventListener('invalid', ev => {
+      document.getElementById('quick-start-status').textContent = AA.deadlineProblem(
+        AA.today(),
+        ev.currentTarget.value
+      );
+    });
+    quick?.addEventListener('submit', ev => {
       ev.preventDefault();
       const f = Object.fromEntries(new FormData(ev.currentTarget)),
         pos = Positions.get(f.positionId);
@@ -228,7 +236,8 @@ ${hasActivity ? `<section class="card growth-entry"><h2>Cevaplarım bana ne söy
         job: '',
       };
       if (!AA.validProfile(p)) {
-        document.getElementById('quick-start-status').textContent = 'Pozisyonu, tarihi ve süreyi kontrol et.';
+        document.getElementById('quick-start-status').textContent =
+          AA.deadlineProblem(p.start, p.deadline) || 'Pozisyonu, tarihi ve süreyi kontrol et.';
         return;
       }
       const old = state;

@@ -40,5 +40,11 @@ export const MIGRATIONS = [
     "statements": [
       "CREATE TABLE `pilot_assignments` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`submission_id` text NOT NULL,\n\t`reviewer_id` text NOT NULL,\n\t`previous_reviewer_id` text,\n\t`assigned_by` text NOT NULL,\n\t`created` text NOT NULL\n)"
     ]
+  },
+  {
+    "tag": "0006_withdrawals",
+    "statements": [
+      "CREATE TABLE `pilot_withdrawals` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`submission_id` text NOT NULL,\n\t`user_id` text NOT NULL,\n\t`case_id` text NOT NULL,\n\t`version` text NOT NULL,\n\t`reviewer_id` text,\n\t`submitted` text NOT NULL,\n\t`created` text NOT NULL\n)"
+    ]
   }
 ];

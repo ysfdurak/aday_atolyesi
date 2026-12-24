@@ -2,6 +2,8 @@
 
 ## Yayımlanmamış · 18 Aralık 2026 (gece ön testi)
 
+- **Yanlış dosya geri çekilir (24 Aralık 2026, ADY-06):** Aday, geri bildirim taslağı açılmadan önce kendi teslimini "Teslimi geri çek" ile siler. Dosya ve kayıt gider; yeni `pilot_withdrawals` tablosunda dosya adı olmadan iz kalır ve yönetici ekranında listelenir. Üstüne revizyon gönderilmişse önce son revizyon çekilir. Veritabanı göçü: `drizzle/0006_withdrawals.sql` (`tests/check-geri-cek.mjs`).
+- **Kör değerlendirme yöneticiyi de kapsar (24 Aralık 2026, ADY-04):** Yönetici atanmamış teslimi puanlamak için önce kendine atar; o vaka zincirinde aday e-postası, dosya adı ve arama, geri bildirim yayımlanana kadar onda da kapalıdır. Eskiden kimliği görerek puanlıyordu (`tests/check-kor-yonetici.mjs`).
 - **Hedef tarihi nedenini söyler (24 Aralık 2026, ADY-05):** Bir yıldan uzak tarih seçilince form yalnız "tarihi kontrol et" diyordu. Sınır artık alanın altında yazar, takvim daha uzağı seçtirmez, ileti en geç tarihi verir (`tests/check-hedef-tarihi.cjs`).
 - **İlk adım kartında süre bir kez yazar (24 Aralık 2026, ADY-07):** "Yaklaşık 2 dakika" varken altta "2 dk çalışma bloğu" da yazıyordu.
 - **Docker denemesi (24 Aralık 2026):** `kurulum/duman-testi.sh` günlüğü önce değişkene alır; `docker logs | grep -q` pipefail altında doğru sonucu yanlış sayabiliyordu.

@@ -2,6 +2,7 @@
 
 ## Yayımlanmamış · 18 Aralık 2026 (gece ön testi)
 
+- **Yönetici devri (24 Aralık 2026):** yönetici ikinci bir yönetici atayabilir ya da başka yöneticinin rolünü düşürebilir; son yönetici ve kurulum ayarındaki kişi düşürülemez. `PILOT_OWNER_EMAIL` her girişte denetlenir: ayar değişince daha önce aday olarak girmiş kişi de yönetici olur.
 - **Ortak çatı (22 Aralık 2026):** Ortak arayüz ve arama parçaları bağlandı: vaka araması I/ı farkına takılmaz, odaktaki sayı alanı tekerlekle değişmez.
 - **Pilot verisi Türkçe Excel'den okunur (22 Aralık 2026):** Mizaç araştırma merkezindeki CSV yüklemesi ortak çatının içe aktarma paketini kullanır (`web/ice-aktarma.js`). Noktalı virgüllü ve Windows-1254 dosya okunur; `0,2` yazılan form sürümü `0.2` sayılır (önceden bütün kayıtlar "sürüm dışı" oluyordu).
 - **Ölçüm: işlemler (21 Aralık 2026):** panelde yalnız ekran vardı. `web/olcum.js` resmî demoda üç motor işlevini sayfa hazır olunca sarmalar; işlev hatasız biterse oturumda bir kez `islem:vaka_gonderdi` (`CaseEngine.submit`), `islem:prova_tamamladi` (`Rehearsal.complete`), `islem:pozisyon_secti` (`Positions.save`) gider. Hata atan çağrı sayılmaz. Cevap, metin ve pozisyon adı gitmez. Deneme: resmî adres yerel dosyalara yönlendirildi, geçerli pozisyon kaydı sayıldı, geçersiz vaka gönderimi sayılmadı.

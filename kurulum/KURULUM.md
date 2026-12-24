@@ -59,7 +59,9 @@ Cloudflare panosunda Workers → `aday-atolyesi-kurum` → **Settings → Domain
 ## 5. İlk giriş ve roller
 
 `PILOT_OWNER_EMAIL`'deki kişi Access'ten geçip ilk açtığında **yönetici** olur; diğerleri **aday** olarak açılır. Yönetici,
-değerlendiricileri uygulamadan atar. Kabul adımları: `docs/PREPILOT-ACCEPTANCE.md`.
+değerlendiricileri ve ikinci yöneticiyi uygulamadan atar (kimse kendi rolünü değiştiremez, son yönetici düşürülemez).
+Yönetici ayrıldıysa `PILOT_OWNER_EMAIL`'i yeni kişiye çevirin: o kişi bir sonraki girişinde yönetici olur; eskisinin rolünü
+o zaman uygulamadan düşürür. Kabul adımları: `docs/PREPILOT-ACCEPTANCE.md`.
 
 ## 6. BT için: veri nerede, dışarıya ne gider?
 

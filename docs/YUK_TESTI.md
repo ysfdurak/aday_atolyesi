@@ -29,8 +29,10 @@ güncellemesi, ~30 sorgu). Alanlar kurulduktan sonraki ikinci ölçümde işlem 
 Canlıda Workers istekleri ayrı izolelerde çalıştırdığından tek süreçteki bu sıra beklemesi olmaz; darboğaz orada D1'e
 yazılan kurulum sorgularıdır.
 
-**Önerilen iyileştirme (sırada):** örnek alan kurulumundaki sorguları `db.batch` ile tek seferde göndermek ya da
-örnekleri hazır satırlar olarak kopyalamak. Beklenen etki: ilk isteğin süresi ve D1 yazma sayısı birkaç kat azalır.
+**25 Aralık 2026:** Gece koşusunda (51712895048) iki denemede de hata %16-17 çıktı; `op:me` p95 30 sn (zaman aşımı). Bir gün
+önceki yeşil koşuda da 5,9 sn'ydi, yani sınırdaydı. #98 ve #100 alan kurulumunu 60'tan 66 gidişe çıkarmıştı. Kurulum tek
+`db.batch` işlemine alındı ve dizinler eklendi: 66 → 5 gidiş; 1500. alanın kurulumu 10-13 ms → 0,6 ms (yerel SQLite, yalnız
+sorgu süresi). Gidiş bütçesini her PR'da `tests/check-vitrin-kurulum.mjs` denetler.
 
 ## Ajan
 

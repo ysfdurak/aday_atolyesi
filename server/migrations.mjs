@@ -46,5 +46,14 @@ export const MIGRATIONS = [
     "statements": [
       "CREATE TABLE `pilot_withdrawals` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`submission_id` text NOT NULL,\n\t`user_id` text NOT NULL,\n\t`case_id` text NOT NULL,\n\t`version` text NOT NULL,\n\t`reviewer_id` text,\n\t`submitted` text NOT NULL,\n\t`created` text NOT NULL\n)"
     ]
+  },
+  {
+    "tag": "0007_indexes",
+    "statements": [
+      "CREATE INDEX `pilot_assignments_submission_id` ON `pilot_assignments` (`submission_id`);",
+      "CREATE INDEX `pilot_learning_user_id` ON `pilot_learning` (`user_id`);",
+      "CREATE INDEX `pilot_submissions_user_id` ON `pilot_submissions` (`user_id`);",
+      "CREATE INDEX `pilot_submissions_reviewer_id` ON `pilot_submissions` (`reviewer_id`)"
+    ]
   }
 ];

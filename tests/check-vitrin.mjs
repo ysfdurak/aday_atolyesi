@@ -30,6 +30,18 @@ const objects = new Map();
 const env = {
   AA_VITRIN: '1',
   DB: {
+    async batch(list) {
+      sqlite.exec('BEGIN');
+      try {
+        const out = [];
+        for (const s of list) out.push(await s.run());
+        sqlite.exec('COMMIT');
+        return out;
+      } catch (err) {
+        sqlite.exec('ROLLBACK');
+        throw err;
+      }
+    },
     prepare(sql) {
       let args = [];
       return {

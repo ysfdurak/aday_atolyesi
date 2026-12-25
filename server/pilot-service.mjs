@@ -22,7 +22,7 @@ const keys = [
   'rol-atolyesi-v1',
   'rol-atolyesi-profile-events-v1',
 ];
-const types = {
+export const types = {
   pdf: 'application/pdf',
   docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -320,12 +320,15 @@ export async function handlePilot(request, env) {
      * bozulmasın); değerlendirici yalnız kendine atananı, yönetici atanmamış ya da kendine atanmış teslimi değerlendirir.
      * Başkasına atanmış teslimi yönetici önce kendine atar: "başkası adına onay yok, önce devral" (atama izi kalır).
      */
-    const blindOn = await blindReview(db, scope);
+    // Yalnız ayara bakan uçlar sorar (yük testi, 25 Aralık 2026): her istekte okunurken ilerleme ve kayıt uçları da boşuna
+    // bir veritabanı gidişi daha yapıyordu. İstek içinde bir kez okunur.
+    let blindAsked;
+    const blindOn = () => (blindAsked ??= blindReview(db, scope));
     /** Bu satırın sahibi, isteği yapan değerlendiriciden (yönetici dahil) gizlenir mi? */
     const chainKey = r => JSON.stringify([r.user_id, r.case_id, r.version]);
     let adminBlind;
     const hidden = async row => {
-      if (!blindOn || row.user_id === uid) return false;
+      if (row.user_id === uid || !(await blindOn())) return false;
       if (!admin) return true;
       adminBlind ??= new Set(
         (
@@ -339,7 +342,7 @@ export async function handlePilot(request, env) {
       );
       return adminBlind.has(chainKey(row));
     };
-    const reviewGate = row => {
+    const reviewGate = async row => {
       if (!row) fail('Bu teslim için yetkin yok.', 403);
       if (row.user_id === uid)
         fail(
@@ -350,7 +353,7 @@ export async function handlePilot(request, env) {
       if (!canReview) fail('Değerlendirme yetkin yok.', 403);
       if (row.reviewer_id === uid) return;
       // Kör değerlendirmede yönetici de önce kendine atar; atanmamış teslimi kimliği görerek puanlayamaz.
-      if (admin && !row.reviewer_id && blindOn)
+      if (admin && !row.reviewer_id && (await blindOn()))
         fail(
           'Kör değerlendirme açık. Değerlendirmek için teslimi önce kendine ata; aday kimliği sende de gizlenir.',
           409,
@@ -381,7 +384,7 @@ export async function handlePilot(request, env) {
         now,
         catalog,
         reviewCatalog,
-        { maskName: blindOn ? async row => ((await hidden(row)) ? maskedName : null) : null }
+        { maskName: async row => ((await hidden(row)) ? maskedName : null) }
       );
     if (op === 'settings' && method === 'POST') {
       if (!admin) fail('Yetkin yok.', 403);
@@ -404,7 +407,7 @@ export async function handlePilot(request, env) {
         ...(scope ? { vitrinCases: SAMPLES.map(x => x.case) } : {}),
         // Ölçütler yalnız değerlendirme yetkisi olanlara gönderilir.
         ...(canReview ? { rubrics: reviewCatalog } : {}),
-        blindReview: blindOn,
+        blindReview: await blindOn(),
         maxBytes: MAX,
         maxFiles: 100,
         maxStorageBytes: 262144000,
@@ -666,7 +669,7 @@ export async function handlePilot(request, env) {
           .prepare("SELECT * FROM pilot_submissions WHERE id=? AND user_id LIKE '%' || ?")
           .bind(text(b.id, 100), scope)
           .first();
-      reviewGate(row);
+      await reviewGate(row);
       const key = uid + '/' + row.id;
       if (method === 'GET') {
         const draft = await db
@@ -799,7 +802,8 @@ export async function handlePilot(request, env) {
     if (op === 'submissions' && method === 'GET') {
       // Kuyruk (liste=1): bekleyenler önce ve en eskisi başta; liste kesilirse toplam da söylenir. Yeniden eskiye
       // kesilen 200 satırda en uzun bekleyen aday kuyruktan düşüyordu (denetim ADY-02).
-      const paged = canReview && url.searchParams.get('liste') === '1',
+      const blind = await blindOn(),
+        paged = canReview && url.searchParams.get('liste') === '1',
         { q, ascii, offset } = paging(url),
         search = paged && admin ? q : '',
         cases = search
@@ -809,16 +813,16 @@ export async function handlePilot(request, env) {
         visibleArgs = [scope, ...(admin ? [] : [uid, uid, canReview ? 1 : 0])],
         // Gizlenen teslim ad ya da e-posta aranınca çıkmaz; yoksa arama kimliği ele verir.
         found = search
-          ? ` AND ((${blindOn ? `NOT ${ADMIN_BLIND} AND ` : ''}(instr(lower(m.email),?)>0 OR instr(lower(s.name),?)>0)) OR lower(s.id)=?${cases.length ? ` OR s.case_id IN (${cases.map(() => '?').join(',')})` : ''})`
+          ? ` AND ((${blind ? `NOT ${ADMIN_BLIND} AND ` : ''}(instr(lower(m.email),?)>0 OR instr(lower(s.name),?)>0)) OR lower(s.id)=?${cases.length ? ` OR s.case_id IN (${cases.map(() => '?').join(',')})` : ''})`
           : '',
-        foundArgs = search ? [...(blindOn ? [uid, uid] : []), ascii, ascii, search, ...cases] : [];
+        foundArgs = search ? [...(blind ? [uid, uid] : []), ascii, ascii, search, ...cases] : [];
       const rows = await db
         .prepare(
           `SELECT s.rowid AS sequence,s.id,s.user_id,s.case_id,s.version,s.name,s.size,s.created,s.parent_id,s.revision_note,s.reviewer_id,rv.role AS reviewer_role,s.outputs,m.email,r.payload AS feedback,r.created AS reviewed${admin ? ',(SELECT pm.email FROM pilot_assignments a LEFT JOIN pilot_members pm ON pm.id=a.previous_reviewer_id WHERE a.submission_id=s.id AND a.previous_reviewer_id IS NOT NULL ORDER BY a.created DESC,a.rowid DESC LIMIT 1) AS previous_reviewer_email' : ''} FROM pilot_submissions s JOIN pilot_members m ON m.id=s.user_id LEFT JOIN pilot_members rv ON rv.id=s.reviewer_id LEFT JOIN pilot_reviews r ON r.submission_id=s.id WHERE ${visible}${found} ORDER BY ${canReview ? 'r.id IS NOT NULL,CASE WHEN r.id IS NULL THEN s.created END,' : ''}s.created DESC,s.rowid DESC LIMIT ${PAGE} OFFSET ${offset}`
         )
         .bind(...visibleArgs, ...foundArgs)
         .all();
-      const key = blindOn ? await loadPseudonymKey(db) : null;
+      const key = blind ? await loadPseudonymKey(db) : null;
       const list = await Promise.all(
         rows.results.map(async r => {
           const out = {
@@ -1067,7 +1071,7 @@ export async function handlePilot(request, env) {
           .prepare("SELECT * FROM pilot_submissions WHERE id=? AND user_id LIKE '%' || ?")
           .bind(text(b.id, 100), scope)
           .first();
-      reviewGate(row);
+      await reviewGate(row);
       const outputs = JSON.parse(row.outputs);
       if (!Array.isArray(b.items) || b.items.length !== outputs.length)
         fail('Her çıktı için geri bildirim yaz.');

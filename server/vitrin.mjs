@@ -12,7 +12,10 @@
 //   bildirimle, biri gecikmiş) yüklenir.
 // - Her gece (wrangler.jsonc → triggers.crons) bütün kayıtlar ve dosyalar silinir; alanlar bir sonraki
 //   istekte örneklerle yeniden kurulur.
-import { handlePilot } from './pilot-service.mjs';
+import { types } from './pilot-service.mjs';
+import { rubricFor, validateCriteria } from './review-model.mjs';
+import catalog from './pilot-catalog.json' with { type: 'json' };
+import reviewCatalog from './pilot-review-catalog.json' with { type: 'json' };
 import { DEFAULT_HEADERS } from './identity.mjs';
 import { MIGRATIONS } from './migrations.mjs';
 import { SAMPLES } from './vitrin-samples.mjs';
@@ -205,100 +208,146 @@ export const resetSchemaCache = () => {
 };
 
 // ---- Örnek veri ----
-async function as(env, user, op, { method = 'POST', body, query = '' } = {}) {
-  const headers = new Headers({
-    [DEFAULT_HEADERS.id]: user.id,
-    [DEFAULT_HEADERS.email]: user.email,
-    origin: 'https://vitrin.local',
-  });
-  if (body && !(body instanceof Uint8Array)) headers.set('Content-Type', 'application/json');
-  const res = await handlePilot(
-    new Request('https://vitrin.local/api/pilot?op=' + op + query, {
-      method,
-      headers,
-      body: body instanceof Uint8Array ? body : body ? JSON.stringify(body) : undefined,
-    }),
-    env
-  );
-  if (!res.ok) throw Error(`Vitrin örnek verisi yüklenemedi (${op}): ${res.status} ${await res.text()}`);
-  return res.json();
-}
+const SAMPLE_REVIEW = {
+  summary:
+    'Karma etkisini doğru ayırmışsın ve hesapların doğru paydayla yapılmış. Öncelikli gelişim alanı: önerinin kimin onayına gittiğini ve hangi tarihte ölçüleceğini netleştirmek.',
+  items: [
+    [
+      'Sonuç ilk cümlede açık; iki kanalın da iyileştiği ve düşüşün karmadan geldiği doğru gösterilmiş.',
+      '1. bölüm, ilk paragraf',
+      'Karar önerisini ve onay makamını tek cümleyle ekle.',
+    ],
+    [
+      'Üç oranın hesabı doğru ve paydalar açıkça yazılmış.',
+      '2. bölüm, hesap satırları',
+      'Hesapları tablo olarak ayrı ekte ver.',
+    ],
+    [
+      'Adımlar ve sorumlu var; karma değişiminin nedenini araştırma adımının ölçütü belirsiz.',
+      '3. bölüm, 2. hafta',
+      'Araştırmanın sonucunu nasıl ölçeceğini yaz.',
+    ],
+    [
+      'Akış mantıklı; dördüncü slaytta istenen karar tek cümleyle yazılmalı.',
+      '4. bölüm, 4. madde',
+      'Onay istenen kararı slayt başlığı yap.',
+    ],
+  ],
+  levels: [3, 2, 2, 1],
+};
+const sampleFeedback = c => ({
+  summary: SAMPLE_REVIEW.summary,
+  items: c.outputs.map((output, i) => {
+    const [observation, evidence, next] = SAMPLE_REVIEW.items[i] || [
+      'Çıktı istenen yapıda.',
+      'Dosya',
+      'Bir sonraki revizyonda netleştir.',
+    ];
+    return { output, observation, evidence, next };
+  }),
+  criteria: validateCriteria(
+    rubricFor(reviewCatalog, c.id, c.version).map((_, i) => ({
+      level: SAMPLE_REVIEW.levels[i] ?? 2,
+      note: i === 0 ? '1. bölüm' : '',
+    })),
+    rubricFor(reviewCatalog, c.id, c.version),
+    { publish: true }
+  ),
+});
 
-/** Bir ziyaretçi alanına örnek kayıtları yükler: kendi yöneticisi, değerlendiricisi ve üç kurgusal aday. */
+/**
+ * Bir ziyaretçi alanına örnek kayıtları yükler: kendi yöneticisi, değerlendiricisi ve üç kurgusal aday.
+ * Satırlar tek toplu işlemde (db.batch) yazılır. Eskiden her kayıt uygulamanın kendi uçlarından geçiyordu: alan başına 66
+ * veritabanı gidişi. Gece yük testinde (25 Aralık 2026) 1000 ziyaretçinin ilk istekleri 30 sn'yi aştı, %17 hata oldu.
+ * Satırların uygulama uçlarının yazdığıyla aynı olduğunu tests/check-vitrin-kurulum.mjs denetler.
+ */
 export async function seed(env, scope, now = Date.now()) {
-  const db = env.DB;
-  const admin = account('admin', scope),
-    reviewer = account('reviewer', scope);
-  const stampNow = new Date(now).toISOString();
-  for (const m of [admin, reviewer])
-    await db
-      .prepare('INSERT OR IGNORE INTO pilot_members (id,email,role,created) VALUES (?,?,?,?)')
-      .bind(m.id, m.email, m.role, stampNow)
-      .run();
-  const catalog = (await as(env, admin, 'me', { method: 'GET' })).cases;
-  const ids = [];
-  for (const [i, s] of SAMPLES.entries()) {
-    const c = catalog.find(x => x.id === s.case);
-    const user = { id: `vitrin-ornek-${i + 1}-${scope}`, email: `ornek-${i + 1}@ornek.vitrin.aday-atolyesi` };
-    await as(env, user, 'me', { method: 'GET' });
-    const r = await as(env, user, 'submit', {
-      query: `&case=${c.id}&version=${encodeURIComponent(c.version)}&name=${encodeURIComponent(s.name)}&confirmed=yes`,
-      body: SAMPLE_FILES[i].bytes,
-    });
-    ids.push(r.id);
-  }
+  const db = env.DB,
+    admin = account('admin', scope),
+    reviewer = account('reviewer', scope),
+    day = 86400000,
+    hour = 3600000,
+    stamp = ms => new Date(now - ms).toISOString(),
+    stampNow = stamp(0);
   // 1: yayımlanmış ölçütlü geri bildirim · 2: değerlendiricide bekliyor (hedef süre aşıldı) · 3: atanmamış
-  await as(env, admin, 'assign', { body: { id: ids[0], reviewer: reviewer.id } });
-  await as(env, admin, 'assign', { body: { id: ids[1], reviewer: reviewer.id } });
-  const me = await as(env, reviewer, 'me', { method: 'GET' });
-  const first = (await as(env, reviewer, 'submissions', { method: 'GET' })).find(r => r.id === ids[0]);
-  const rubric = me.rubrics.find(x => x.id === first.case_id && x.version === first.version).rubric;
-  await as(env, reviewer, 'review', {
-    body: {
-      id: ids[0],
-      summary:
-        'Karma etkisini doğru ayırmışsın ve hesapların doğru paydayla yapılmış. Öncelikli gelişim alanı: önerinin kimin onayına gittiğini ve hangi tarihte ölçüleceğini netleştirmek.',
-      items: first.outputs.map((o, i) => ({
-        observation:
-          [
-            'Sonuç ilk cümlede açık; iki kanalın da iyileştiği ve düşüşün karmadan geldiği doğru gösterilmiş.',
-            'Üç oranın hesabı doğru ve paydalar açıkça yazılmış.',
-            'Adımlar ve sorumlu var; karma değişiminin nedenini araştırma adımının ölçütü belirsiz.',
-            'Akış mantıklı; dördüncü slaytta istenen karar tek cümleyle yazılmalı.',
-          ][i] || 'Çıktı istenen yapıda.',
-        evidence:
-          ['1. bölüm, ilk paragraf', '2. bölüm, hesap satırları', '3. bölüm, 2. hafta', '4. bölüm, 4. madde'][
-            i
-          ] || 'Dosya',
-        next:
-          [
-            'Karar önerisini ve onay makamını tek cümleyle ekle.',
-            'Hesapları tablo olarak ayrı ekte ver.',
-            'Araştırmanın sonucunu nasıl ölçeceğini yaz.',
-            'Onay istenen kararı slayt başlığı yap.',
-          ][i] || 'Bir sonraki revizyonda netleştir.',
-      })),
-      criteria: rubric.map((_, i) => ({ level: [3, 2, 2, 1][i] ?? 2, note: i === 0 ? '1. bölüm' : '' })),
-    },
-  });
-  // Tarihleri bugüne göre ayarla: örnekler canlı bir kuyruk gibi görünsün.
-  const day = 86400000,
-    stamp = ms => new Date(now - ms).toISOString();
-  const dates = [
-    [ids[0], stamp(6 * day), stamp(5 * day)],
-    [ids[1], stamp(4 * day + 3 * 3600000), null],
-    [ids[2], stamp(1 * day + 2 * 3600000), null],
+  const plan = [
+    { created: stamp(6 * day), reviewer: reviewer.id, reviewed: stamp(5 * day) },
+    { created: stamp(4 * day + 3 * hour), reviewer: reviewer.id },
+    { created: stamp(day + 2 * hour), reviewer: null },
   ];
-  for (const [id, created, reviewed] of dates) {
-    await db.prepare('UPDATE pilot_submissions SET created=? WHERE id=?').bind(created, id).run();
-    if (reviewed)
-      await db.prepare('UPDATE pilot_reviews SET created=? WHERE submission_id=?').bind(reviewed, id).run();
-  }
-  await db
-    .prepare('INSERT OR REPLACE INTO pilot_settings(key,value,updated) VALUES (?,?,?)')
-    .bind('vitrin_seeded:' + scope, stampNow, stampNow)
-    .run();
-  return ids;
+  const samples = SAMPLES.map((s, i) => {
+    const id = crypto.randomUUID(),
+      user = `vitrin-ornek-${i + 1}-${scope}`,
+      bytes = SAMPLE_FILES[i].bytes;
+    return {
+      ...plan[i],
+      id,
+      user,
+      email: `ornek-${i + 1}@ornek.vitrin.aday-atolyesi`,
+      c: catalog.find(x => x.id === s.case),
+      name: s.name,
+      bytes,
+      mime: types[s.name.split('.').at(-1)],
+      fileKey: `pilot/${user}/${id}/${crypto.randomUUID()}`,
+    };
+  });
+  // Önce dosyalar: dosyası olmayan teslim satırı hiç oluşmaz.
+  await Promise.all(
+    samples.map(s => env.BUCKET.put(s.fileKey, s.bytes, { httpMetadata: { contentType: s.mime } }))
+  );
+  // Kurulum sürerken aynı alandan ikinci istek hesabı 'candidate' olarak açmış olabilir: rol burada düzeltilir.
+  const member = (id, email, role) =>
+    db
+      .prepare(
+        'INSERT INTO pilot_members (id,email,role,created) VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET role=excluded.role'
+      )
+      .bind(id, email, role, stampNow);
+  await db.batch([
+    ...[admin, reviewer].map(m => member(m.id, m.email, m.role)),
+    ...samples.map(s => member(s.user, s.email, 'candidate')),
+    ...samples.map(s =>
+      db
+        .prepare(
+          'INSERT INTO pilot_submissions(id,user_id,case_id,version,name,file_key,size,mime,created,parent_id,revision_note,reviewer_id,outputs) VALUES (?,?,?,?,?,?,?,?,?,NULL,?,?,?)'
+        )
+        .bind(
+          s.id,
+          s.user,
+          s.c.id,
+          s.c.version,
+          s.name,
+          s.fileKey,
+          s.bytes.length,
+          s.mime,
+          s.created,
+          '',
+          s.reviewer,
+          JSON.stringify(s.c.outputs)
+        )
+    ),
+    ...samples
+      .filter(s => s.reviewer)
+      .map(s =>
+        db
+          .prepare(
+            'INSERT INTO pilot_assignments(id,submission_id,reviewer_id,previous_reviewer_id,assigned_by,created) VALUES (?,?,?,NULL,?,?)'
+          )
+          .bind(crypto.randomUUID(), s.id, s.reviewer, admin.id, stampNow)
+      ),
+    ...samples
+      .filter(s => s.reviewed)
+      .map(s =>
+        db
+          .prepare(
+            'INSERT INTO pilot_reviews(id,submission_id,reviewer_id,payload,created) VALUES (?,?,?,?,?)'
+          )
+          .bind(crypto.randomUUID(), s.id, s.reviewer, JSON.stringify(sampleFeedback(s.c)), s.reviewed)
+      ),
+    db
+      .prepare('INSERT OR REPLACE INTO pilot_settings(key,value,updated) VALUES (?,?,?)')
+      .bind('vitrin_seeded:' + scope, stampNow, stampNow),
+  ]);
+  return samples.map(s => s.id);
 }
 
 // Bu Worker örneğinde örnekleri hazır olan alanlar. Gece sıfırlaması başka bir örnekte çalışabileceği
@@ -315,7 +364,7 @@ async function claimSeeding(db, scope, now) {
     .run();
   return claim.meta.changes === 1;
 }
-// Kötüye kullanım sınırı: her yeni alan D1'e ~25 yazma ve R2'ye 3 dosya demektir. Otomatik betikle sınırsız alan
+// Kötüye kullanım sınırı: her yeni alan D1'e ~15 satır ve R2'ye 3 dosya demektir. Otomatik betikle sınırsız alan
 // açılıp günlük kota tüketilmesin diye günde en fazla MAX_SCOPES_DAY, aynı IP'den saatte en fazla MAX_SCOPES_IP_HOUR
 // yeni alan kurulur. Sayaçlar pilot_settings'te tutulur ve gece sıfırlamasında silinir.
 export const MAX_SCOPES_DAY = 1500;
@@ -326,8 +375,9 @@ async function ipKey(ip, now) {
   return `vitrin_ip:${h}:${Math.floor(now / 3600000)}`;
 }
 async function allowNewScope(db, ip, now) {
+  // Aralık koşulu birincil anahtarı kullanır; LIKE … ESCAPE bütün ayarları tarıyordu (';' ':' işaretinden sonra gelir).
   const day = await db
-    .prepare("SELECT COUNT(*) AS n FROM pilot_settings WHERE key LIKE 'vitrin\\_seeded:%' ESCAPE '\\'")
+    .prepare("SELECT COUNT(*) AS n FROM pilot_settings WHERE key>='vitrin_seeded:' AND key<'vitrin_seeded;'")
     .first();
   if (day.n >= MAX_SCOPES_DAY) return false;
   if (!ip) return true;

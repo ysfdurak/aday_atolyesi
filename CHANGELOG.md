@@ -1,6 +1,6 @@
 # Sürüm geçmişi
 
-## Yayımlanmamış · 18 Aralık 2026 (gece ön testi)
+## 0.26.0 · 26 Aralık 2026
 
 - **Demo alanı hızlı kurulur (25 Aralık 2026):** Gece yük testinde 1000 ziyaretçide isteklerin %17'si hata verdi. Her yeni ziyaretçinin örnek alanı 66 ayrı veritabanı gidişiyle kuruluyor, kişi sorguları dizinsiz olduğu için süre alan sayısıyla büyüyordu. Satırlar artık tek toplu işlemde yazılır (5 gidiş); yarıda kalan kurulum satır bırakmaz. Teslim, atama ve öğrenme tablolarına dizin eklendi, kör değerlendirme ayarı yalnız gereken uçta okunur; bunlar kurum kurulumunu da hızlandırır. Veritabanı göçü: `drizzle/0007_indexes.sql` (`tests/check-vitrin-kurulum.mjs`).
 - **Yanlış dosya geri çekilir (24 Aralık 2026, ADY-06):** Aday, geri bildirim taslağı açılmadan önce kendi teslimini "Teslimi geri çek" ile siler. Dosya ve kayıt gider; yeni `pilot_withdrawals` tablosunda dosya adı olmadan iz kalır ve yönetici ekranında listelenir. Üstüne revizyon gönderilmişse önce son revizyon çekilir. Veritabanı göçü: `drizzle/0006_withdrawals.sql` (`tests/check-geri-cek.mjs`).

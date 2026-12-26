@@ -12,7 +12,7 @@ Yaşayan belge: kod değişince aynı değişiklikte güncellenir. Kurulum ve ve
 | **Kimin için** | Aday (kendi çalışmasını düzenler), İK değerlendiricisi (atanmış teslimi inceler), pilot yöneticisi (atar, ayarları yönetir) |
 | **Canlı adres** | https://aday.ysfdurak.com (rol seçerek şifresiz giriş; her ziyaretçinin alanı ayrı, her gece silinir) |
 | **Teknoloji** | Cloudflare Workers, D1 (SQLite), R2 (dosya); arayüz düz JavaScript |
-| **Sürüm** | 0.25.0 |
+| **Sürüm** | 0.26.0 |
 | **Durum** | Uygulama canlıda. Gerçek aday pilotu yapılmadı ([PREPILOT-ACCEPTANCE.md](PREPILOT-ACCEPTANCE.md)) |
 
 İçerik sayıları (24 Aralık 2026'da kaynak dosyalardan sayıldı; Mizaç satırı README'den):
@@ -312,6 +312,7 @@ CI'da ayrıca kod denetimi, Word/Excel paket denetimi, derleme, Docker denemesi 
 | Tarih | Değişiklik |
 | --- | --- |
 | 24 Aralık 2026 | Aday teslimini geri çekebiliyor (ADY-06); kör değerlendirme yöneticiyi de kapsıyor (ADY-04) |
+| 26 Aralık 2026 | 0.26.0: kör değerlendirme yöneticide, teslim geri çekme, yönetici devri, hızlı demo alanı |
 | 24 Aralık 2026 | Rehber yazıldı. Hedef tarihi sınırı formda ve iletide (ADY-05); ilk adım kartında süre bir kez (ADY-07) |
 | 24 Aralık 2026 | Kuyruk 200 kaydın ötesinde doğru (#98), yönetici devri (#97) |
 | 23 Aralık 2026 | Rol soruları elden geçti; kör çözücü %51 → %31 (`DURUM.md`) |

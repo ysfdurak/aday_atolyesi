@@ -1,9 +1,9 @@
 # Doğrulama kaydı
 
 <!-- otomatik:başla (scripts/verification-report.mjs üretir; elle düzenleme) -->
-## Otomatik doğrulama: 0.26.0
+## Otomatik doğrulama: 0.26.1
 
-Sürüm **0.26.0** · commit `3cd3523` · 26 Aralık 2026 · Node 22.24.0
+Sürüm **0.26.1** · commit `fcc4d73` · 29 Aralık 2026 · Node 22.24.0
 
 | Kontrol | Sonuç |
 | --- | --- |

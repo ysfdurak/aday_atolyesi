@@ -68,7 +68,7 @@ jobs:
           (npm start > /tmp/sunucu.log 2>&1 &)
           for i in $(seq 60); do curl -sf -o /dev/null http://127.0.0.1:8787/signin-with-chatgpt && break; sleep 2; done
           git clone -q --depth 1 https://github.com/ysfdurak/ysfdurak.com /tmp/ysf
-          pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+          pip install -q playwright && python -m playwright install chromium >/dev/null
           npm install --no-save --prefix /tmp/axe axe-core@4 >/dev/null
           AXE_JS=/tmp/axe/node_modules/axe-core/axe.min.js python /tmp/ysf/sablonlar/kurum-paketi/yuk/ajan.py \
             --adres http://127.0.0.1:8787/ --senaryo tests/yuk/senaryo.py --cikti sonuc/ajan --sure 1500 \

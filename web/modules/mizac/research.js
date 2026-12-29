@@ -227,9 +227,14 @@ function research() {
  * (web/ice-aktarma.js); burada ayrı CSV kodu tutulmaz.
  */
 async function pilotDosyasi(baytlar) {
-  const { metinCoz, ayracBul, csvAyristir } = await import('../../ice-aktarma.js');
-  const { metin } = metinCoz(baytlar);
-  return csvAyristir(metin, ayracBul(metin)).filter(r => r.some(x => x.trim()));
+  const { metinCoz, satirlariOku, alanSayisiDenetle, uyariMetni } = await import('../../ice-aktarma.js');
+  // Kapanmayan tırnak hata verir; yanlış yerdeki tırnağın yuttuğu satır sayısıyla söylenir (eskiden katılımcılar sessizce eksiliyordu).
+  const { satirlar, ayrac, uyarilar } = satirlariOku(metinCoz(baytlar).metin);
+  const bas = satirlar.findIndex(r => r.some(x => x.trim()));
+  if (bas < 0) return [];
+  const rows = satirlar.filter(r => r.some(x => x.trim()));
+  rows.uyarilar = [...uyarilar, ...alanSayisiDenetle(satirlar, bas, ayrac).uyarilar].map(u => uyariMetni(u));
+  return rows;
 }
 function variance(x) {
   if (x.length < 2) return null;
@@ -328,7 +333,7 @@ async function analyzeFile(file) {
       );
     const stats = analyzeMatrix(data.matrix),
       fmt = x => (x === null ? 'Hesaplanamaz' : x.toFixed(3));
-    out.innerHTML = `<div class="notice">Yalnız yüklenen dosyanın betimsel analizi. Örneklemin gerçekliğini, temsil gücünü veya katılımcı onamını yazılım doğrulayamaz. Bu sonuçlar envanteri doğrulamaz.</div><p>Toplam ${data.total}; kabul ${data.matrix.length}; eksik/geçersiz ${data.invalid}; yinelenen ${data.duplicate}; sürüm dışı ${data.wrongVersion}.</p><div class="tablewrap" tabindex="0"><table><tr><th>Boyut</th><th>N</th><th>Ortalama /100</th><th>SS</th><th>Ham alfa</th></tr>${stats.map(s => `<tr><td>${s.name}</td><td>${s.n}</td><td>${fmt(s.mean)}</td><td>${fmt(s.sd)}</td><td>${fmt(s.alpha)}</td></tr>`).join('')}</table></div>${stats.map(s => `<details><summary>${s.name} · madde incelemesi</summary><div class="tablewrap" tabindex="0"><table><tr><th>Madde</th><th>Kodlanmış varyans</th><th>Düzeltilmiş madde-toplam r</th><th>1/5 yanıt oranı</th></tr>${s.items.map(i => `<tr><td>${i.id}</td><td>${fmt(i.variance)}</td><td>${fmt(i.correctedR)}</td><td>${(i.endpointRate * 100).toFixed(1)}%</td></tr>`).join('')}</table></div></details>`).join('')}<p>Alfa negatif veya yüksek olabilir; tek bir “geçti/kaldı” eşiği kullanılmaz. Sıfır varyansta korelasyon ve alfa hesaplanamaz.</p>`;
+    out.innerHTML = `<div class="notice">Yalnız yüklenen dosyanın betimsel analizi. Örneklemin gerçekliğini, temsil gücünü veya katılımcı onamını yazılım doğrulayamaz. Bu sonuçlar envanteri doğrulamaz.</div><p>Toplam ${data.total}; kabul ${data.matrix.length}; eksik/geçersiz ${data.invalid}; yinelenen ${data.duplicate}; sürüm dışı ${data.wrongVersion}.</p>${rows.uyarilar.map(u => `<p class="error">${esc(u)}</p>`).join('')}<div class="tablewrap" tabindex="0"><table><tr><th>Boyut</th><th>N</th><th>Ortalama /100</th><th>SS</th><th>Ham alfa</th></tr>${stats.map(s => `<tr><td>${s.name}</td><td>${s.n}</td><td>${fmt(s.mean)}</td><td>${fmt(s.sd)}</td><td>${fmt(s.alpha)}</td></tr>`).join('')}</table></div>${stats.map(s => `<details><summary>${s.name} · madde incelemesi</summary><div class="tablewrap" tabindex="0"><table><tr><th>Madde</th><th>Kodlanmış varyans</th><th>Düzeltilmiş madde-toplam r</th><th>1/5 yanıt oranı</th></tr>${s.items.map(i => `<tr><td>${i.id}</td><td>${fmt(i.variance)}</td><td>${fmt(i.correctedR)}</td><td>${(i.endpointRate * 100).toFixed(1)}%</td></tr>`).join('')}</table></div></details>`).join('')}<p>Alfa negatif veya yüksek olabilir; tek bir “geçti/kaldı” eşiği kullanılmaz. Sıfır varyansta korelasyon ve alfa hesaplanamaz.</p>`;
   } catch (e) {
     out.innerHTML = '<p class="error">' + esc(e.message) + '</p>';
   }

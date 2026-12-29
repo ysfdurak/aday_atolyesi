@@ -1,5 +1,9 @@
 # Sürüm geçmişi
 
+## 0.26.1 · 29 Aralık 2026
+
+- **Pilot veri dosyası sessizce eksilmez:** yanlış yerdeki bir tırnak arkasındaki katılımcı satırlarını yutuyor, analiz daha az kişiyle yapılıyordu. Kapanmayan tırnakta dosya okunmaz, sütunu kayan satır satır numarasıyla söylenir.
+
 ## 0.26.0 · 26 Aralık 2026
 
 - **Demo alanı hızlı kurulur (25 Aralık 2026):** Gece yük testinde 1000 ziyaretçide isteklerin %17'si hata verdi. Her yeni ziyaretçinin örnek alanı 66 ayrı veritabanı gidişiyle kuruluyor, kişi sorguları dizinsiz olduğu için süre alan sayısıyla büyüyordu. Satırlar artık tek toplu işlemde yazılır (5 gidiş); yarıda kalan kurulum satır bırakmaz. Teslim, atama ve öğrenme tablolarına dizin eklendi, kör değerlendirme ayarı yalnız gereken uçta okunur; bunlar kurum kurulumunu da hızlandırır. Veritabanı göçü: `drizzle/0007_indexes.sql` (`tests/check-vitrin-kurulum.mjs`).

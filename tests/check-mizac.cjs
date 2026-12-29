@@ -80,6 +80,24 @@ assert.equal(ev("pilotRows([header,['P1','0,2',...ITEMS.map(q=>3)]]).matrix.leng
 const arastirma = fs.readFileSync('web/modules/mizac/research.js', 'utf8');
 assert(!/file\.text\(\)|function parseCSV/.test(arastirma));
 assert(arastirma.includes("import('../../ice-aktarma.js')"));
+// Yanlış yerdeki tırnak katılımcı yutmaz (29 Aralık 2026): kapanmıyorsa dosya okunmaz, kayan satır söylenir
+(async () => {
+  const os = require('node:os'), path = require('node:path'), { pathToFileURL } = require('node:url');
+  const paket = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mizac-')), 'ice-aktarma.mjs');
+  fs.copyFileSync('web/ice-aktarma.js', paket); // web'de .js olarak modüldür, Node .mjs ister
+  const kaynak = arastirma.match(/async function pilotDosyasi[\s\S]*?\n}/)[0];
+  const pilotDosyasi = eval(
+    `(${kaynak.replace("'../../ice-aktarma.js'", JSON.stringify(pathToFileURL(paket).href))})`
+  );
+  const b = m => new TextEncoder().encode(m);
+  await assert.rejects(pilotDosyasi(b('id;s;q\nP1;"3;4\nP2;3;4\nP3;3;4\n')), /tırnak/);
+  const r = await pilotDosyasi(b('id;s;q\nP1;3;4\nP2;3;4;5\nP3;3;4\n'));
+  assert(r.uyarilar.some(u => /satır 3/.test(u)));
+  assert.deepEqual((await pilotDosyasi(b('id;s;q\nP1;3;4\n'))).uyarilar, []);
+})().catch(e => {
+  console.error(e);
+  process.exit(1);
+});
 ev('research()');
 assert(elements.app.innerHTML.includes('Pilot veri laboratuvarı'));
 console.log(

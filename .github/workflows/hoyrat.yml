@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Kur
-        run: npm ci && pip install 'playwright==1.*' && python -m playwright install --with-deps chromium
+        run: npm ci && pip install 'playwright==1.*' && python -m playwright install chromium
       - name: Hoyrat kullanıcı
         run: |
           ADAY_DEMO_PORT=5190 npm run demo > hoyrat.log 2>&1 &

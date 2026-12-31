@@ -98,7 +98,9 @@ const context = {
   window: { addEventListener() {}, scrollTo() {}, print() {} },
 };
 vm.createContext(context);
-let code = fs.readFileSync('web/modules/zihin/app.js', 'utf8');
+let code =
+  // DOMParser yok; süzme tarayıcıda denenir (tests/ekran/zararli_yedek_testi.py).
+  'globalThis.GuvenliHtml = { kayit: x => x };\n' + fs.readFileSync('web/modules/zihin/app.js', 'utf8');
 vm.runInContext(code, context);
 assert.equal(nodes.get('#profile').value, 'graded');
 assert(nodes.get('#app').innerHTML.includes('Örnek hazırlık raporu'));

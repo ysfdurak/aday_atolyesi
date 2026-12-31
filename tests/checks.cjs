@@ -85,6 +85,11 @@ for (const metin of [
   assert(A.validateBackup(yedek(st)), metin);
   assert(A.validateBackup(yedek(st, zihin({ errorReviews: { 'r|q': not(metin) } }))), metin);
 }
+// CV alanlarının türü (1 Ocak 2027): nesne ya da sayı kabul edilince CV ekranı açılmıyordu.
+for (const cv of [{ text: { a: 1 } }, { text: 'x', requirements: 5 }, [], 'metin'])
+  assert.throws(() => A.validateBackup(yedek({ ...state, cv })), /CV kaydı geçersiz/);
+for (const cv of [{}, { text: '' }, { text: 'x', requirements: 'y' }])
+  assert(A.validateBackup(yedek({ ...state, cv })));
 // Uygulamanın yazdığı alanlar ve HTML olarak basılan atölye kayıtları korunur.
 const etkin = '<img src=x onerror=alert(1)>';
 for (const [deger, modul] of [

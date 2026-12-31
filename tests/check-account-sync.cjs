@@ -183,6 +183,64 @@ window.PilotProgress = { status: () => 'ready', userId: () => user };
   assert.match(S.label(), /^Otomatik kayıt açık · son gönderim/);
   assert.match(server.payload.values[AA.KEY], /düzeldi/);
 
+  // Açılış ekranında vakaların yalnız özeti vardır (case-index). Alıştırma yanıtı taşıyan kayıt gönderilmeden önce tam
+  // metin iner (1 Ocak 2027: kayıt gitmiyor, ekranda "Cannot read properties of undefined" yazıyordu).
+  for (const f of ['case-index', 'case-engine', 'learning-engine'])
+    vm.runInContext(fs.readFileSync('web/' + f + '.js', 'utf8'), ctx);
+  let indirme = 0,
+    kopuk = false;
+  window.CaseContent = {
+    load: async () => {
+      if (kopuk) throw Error('Vaka belgeleri yüklenemedi. Bağlantını kontrol edip tekrar dene.');
+      if (indirme++) return;
+      for (const f of ['case-archive-v1', 'case-data'])
+        vm.runInContext(fs.readFileSync('web/' + f + '.js', 'utf8'), ctx);
+    },
+  };
+  const V = window.CaseEngine,
+    c = window.CASE_CATALOG.find(x => x.learning),
+    gorev = c.tasks?.length || 12;
+  let vaka = { ...V.blank(c), answers: {} };
+  const tam = vm.createContext({ console });
+  tam.window = tam;
+  for (const f of ['case-archive-v1', 'case-data', 'case-engine', 'learning-engine'])
+    vm.runInContext(fs.readFileSync('web/' + f + '.js', 'utf8'), tam);
+  const tc = tam.CASE_CATALOG.find(x => x.id === c.id);
+  vaka = {
+    ...tam.CaseEngine.blank(tc),
+    answers: Object.fromEntries(tc.tasks.map((_, i) => ['task' + i, 'yanıt ' + i])),
+  };
+  vaka = tam.CaseEngine.submit(tc, vaka, '2026-12-31T10:00:00Z');
+  vaka.learning = { ...vaka.learning, practice: { 0: 'alıştırma yanıtım' } };
+  assert(gorev);
+  const vakali = yaz('vaka çalışması var');
+  vakali.assessments = { [tam.CaseEngine.keyFor(tc)]: vaka };
+  kopuk = true;
+  localStorage.setItem(AA.KEY, JSON.stringify(vakali));
+  await S.tick();
+  assert.match(S.label(), /yapılamıyor: Vaka belgeleri yüklenemedi/);
+  kopuk = false;
+  await S.tick();
+  assert.match(S.label(), /^Otomatik kayıt açık · son gönderim/, S.label());
+  assert.match(server.payload.values[AA.KEY], /alıştırma yanıtım/);
+  assert.equal(indirme, 1);
+  await S.tick();
+  assert.equal(indirme, 1, 'değişmeyen kayıt için vaka metni inmez');
+
+  // Beklenmeyen hatanın ham metni ekrana çıkmaz; otomatik kaydı kapatmak eski hatayı da kaldırır.
+  const asil = AA.validateBackup;
+  AA.validateBackup = () => null.x;
+  const sus = console.error;
+  console.error = () => {};
+  yaz('ham hata');
+  await S.tick();
+  assert.match(S.label(), /yapılamıyor: Kayıt okunamadı\./);
+  assert.doesNotMatch(S.label(), /Cannot|undefined|null/);
+  AA.validateBackup = asil;
+  console.error = sus;
+  S.disable();
+  assert.equal(S.label(), 'Otomatik kayıt kapalı.');
+
   window.PilotProgress = { status: () => 'guest' };
   const before = puts.length;
   await S.tick();

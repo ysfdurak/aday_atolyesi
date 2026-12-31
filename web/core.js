@@ -316,7 +316,17 @@
     'rol-atolyesi-v1': yol => ['code', 'roleTitle', 'reason', 'condition'].includes(yol.at(-1)),
   };
   const metinMi = (k, yol) => (k === KEY ? !yol.some(ad => YAPI_ALANI.test(ad)) : !!ATOLYE_METNI[k]?.(yol));
+  // Beklenmeyen hatanın ham metni ("Cannot read properties…") ekrana çıkmaz; ayrıntı konsoldadır.
   function validateBackup(b) {
+    try {
+      return denetle(b);
+    } catch (err) {
+      if (err?.name === 'Error') throw err;
+      console.error(err);
+      throw Error('Kaydın biçimi beklenmedik, okunamadı.');
+    }
+  }
+  function denetle(b) {
     if (
       !b ||
       b.schema !== 'aday-atolyesi-backup-v1' ||
@@ -363,6 +373,13 @@
           ))
       )
         throw Error('Aday profili geçersiz.');
+      if (
+        k === KEY &&
+        (typeof x.cv !== 'object' ||
+          Array.isArray(x.cv) ||
+          ['text', 'requirements'].some(f => x.cv[f] !== undefined && typeof x.cv[f] !== 'string'))
+      )
+        throw Error('CV kaydı geçersiz.');
       if (k === KEY) {
         const optional = ['source', 'alternative', 'learning', 'tradeoff', 'kind', 'updatedAt'];
         if (

@@ -50,7 +50,11 @@ const ctx = {
 ctx.window = ctx;
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync('web/position-context.js', 'utf8'), ctx);
-vm.runInContext(fs.readFileSync('web/modules/zihin/app.js', 'utf8'), ctx);
+vm.runInContext(
+  // DOMParser yok; süzme tarayıcıda denenir (tests/ekran/zararli_yedek_testi.py).
+  'globalThis.GuvenliHtml = { kayit: x => x };\n' + fs.readFileSync('web/modules/zihin/app.js', 'utf8'),
+  ctx
+);
 vm.runInContext(
   "start('learn','all',null,1,{pattern:['quant','logic'],domainLevels:{quant:1,logic:3}})",
   ctx

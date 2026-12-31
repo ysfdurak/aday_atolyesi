@@ -152,7 +152,9 @@ const context = {
   window: { addEventListener() {}, scrollTo() {} },
 };
 vm.createContext(context);
-let source = fs.readFileSync('web/modules/zihin/app.js', 'utf8');
+let source =
+  // DOMParser yok; süzme tarayıcıda denenir (tests/ekran/zararli_yedek_testi.py).
+  'globalThis.GuvenliHtml = { kayit: x => x };\n' + fs.readFileSync('web/modules/zihin/app.js', 'utf8');
 vm.runInContext(source, context);
 assert(nodes.get('#app').innerHTML.includes('Sabit form ile pilot oturumu'));
 document.querySelector('#pilotCode').value = 'K001';

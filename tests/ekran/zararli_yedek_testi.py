@@ -60,8 +60,11 @@ with sync_playwright() as p:
         return k[2] or s.evaluate("() => [...document.querySelectorAll('input,textarea')].some(x => x.value.includes('data-zehir'))")
     def yukle(s, yedek):
         f = os.path.join(tempfile.mkdtemp(), 'yedek.json'); open(f, 'w', encoding='utf-8').write(json.dumps(yedek))
-        ac(s, 'workspace.html#settings', 1200); s.wait_for_selector('#restore', state='attached'); s.set_input_files('#restore', f)
-        s.wait_for_function("() => /geri yüklendi|aktarılamadı/.test(document.querySelector('#status').textContent)"); return s.inner_text('#status')
+        ac(s, 'workspace.html#settings', 1200); s.wait_for_selector('#restore', state='attached')
+        # İleti 6 saniyede silinir; yavaş makinede kaçmasın diye yazıldığı an saklanır.
+        s.evaluate("() => { window.__ileti = ''; new MutationObserver(() => { const m = document.querySelector('#status').textContent; if (m) window.__ileti = m; }).observe(document.querySelector('#status'), {childList: true, characterData: true, subtree: true}); }")
+        s.set_input_files('#restore', f)
+        s.wait_for_function("() => /geri yüklendi|aktarılamadı/.test(window.__ileti)"); return s.evaluate('() => window.__ileti')
 
     s = yeni(); ac(s, 'workspace.html', 1200)
     KEY = s.evaluate('() => AA.KEY')
@@ -136,6 +139,33 @@ with sync_playwright() as p:
     }.items():
         ileti = yukle(s2, {'schema': 'aday-atolyesi-backup-v1', 'values': d})
         denetle('etkin HTML' in ileti and s2.evaluate("k => JSON.parse(localStorage.getItem(k)).cv.text", KEY) == 'korunacak', f'Reddedilir, kayıt korunur: {ad}')
+
+    # 2b) Oturumdaki soru HTML olarak basılır: süzgecin tanımadığı biçim de öğe, bağlantı ya da ekranı kaplayan kutu olamaz.
+    IZLI = '<div class="passage" style="position:fixed;inset:0;z-index:9">örtü</div><a href="https://ornek.test/">bağlantı</a><b data-izli="1">kalın</b>'
+    s4 = yeni(); ac(s4, 'modules/zihin/index.html', 900)
+    oturum = s4.evaluate('''() => { start('learn', 'shape', null, 1); return JSON.parse(JSON.stringify(session)); }''')
+    gercek = [q['visual'] for q in oturum['questions']]
+    for i, q in enumerate(oturum['questions'][:2]):
+        for a in ('visual', 'q', 'exp', 'hint'): q[a] = (q.get(a) or '') + IZLI
+        eski = q['answer']; q['options'] = [o + IZLI for o in q['options']]; q['answer'] = eski + IZLI
+    oturum['name'] = 'Tur' + IZLI; rapor = {**zihin['d']['reports'][0], 'name': 'Deneme' + IZLI, 'id': 'R-1" style="position:fixed'}
+    ileti = yukle(s4, {'schema': 'aday-atolyesi-backup-v1', 'values': {KEY: json.dumps(bos), 'zp-session-v1': json.dumps(oturum), 'zp-data-v1': json.dumps({**zihin['d'], 'errorReviews': {}, 'reports': [rapor]})}})
+    denetle('geri yüklendi' in ileti, 'Oturumlu yedek yüklenir: ' + ileti)
+    IZ = '''() => [...document.querySelectorAll('#app *')].filter(x => x.matches('[data-izli], a[href*="ornek.test"]') || getComputedStyle(x).position === 'fixed').length'''
+    kotu = []
+    for y in ('quiz', 'report', 'home', 'progress', 'mistakes', 'pilot', 'exam'):
+        ac(s4, 'modules/zihin/index.html#' + y, 100); s4.reload(); s4.wait_for_timeout(500); s4.evaluate("() => document.querySelectorAll('details').forEach(d => d.open = true)")
+        n = s4.evaluate(IZ)
+        if n: kotu.append((y, n))
+    denetle(not kotu, f'Kayıtlı soru ve raporda izinli olmayan öğe ve nitelik ekrana çıkmaz {kotu}')
+    ac(s4, 'modules/zihin/index.html#quiz', 100); s4.reload(); s4.wait_for_timeout(500)
+    denetle('örtü' in s4.inner_text('.questionbox') and s4.evaluate('v => session.questions[2].visual === v', gercek[2]) and s4.locator('.answer').count() >= 3, 'Dokunulmamış soru aynen kalır, oturum sürer')
+
+    # 2c) Türü bozuk CV yedeği eldeki kaydı ezmez, CV ekranını açılmaz bırakmaz.
+    for ad, cv in {'metin nesne': {'text': {'a': 1}}, 'gereksinim sayı': {'text': 'x', 'requirements': 5}, 'CV dizi': []}.items():
+        ileti = yukle(s2, {'schema': 'aday-atolyesi-backup-v1', 'values': {KEY: json.dumps({**bos, 'cv': cv})}})
+        ac(s2, 'workspace.html#cv', 300); s2.reload(); s2.wait_for_timeout(500)
+        denetle('CV kaydı geçersiz' in ileti and s2.locator('#cvform').count() == 1 and s2.input_value('#cvform [name=text]') == 'korunacak', f'Türü bozuk CV reddedilir: {ad}')
 
     # 3) Olağan metin: ekrandan yaz, yedekle, sil, geri yükle.
     s3 = yeni(); ac(s3, 'workspace.html#cv', 1200); s3.fill('#cvform [name=text]', MASUM); s3.wait_for_timeout(400)

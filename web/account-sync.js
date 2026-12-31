@@ -201,6 +201,11 @@
   function disable() {
     store({ ...settings(), on: false });
   }
+  function fail(message) {
+    if (message === lastError) return;
+    lastError = message;
+    root.dispatchEvent(new Event('account-sync'));
+  }
   async function tick() {
     const s = settings(),
       id = uid();
@@ -210,11 +215,16 @@
     let p;
     try {
       p = payload();
-    } catch {
+    } catch (err) {
+      // Hazırlanamayan kayıt gitmez: ekran bunu söyler, "açık" demez.
+      fail('Otomatik kayıt yapılamıyor: ' + err.message + ' Çalışman bu cihazda duruyor; yedeğini indir.');
       return;
     }
     const hash = fingerprint(p);
-    if (hash === s.hash || !root.AA.hasWork(p.values)) return;
+    if (hash === s.hash || !root.AA.hasWork(p.values)) {
+      if (lastError) fail('');
+      return;
+    }
     busy = true;
     // Yanıt beklenirken kullanıcı ayarı kapatmış ya da cihazı silmiş olabilir; o seçim korunur.
     const done = saved => {
@@ -249,7 +259,10 @@
           'Başka bir cihazda daha yeni bir kayıt var. Otomatik kayıt durduruldu; Hesabım ekranından kaydı yükle veya bu cihazdakini gönder.';
         if (settings().owner === id) store({ ...settings(), on: false });
       } else if (err.status !== 409)
-        lastError = 'Son otomatik kayıt gönderilemedi; bağlantı gelince yeniden denenecek.';
+        lastError =
+          err.status >= 400 && err.status < 500
+            ? 'Otomatik kayıt gönderilemedi: ' + err.message + ' Çalışman bu cihazda duruyor.'
+            : 'Son otomatik kayıt gönderilemedi; bağlantı gelince yeniden denenecek.';
       root.dispatchEvent(new Event('account-sync'));
     } finally {
       busy = false;
@@ -288,6 +301,7 @@
     foreign,
     ownership,
     isOn,
+    error: () => lastError,
     deviceHasWork,
     reset,
     adopt,

@@ -40,6 +40,7 @@ Yaşayan belge: kod değişince aynı değişiklikte güncellenir. Kurulum ve ve
 | Kimse kendi teslimini değerlendiremez (19 Aralık 2026) | Kör değerlendirme ve kalibrasyon anlamını yitirmesin | Tek kişilik kurulumda ikinci bir kişi gerekir |
 | Yönetici başkasına atanmış teslimi önce kendine atar (19 Aralık 2026) | "Başkası adına onay" olmasın, kimin üstlendiği görünsün | Bir tık fazla |
 | Her demo ziyaretçisinin alanı ayrı | İlk sürümde demo hesapları ortaktı; yüklenen dosyayı başka ziyaretçi görebiliyordu | Demoda kendi dosyanla deneme yok, hazır örnek dosya var |
+| Yedekteki kullanıcı metni süzülmez, ekrana kaçırılarak basılır; kimlik, tarih, tür alanları ve HTML olarak basılan atölye kayıtları (ör. sorunun şekli) etkin içerik taşıyamaz (`web/core.js` → `validateBackup`) | Süzgeç "JavaScript: 3 yıl" yazan kullanıcının kendi yedeğini reddediyordu. Korumayı metnin basıldığı yer sağlar | Metin basan her yeni ekran kaçırma işlevini kullanmalı; `tests/ekran/zararli_yedek_testi.py` bütün ekranları zararlı metinle açar |
 | Mizaç yanıtları ve CV metni hesaba kaydedilmez | Ekranda "sunucuya gönderilmez" yazıyor; söz ile kod aynı olmalı | Başka cihaza taşımak için yedek dosyası gerekir |
 | Plan en çok bir yıl sonrası için kurulur | Sınır kodda baştan vardı ama söylenmiyordu | Formda ve iletide yazar (ADY-05, 24 Aralık 2026) |
 | Arayüz Türkçe; İngilizce okuyana tanıtım turu | Uygulama Türk adaylar için yazıldı | İngilizce konuşan aday için ürün değil, vitrin |

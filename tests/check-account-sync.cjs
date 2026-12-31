@@ -133,6 +133,56 @@ window.PilotProgress = { status: () => 'ready', userId: () => user };
   for (const [k, v] of keep) if (k === AA.KEY) store.set(k, v);
   assert.equal(S.foreign(), false);
 
+  // Olağan metin (31 Aralık 2026): "Onay = 3 gün" yazınca kayıt sessizce duruyor, etiket "açık" demeyi sürdürüyordu.
+  user = 'aday-1';
+  AA.keys.forEach(k => store.delete(k));
+  S.reset();
+  server = { revision: 1, payload: null, updated: '2026-12-31T10:00:00.000Z' };
+  const yaz = metin => {
+    const x = AA.blank();
+    x.examples = [
+      { id: 'o', title: 'T', topic: 't', situation: metin, action: 'a', result: 'r', date: '2026-12-31' },
+    ];
+    localStorage.setItem(AA.KEY, JSON.stringify(x));
+    return x;
+  };
+  yaz('ilk');
+  await S.enable(() => true);
+  yaz('Onay = 3 gün; JavaScript: en az 2 yıl; <form> etiketi');
+  await S.tick();
+  assert.match(server.payload.values[AA.KEY], /Onay = 3 gün/, 'olağan metin hesaba gider');
+  assert.match(S.label(), /^Otomatik kayıt açık · son gönderim/);
+
+  // Hazırlanamayan ya da sunucunun almadığı kayıt etikette söylenir, "açık" denmez; düzelince kendiliğinden geçer.
+  let haber = 0;
+  window.addEventListener('account-sync', () => haber++);
+  const bozuk = yaz('son');
+  bozuk.examples[0].learning = 'x'.repeat(3001);
+  localStorage.setItem(AA.KEY, JSON.stringify(bozuk));
+  await S.tick();
+  assert.match(S.label(), /yapılamıyor: Deneyim ayrıntıları geçersiz\./);
+  assert.doesNotMatch(S.label(), /açık/);
+  assert.equal(haber, 1, 'açık ekran haber alır');
+  await S.tick();
+  assert.equal(haber, 1, 'aynı hata ekranı yeniden çizdirmez');
+  yaz('düzeldi');
+  const oncekiFetch = ctx.fetch;
+  ctx.fetch = async (u, i = {}) =>
+    i.method === 'PUT'
+      ? { ok: false, status: 413, json: async () => ({ error: 'Kayıt çok büyük.' }) }
+      : oncekiFetch(u, i);
+  await S.tick();
+  assert.match(S.label(), /gönderilemedi: Kayıt çok büyük\./);
+  ctx.fetch = async () => {
+    throw Error('ağ yok');
+  };
+  await S.tick();
+  assert.match(S.label(), /bağlantı gelince yeniden denenecek/);
+  ctx.fetch = oncekiFetch;
+  await S.tick();
+  assert.match(S.label(), /^Otomatik kayıt açık · son gönderim/);
+  assert.match(server.payload.values[AA.KEY], /düzeldi/);
+
   window.PilotProgress = { status: () => 'guest' };
   const before = puts.length;
   await S.tick();

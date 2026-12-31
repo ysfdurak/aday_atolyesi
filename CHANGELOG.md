@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## Yayınlanmadı
+
+- **Kendi yedeğin geri yüklenir:** CV'de, ilanda ya da notlarda "JavaScript: 3 yıl", "Onay = 2 gün", "Online =" veya "<form" geçince uygulama kendi indirdiği yedeği "etkin HTML içeriği" diye reddediyordu. Önceden indirdiğin yedekler de yüklenir.
+- **Otomatik kayıt sessizce durmaz:** aynı sözcükler hesaba otomatik kaydı da durduruyor, ekran "açık" demeyi sürdürüyordu. Bekleyen çalışman güncellemeden sonra kendiliğinden gönderilir. Kayıt yapılamazsa Hesap ekranı ve Çalışma alanım nedenini söyler.
+
 ## 0.26.1 · 29 Aralık 2026
 
 - **Pilot veri dosyası sessizce eksilmez:** yanlış yerdeki bir tırnak arkasındaki katılımcı satırlarını yutuyor, analiz daha az kişiyle yapılıyordu. Kapanmayan tırnakta dosya okunmaz, sütunu kayan satır satır numarasıyla söylenir.

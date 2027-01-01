@@ -63,7 +63,7 @@ jobs:
       - name: Playwright kur
         run: |
           pip install 'playwright==1.*'
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
       - name: Vitrin (demo) kipi
         # Vitrin aynı IP'den saatte en çok 20 yeni deneme alanı açar (server/vitrin.mjs MAX_SCOPES_IP_HOUR): duman testi
         # 3 rol × (3 tekrar + 2 zorlamalı tur) = 15 alan, rol × ekran 3 alan açar. Rol ya da tekrar artarsa bu sınıra bak.

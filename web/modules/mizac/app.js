@@ -19,8 +19,11 @@ const esc = s =>
     c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
   );
 // Kayıt başka sekmede silindiyse (ör. “Sil ve çık”) bu sekme eski yanıtları geri yazmaz.
-let kept = !!localStorage.getItem('mizac-v2'),
+let kept = false,
   discarded = false;
+try {
+  kept = !!localStorage.getItem('mizac-v2');
+} catch {}
 // Başka sekme kaydı değiştirdiyse bu sekme eski kopyasını yazmaz, kaydı yeniden okur (ek tur, 19 Aralık 2026: eski sekmede
 // verilen tek yanıt öbür sekmedeki bütün yanıtları siliyordu).
 window.addEventListener?.('storage', e => {

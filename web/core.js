@@ -604,22 +604,17 @@
       hex.slice(20)
     );
   }
-  // CV'de gereksinim geçiyor mu? Harf büyüklüğü, I/İ ve aksan farkı yok sayılır. Sözcüğün başı tutmalıdır: "R", "Raporlama"nın
-  // içinde aranmaz. Sonuna yalnız Türkçe çekim eki gelebilir ("raporlamada", "Excel'de"); "Java", "JavaScript"i bulmaz.
-  const EK = /^(?:l[ae]r|l[aiue]|[dt][ae]n?|[yns]?[iuae]|[iu]?[mn]|[nd]?[iu]n|c[iu]|ki)+$/;
+  // CV'de gereksinim geçiyor mu? Harf büyüklüğü, I/İ ve aksan farkı yok sayılır. Bir iki harfli beceri (R, C, Go, İK) ayrı sözcük
+  // olarak aranır: "Raporlama"nın içindeki r ya da "C++" sayılmaz. Uzunlar metnin her yerinde aranır ki ekli ve bitişik yazım
+  // ("müşterilerimizle", "Python3", "MySQL") kaçmasın.
   function inText(text, wanted) {
     const { katla } = root.OrtakMetin,
-      w = katla(wanted);
+      w = katla(wanted),
+      t = katla(text);
     if (!w) return false;
-    const kisa = w.length < 3, // R, C, Go, İK: ek yalnız kesme işaretiyle ("R'da"); "C++" ve "R&D" ayrı sözcüktür
-      ara = new RegExp(
-        (/^[\p{L}\p{N}]/u.test(w) ? '(?<![\\p{L}\\p{N}])' : '') +
-          w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
-          (kisa ? '(?![\\p{L}\\p{N}+#&])' : '([\\p{L}\\p{N}]*)'),
-        'gu'
-      );
-    for (const [, son] of katla(text).matchAll(ara)) if (!son || (son.length <= 12 && EK.test(son))) return true;
-    return false;
+    if (w.length > 2) return t.includes(w);
+    const kacis = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(?<![\\p{L}\\p{N}])' + kacis + '(?![\\p{L}\\p{N}+#&])', 'u').test(t);
   }
   root.AA = {
     uuid,

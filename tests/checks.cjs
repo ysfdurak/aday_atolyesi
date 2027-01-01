@@ -111,10 +111,10 @@ console.log(
 require('../web/ortak-metin.js'); // globalThis.OrtakMetin
 {
   const cv =
-    "MICROSOFT EXCEL, SIX SIGMA, Raporlama. Müşteri ilişkileri yönetimi; JavaScript, C++, R&D, ASP.NET.\nSQL’i, Excel'de ve İK'da kullandım. Süreç\n iyileştirmelerinde analiz; Google, e-ticaret";
-  for (const w of ['Microsoft Excel', 'Six Sigma', 'six  sigma', 'raporlama', 'Müşteri ilişkileri yönetim', 'musteri iliskileri', 'C++', 'R&D', '.NET', 'SQL', 'İK', 'süreç iyileştirme', 'E-TİCARET'])
+    "MICROSOFT EXCEL, SIX SIGMA, Raporlama. Müşteri ilişkileri yönetimi; JavaScript, C++, R&D, ASP.NET.\nSQL’i, Excel'de ve İK'da kullandım. Süreç\n iyileştirmelerinde analiz; Google, e-ticaret. müşterilerimizle görüşme, süreçlerimizin, vardiyamızda, analizlerimizi, Python3, Office365, ISO9001, reports, MySQL";
+  for (const w of ['Microsoft Excel', 'Six Sigma', 'six  sigma', 'raporlama', 'Müşteri ilişkileri yönetim', 'musteri iliskileri', 'C++', 'R&D', '.NET', 'SQL', 'İK', 'süreç iyileştirme', 'E-TİCARET', 'müşteri', 'süreç', 'vardiya', 'analiz', 'Python', 'Office', 'ISO', 'report', 'mysql', 'Java'])
     assert.equal(A.inText(cv, w), true, 'CV metninde geçmeli: ' + w);
-  for (const w of ['R', 'C', 'Java', 'Go', 'Tableau', '(', '', ' ']) assert.equal(A.inText(cv, w), false, 'CV metninde geçmemeli: ' + w);
+  for (const w of ['R', 'C', 'Go', 'My', 'Tableau', '(', '', ' ']) assert.equal(A.inText(cv, w), false, 'CV metninde geçmemeli: ' + w);
   assert.equal(A.inText("R, C; R'da model", 'R'), true);
   const t = Date.now();
   A.inText('rapor' + 'na'.repeat(14000) + '9', 'rapor');

@@ -2,7 +2,7 @@
 
 ## Yayınlanmadı
 
-- **CV metin kontrolü doğru eşleşir:** "MICROSOFT EXCEL" diye büyük harfle yazılmış beceri "bulunamadı", tek harfli "R" ya da "C" her CV'de "geçiyor" görünüyordu. Sözcük başından aranır, büyük harf ve Türkçe ek farkı sayılmaz; "Java", "JavaScript" içinde bulunmaz.
+- **CV metin kontrolü doğru eşleşir:** "MICROSOFT EXCEL" diye büyük harfle yazılmış beceri "bulunamadı", tek harfli "R" ya da "C" her CV'de "geçiyor" görünüyordu. Büyük harf ve aksan farkı sayılmaz; bir iki harfli beceri ayrı sözcük olarak aranır.
 - **Boş gövdeli API isteği** sunucu hatası (500) yerine "Kayıt okunamadı" (400) döner.
 - **Site verisi kapalı tarayıcıda uygulama nedenini söyler:** tarayıcıda çerez ve site verisi engelliyse sayfa "Hazırlık alanın açılıyor…" yazısında kalıyordu. Artık kayıtlara erişilemediği yazar; atölyeler de açılır.
 - **Kendi yedeğin geri yüklenir:** CV'de, ilanda ya da notlarda "JavaScript: 3 yıl", "Onay = 2 gün", "Online =" veya "<form" geçince uygulama kendi indirdiği yedeği "etkin HTML içeriği" diye reddediyordu. Önceden indirdiğin yedekler de yüklenir.

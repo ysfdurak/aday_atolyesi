@@ -302,7 +302,31 @@
     /^\d{4}-\d{2}-\d{2}$/.test(String(v)) ? String(v).split('-').reverse().join('.') : when(v).slice(0, 10);
   const records = storage =>
     Object.fromEntries(keys.filter(k => storage.getItem(k) !== null).map(k => [k, storage.getItem(k)]));
+  const ETKIN_ICERIK =
+    /<\s*(script|iframe|object|embed|link|meta|style|base|form)\b|\bon[a-z]+\s*=|javascript\s*:|data\s*:\s*text\/html/i;
+  // Kullanıcının yazdığı metin süzülmez: "JavaScript: 3 yıl", "Onay = 2 gün" ya da "<form" olağan yazıdır ve ekrana
+  // kaçırılarak basılır (tests/ekran/zararli_yedek_testi.py). Uygulamanın yazdığı alanlar (kimlik, tarih, tür) ve
+  // atölyelerin HTML olarak basılan kayıtları (ör. sorunun şekli) etkin içerik taşıyamaz.
+  const YAPI_ALANI =
+    /^(id|ids|at|date|version|schema|started|start|deadline|role|kind|type|key|selected|criterion|(\w+)(Id|Ids|Key|Keys|At|Version|Criterion))$/;
+  const ATOLYE_METNI = {
+    'zp-data-v1': yol => yol[0] === 'errorReviews' && ['method', 'check'].includes(yol.at(-1)),
+    'mizac-v2': yol =>
+      ['alias', 'example', 'counterexample', 'support', 'experiment', 'observed'].includes(yol.at(-1)),
+    'rol-atolyesi-v1': yol => ['code', 'roleTitle', 'reason', 'condition'].includes(yol.at(-1)),
+  };
+  const metinMi = (k, yol) => (k === KEY ? !yol.some(ad => YAPI_ALANI.test(ad)) : !!ATOLYE_METNI[k]?.(yol));
+  // Beklenmeyen hatanın ham metni ("Cannot read properties…") ekrana çıkmaz; ayrıntı konsoldadır.
   function validateBackup(b) {
+    try {
+      return denetle(b);
+    } catch (err) {
+      if (err?.name === 'Error') throw err;
+      console.error(err);
+      throw Error('Kaydın biçimi beklenmedik, okunamadı.');
+    }
+  }
+  function denetle(b) {
     if (
       !b ||
       b.schema !== 'aday-atolyesi-backup-v1' ||
@@ -312,19 +336,14 @@
       !b.values[KEY]
     )
       throw Error('Bu bir Aday Atölyesi yedeği değil.');
-    function safe(x, depth = 0) {
-      if (depth > 28) throw Error('Yedek iç içe veri sınırını aşıyor.');
-      if (
-        typeof x === 'string' &&
-        /<\s*(script|iframe|object|embed|link|meta|style|base|form)\b|\bon[a-z]+\s*=|javascript\s*:|data\s*:\s*text\/html/i.test(
-          x
-        )
-      )
+    function safe(k, x, yol = []) {
+      if (yol.length > 28) throw Error('Yedek iç içe veri sınırını aşıyor.');
+      if (typeof x === 'string' && ETKIN_ICERIK.test(x) && !metinMi(k, yol))
         throw Error('Yedekte etkin HTML içeriği bulundu.');
       if (x && typeof x === 'object')
-        for (const [k, v] of Object.entries(x)) {
-          if (['__proto__', 'constructor', 'prototype'].includes(k)) throw Error('Geçersiz veri anahtarı.');
-          safe(v, depth + 1);
+        for (const [ad, v] of Object.entries(x)) {
+          if (['__proto__', 'constructor', 'prototype'].includes(ad)) throw Error('Geçersiz veri anahtarı.');
+          safe(k, v, [...yol, ad]);
         }
     }
     for (const [k, v] of Object.entries(b.values)) {
@@ -336,7 +355,7 @@
       } catch {
         throw Error('Yedekte geçersiz JSON var.');
       }
-      safe(x);
+      safe(k, x);
       if (
         k === KEY &&
         (!x ||
@@ -354,6 +373,13 @@
           ))
       )
         throw Error('Aday profili geçersiz.');
+      if (
+        k === KEY &&
+        (typeof x.cv !== 'object' ||
+          Array.isArray(x.cv) ||
+          ['text', 'requirements'].some(f => x.cv[f] !== undefined && typeof x.cv[f] !== 'string'))
+      )
+        throw Error('CV kaydı geçersiz.');
       if (k === KEY) {
         const optional = ['source', 'alternative', 'learning', 'tradeoff', 'kind', 'updatedAt'];
         if (

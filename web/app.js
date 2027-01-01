@@ -563,6 +563,9 @@ window.addEventListener('storage', () => {
 });
 render();
 
+window.addEventListener('account-sync', () => {
+  if (route === 'home') WorkspaceUX.refreshProgress?.(state);
+});
 window.addEventListener('pilot-progress', () => {
   const tag = document.querySelector('.top .tag');
   if (tag) tag.textContent = PilotProgress.label();

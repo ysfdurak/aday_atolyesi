@@ -11,6 +11,8 @@
   'use strict';
   const KEY = 'aa-autosync-v1',
     INTERVAL = 2 * 60 * 1000;
+  const CAKISMA =
+    'Başka bir cihazda daha yeni bir kayıt var. Otomatik kayıt durduruldu; Hesabım ekranından kaydı yükle veya bu cihazdakini gönder.';
   let busy = false,
     lastError = '';
 
@@ -30,7 +32,7 @@
     root.dispatchEvent(new Event('account-sync'));
   }
   // Hesaba gönderilecek kayıt: CV metni ve Mizaç yanıtları hiçbir zaman gönderilmez.
-  function payload() {
+  function hazirla() {
     const AA = root.AA;
     const values = AA.records(localStorage);
     AA.deviceOnly.forEach(k => delete values[k]);
@@ -38,9 +40,19 @@
     const st = JSON.parse(values[AA.KEY]);
     st.cv = {};
     values[AA.KEY] = JSON.stringify(st);
-    const out = { schema: 'aday-atolyesi-backup-v1', values };
-    AA.validateBackup(out);
+    return { schema: 'aday-atolyesi-backup-v1', values };
+  }
+  function payload() {
+    const out = hazirla();
+    root.AA.validateBackup(out);
     return out;
+  }
+  // Vaka çalışmasını denetlemek için vakaların tam metni gerekir; açılış ekranı yalnız özetini indirir. Tam metin ancak
+  // gönderilecek bir değişiklik varsa ve kayıtta vaka çalışması varsa iner.
+  async function gonderilecek() {
+    const st = JSON.parse(hazirla().values[root.AA.KEY]);
+    if (Object.keys(st.assessments || {}).length) await root.CaseContent?.load?.();
+    return payload();
   }
   function fingerprint(p) {
     // Küçük, kararlı bir özet: yalnız değişiklik olup olmadığını anlamak için.
@@ -107,7 +119,7 @@
     const s = settings();
     let hash;
     try {
-      hash = fingerprint(payload());
+      hash = fingerprint(hazirla());
     } catch {
       /* geçersiz yerel kayıt: bir sonraki denemede yeniden hesaplanır */
     }
@@ -157,7 +169,7 @@
         throw Error(
           'Bu cihazdaki çalışma başka bir hesapla yapılmış; bu hesaba gönderilmedi. Kendi çalışmansa Hedef ve kayıtlar ekranından yedeğini indirip geri yükle, değilse cihazdaki kayıtları sil.'
         );
-      const p = payload(),
+      const p = await gonderilecek(),
         hash = fingerprint(p),
         full = root.AA.hasWork(server.payload?.values);
       if (!root.AA.hasWork(p.values)) {
@@ -199,7 +211,13 @@
   /** Otomatik kaydı açar; açılıştaki ilk kayıt da push kurallarına uyar. */
   const enable = (ask, expected) => push(ask, expected, true);
   function disable() {
-    store({ ...settings(), on: false });
+    lastError = '';
+    store({ ...settings(), on: false, cakisma: undefined });
+  }
+  function fail(message) {
+    if (message === lastError) return;
+    lastError = message;
+    root.dispatchEvent(new Event('account-sync'));
   }
   async function tick() {
     const s = settings(),
@@ -207,15 +225,33 @@
     if (!s.on || busy || root.AA_STATIC) return;
     if (root.PilotProgress?.status() !== 'ready') return;
     if (!id || s.owner !== id) return;
-    let p;
+    let p, hash;
+    busy = true;
     try {
-      p = payload();
-    } catch {
+      p = hazirla();
+      hash = fingerprint(p);
+      if (hash === s.hash || !root.AA.hasWork(p.values)) {
+        busy = false;
+        return fail('');
+      }
+      p = await gonderilecek();
+      hash = fingerprint(p);
+    } catch (err) {
+      // Hazırlanamayan kayıt gitmez: ekran bunu söyler, "açık" demez.
+      busy = false;
+      console.error(err);
+      fail(
+        'Otomatik kayıt yapılamıyor: ' +
+          (err.name === 'Error' ? err.message : 'Kayıt okunamadı.') +
+          ' Çalışman bu cihazda duruyor; yedeğini indir.'
+      );
       return;
     }
-    const hash = fingerprint(p);
-    if (hash === s.hash || !root.AA.hasWork(p.values)) return;
-    busy = true;
+    // Vaka metni inerken hesap değişmiş ya da otomatik kayıt kapatılmış olabilir.
+    if (uid() !== id || !isOn()) {
+      busy = false;
+      return;
+    }
     // Yanıt beklenirken kullanıcı ayarı kapatmış ya da cihazı silmiş olabilir; o seçim korunur.
     const done = saved => {
       const now = settings();
@@ -245,19 +281,23 @@
       if (stop?.code === 'account')
         lastError = 'Bu tarayıcıda başka hesaba geçilmiş; otomatik kayıt gönderilmedi. Sayfayı yenile.';
       else if (stop) {
-        lastError =
-          'Başka bir cihazda daha yeni bir kayıt var. Otomatik kayıt durduruldu; Hesabım ekranından kaydı yükle veya bu cihazdakini gönder.';
-        if (settings().owner === id) store({ ...settings(), on: false });
+        lastError = CAKISMA;
+        if (settings().owner === id) store({ ...settings(), on: false, cakisma: true });
       } else if (err.status !== 409)
-        lastError = 'Son otomatik kayıt gönderilemedi; bağlantı gelince yeniden denenecek.';
+        lastError =
+          err.status >= 400 && err.status < 500
+            ? 'Otomatik kayıt gönderilemedi: ' + err.message + ' Çalışman bu cihazda duruyor.'
+            : 'Son otomatik kayıt gönderilemedi; bağlantı gelince yeniden denenecek.';
       root.dispatchEvent(new Event('account-sync'));
     } finally {
       busy = false;
     }
   }
+  // Çakışma nedeni cihazda durur: sayfa yenilenince de söylenir, kayıt yapılınca ya da kapatılınca kalkar.
+  const sonHata = () => lastError || (settings().cakisma && settings().owner === uid() ? CAKISMA : '');
   function label() {
     const s = settings();
-    if (lastError) return lastError;
+    if (sonHata()) return sonHata();
     if (!isOn()) return 'Otomatik kayıt kapalı.';
     return s.at
       ? 'Otomatik kayıt açık · son gönderim ' +
@@ -288,6 +328,7 @@
     foreign,
     ownership,
     isOn,
+    error: sonHata,
     deviceHasWork,
     reset,
     adopt,

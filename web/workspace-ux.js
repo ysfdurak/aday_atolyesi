@@ -39,7 +39,9 @@
   const saveStrip = () =>
     root.AA_STATIC
       ? `<section class="save-strip"><div><b>Çalışman bu tarayıcıda saklanıyor.</b><p>Tarayıcı verisi silinirse kaybolabilir. Ara sıra cihaz yedeği indirerek koru.</p></div>${btn('#settings', 'Yedek indir')}</section>`
-      : `<section class="save-strip"><div><b>${root.AccountSync?.isOn() ? 'Çalışman hesabına otomatik kaydediliyor.' : 'Çalışman şu an yalnız bu cihazda.'}</b><p>${root.AccountSync?.isOn() ? 'Başka cihazda devam etmek için orada hesabından yükleyebilirsin.' : 'Tarayıcı verisi silinirse kaybolabilir. Hesabında otomatik kaydı açarak koruyabilirsin.'}</p></div>${btn('#pilot', root.AccountSync?.isOn() ? 'Hesap kaydımı gör' : 'Otomatik kaydı aç')}</section>`;
+      : root.AccountSync?.error()
+        ? `<section class="save-strip" role="status"><div><b>Son çalışman hesabına kaydedilmedi.</b><p>${safe(root.AccountSync.error())}</p></div>${btn('#pilot', 'Hesap kaydımı gör')}</section>`
+        : `<section class="save-strip"><div><b>${root.AccountSync?.isOn() ? 'Çalışman hesabına otomatik kaydediliyor.' : 'Çalışman şu an yalnız bu cihazda.'}</b><p>${root.AccountSync?.isOn() ? 'Başka cihazda devam etmek için orada hesabından yükleyebilirsin.' : 'Tarayıcı verisi silinirse kaybolabilir. Hesabında otomatik kaydı açarak koruyabilirsin.'}</p></div>${btn('#pilot', root.AccountSync?.isOn() ? 'Hesap kaydımı gör' : 'Otomatik kaydı aç')}</section>`;
   // Hesapta bu cihazda olmayan kayıt varsa ilk ekranda söylenir; kullanıcı sıfırdan başlayıp eskisini ezmesin.
   function accountCard() {
     const saved = root.PilotProgress?.status?.() === 'ready' && root.PilotProgress.save?.(),

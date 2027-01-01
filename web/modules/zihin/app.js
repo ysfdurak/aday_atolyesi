@@ -78,7 +78,7 @@ const profiles = [
 ];
 let data;
 try {
-  data = JSON.parse(localStorage.getItem('zp-data-v1')) || { answers: [], sessions: [], xp: 0, seen: [] };
+  data = GuvenliHtml.kayit(JSON.parse(localStorage.getItem('zp-data-v1'))) || { answers: [], sessions: [], xp: 0, seen: [] };
 } catch {
   data = { answers: [], sessions: [], xp: 0, seen: [] };
 }
@@ -87,7 +87,7 @@ let session = null,
   lastResult = null,
   activeRoute = '';
 try {
-  session = JSON.parse(localStorage.getItem('zp-session-v1'));
+  session = GuvenliHtml.kayit(JSON.parse(localStorage.getItem('zp-session-v1')));
 } catch {}
 if (
   session &&

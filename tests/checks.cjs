@@ -51,12 +51,58 @@ assert.equal(A.days('2026-10-30', '2026-11-01'), 2);
 let b = { schema: 'aday-atolyesi-backup-v1', values: { [A.KEY]: JSON.stringify(state) } };
 assert.deepEqual(A.validateBackup(b), b.values);
 assert.throws(() => A.validateBackup({ ...b, values: { ...b.values, 'not-allowed': '{}' } }));
-assert.throws(() =>
-  A.validateBackup({
-    ...b,
-    values: { [A.KEY]: JSON.stringify({ ...state, profile: { ...p, title: '<script>alert(1)</script>' } }) },
-  })
-);
+// Kullanıcının yazdığı metin süzülmez (31 Aralık 2026): "JavaScript: 3 yıl" yazan CV'nin kendi yedeği geri yüklenmiyordu.
+// Ekranda çalışmadığını tests/ekran/zararli_yedek_testi.py gösterir.
+const yedek = (deger, modul = {}) => ({ ...b, values: { [A.KEY]: JSON.stringify(deger), ...modul } });
+const ornek = { id: 'o1', title: '', topic: '', situation: '', action: '', result: '', date: '2026-12-31' };
+const zihin = e => ({
+  'zp-data-v1': JSON.stringify({ answers: [], sessions: [], seen: [], reports: [], ...e }),
+});
+const not = m => ({
+  reportId: 'r',
+  itemId: 'q',
+  reason: 'rule',
+  method: m,
+  check: m,
+  at: '2026-12-31T10:00Z',
+});
+for (const metin of [
+  'JavaScript: React, Node',
+  'Onay = 3 gün, onaylanan=120',
+  'Online = evet',
+  'one = 1',
+  '<form action="x"> etiketi, <style>, <link>',
+  '<script>alert(1)</script>',
+  'data: text/html',
+]) {
+  const st = {
+    ...state,
+    cv: { text: metin, requirements: metin },
+    profile: { ...p, title: metin, job: metin },
+    examples: [{ ...ornek, title: metin, situation: metin, action: metin, result: metin, source: metin }],
+    drafts: { example: { title: metin } },
+  };
+  assert(A.validateBackup(yedek(st)), metin);
+  assert(A.validateBackup(yedek(st, zihin({ errorReviews: { 'r|q': not(metin) } }))), metin);
+}
+// CV alanlarının türü (1 Ocak 2027): nesne ya da sayı kabul edilince CV ekranı açılmıyordu.
+for (const cv of [{ text: { a: 1 } }, { text: 'x', requirements: 5 }, [], 'metin'])
+  assert.throws(() => A.validateBackup(yedek({ ...state, cv })), /CV kaydı geçersiz/);
+for (const cv of [{}, { text: '' }, { text: 'x', requirements: 'y' }])
+  assert(A.validateBackup(yedek({ ...state, cv })));
+// Uygulamanın yazdığı alanlar ve HTML olarak basılan atölye kayıtları korunur.
+const etkin = '<img src=x onerror=alert(1)>';
+for (const [deger, modul] of [
+  [{ ...state, examples: [{ ...ornek, id: etkin }] }],
+  [{ ...state, examples: [{ ...ornek, date: etkin }] }],
+  [{ ...state, dossier: { exampleIds: [etkin], caseKeys: [], includeModules: false } }],
+  [state, { 'zp-session-v1': JSON.stringify({ questions: [{ visual: etkin }] }) }],
+  [state, { 'zp-previous-session': JSON.stringify({ questions: [{ options: [etkin] }] }) }],
+  [state, zihin({ sessions: [{ name: etkin }] })],
+  [state, zihin({ reports: [{ overall: {}, domains: [{ id: 'num', total: 1, name: etkin }] }] })],
+  [state, zihin({ errorReviews: { 'r|q': { ...not('yöntem'), itemId: etkin } } })],
+])
+  assert.throws(() => A.validateBackup(yedek(deger, modul)), /etkin HTML/);
 assert.throws(() => A.validateBackup({ ...b, values: { ...b.values, 'zp-data-v1': '{"answers":null}' } }));
 console.log(
   'PASS: profile validation, Istanbul dates, time budget, latest real report priorities, sparse data, leadership scope, synthetic isolation and safe backup validation.'

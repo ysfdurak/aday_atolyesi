@@ -161,6 +161,26 @@ with sync_playwright() as p:
     ac(s4, 'modules/zihin/index.html#quiz', 100); s4.reload(); s4.wait_for_timeout(500)
     denetle('örtü' in s4.inner_text('.questionbox') and s4.evaluate('v => session.questions[2].visual === v', gercek[2]) and s4.locator('.answer').count() >= 3, 'Dokunulmamış soru aynen kalır, oturum sürer')
 
+    # Yarım kalan parça yanındaki metinle birleşip öğe olamaz; soru ekranı da boşalmaz. Her basılan alanda tek tek denenir.
+    kotu = []
+    for yarim in ('<b data-izli="1" title="', '<a href="https://ornek.test/" x=', '<b style=position:fixed ', '<!-- ', '</section></div></div>'):
+        for alan in ('q', 'visual', 'exp', 'hint', 'options', 'name'):
+            o = json.loads(json.dumps(oturum)); o['name'] = 'Tur'; o['questions'] = json.loads(json.dumps(oturum['questions'][2:])) * 2
+            k = o['questions'][0]
+            if alan == 'name': o['name'] = yarim
+            elif alan == 'options': k['options'] = [yarim] + k['options'][1:]
+            else: k[alan] = yarim
+            s4.evaluate("v => { localStorage.setItem('zp-session-v1', v); window.onbeforeunload = null; }", json.dumps(o))
+            s4.evaluate("v => { session = GuvenliHtml.kayit(JSON.parse(v)); quiz(); }", json.dumps(o))
+            if s4.evaluate(IZ) or s4.locator('#app .answer').count() != len(k['options']) or s4.locator('#app #finish').count() != 1: kotu.append((alan, yarim))
+    denetle(not kotu, f'Yarım parça komşu metinle birleşmez, ekran tam çizilir {kotu[:4]}')
+    fark = s4.evaluate('''() => { const ayristir = x => new DOMParser().parseFromString('<!doctype html><body>' + x, 'text/html').body.innerHTML; let n = 0, f = 0;
+      const gez = x => { if (typeof x === 'string') { n++; const y = GuvenliHtml.html(x); if (ayristir(y) !== ayristir(x) || GuvenliHtml.html(y) !== y) f++; } else if (x && typeof x === 'object') for (const a in x) gez(x[a]); };
+      for (const c of Engine.cats) for (let t = 0; t < Engine.typeNames[c.id].length; t++) for (let l = 1; l <= 3; l++) for (let i = 0; i < 25; i++) gez(Engine.question(c.id, t, l));
+      for (const x of Discovery.catalog) for (let l = 1; l <= 3; l++) for (let i = 0; i < 8; i++) gez(Discovery.create(x.id, l));
+      gez(Assessment.sample()); return [n, f]; }''')
+    denetle(fark[0] > 20000 and fark[1] == 0, f'Üretilen bütün sorular ve örnek rapor aynı görünür {fark}')
+
     # 2c) Türü bozuk CV yedeği eldeki kaydı ezmez, CV ekranını açılmaz bırakmaz.
     for ad, cv in {'metin nesne': {'text': {'a': 1}}, 'gereksinim sayı': {'text': 'x', 'requirements': 5}, 'CV dizi': []}.items():
         ileti = yukle(s2, {'schema': 'aday-atolyesi-backup-v1', 'values': {KEY: json.dumps({**bos, 'cv': cv})}})

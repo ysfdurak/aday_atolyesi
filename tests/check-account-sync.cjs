@@ -88,6 +88,10 @@ window.PilotProgress = { status: () => 'ready', userId: () => user };
   assert.equal(puts.at(-1).revision, 5, 'bilinen sürümle denenir, sunucu sürümü kopyalanmaz');
   assert.equal(S.settings().on, false, 'çakışmada otomatik kayıt kapanır');
   assert.match(S.label(), /Başka bir cihazda/);
+  // Sayfa yenilenince bellekteki ileti gider; neden cihazda durduğu için yine söylenir.
+  vm.runInContext(fs.readFileSync('web/account-sync.js', 'utf8'), ctx);
+  assert.match(window.AccountSync.error(), /Başka bir cihazda/);
+  window.AccountSync = S;
 
   // Elle kayıt: bilinmeyen sürüm sorulur, hayır denince hiçbir şey yazılmaz.
   let asked = 0,

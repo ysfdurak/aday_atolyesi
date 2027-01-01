@@ -11,6 +11,8 @@
   'use strict';
   const KEY = 'aa-autosync-v1',
     INTERVAL = 2 * 60 * 1000;
+  const CAKISMA =
+    'Başka bir cihazda daha yeni bir kayıt var. Otomatik kayıt durduruldu; Hesabım ekranından kaydı yükle veya bu cihazdakini gönder.';
   let busy = false,
     lastError = '';
 
@@ -210,7 +212,7 @@
   const enable = (ask, expected) => push(ask, expected, true);
   function disable() {
     lastError = '';
-    store({ ...settings(), on: false });
+    store({ ...settings(), on: false, cakisma: undefined });
   }
   function fail(message) {
     if (message === lastError) return;
@@ -279,9 +281,8 @@
       if (stop?.code === 'account')
         lastError = 'Bu tarayıcıda başka hesaba geçilmiş; otomatik kayıt gönderilmedi. Sayfayı yenile.';
       else if (stop) {
-        lastError =
-          'Başka bir cihazda daha yeni bir kayıt var. Otomatik kayıt durduruldu; Hesabım ekranından kaydı yükle veya bu cihazdakini gönder.';
-        if (settings().owner === id) store({ ...settings(), on: false });
+        lastError = CAKISMA;
+        if (settings().owner === id) store({ ...settings(), on: false, cakisma: true });
       } else if (err.status !== 409)
         lastError =
           err.status >= 400 && err.status < 500
@@ -292,9 +293,11 @@
       busy = false;
     }
   }
+  // Çakışma nedeni cihazda durur: sayfa yenilenince de söylenir, kayıt yapılınca ya da kapatılınca kalkar.
+  const sonHata = () => lastError || (settings().cakisma && settings().owner === uid() ? CAKISMA : '');
   function label() {
     const s = settings();
-    if (lastError) return lastError;
+    if (sonHata()) return sonHata();
     if (!isOn()) return 'Otomatik kayıt kapalı.';
     return s.at
       ? 'Otomatik kayıt açık · son gönderim ' +
@@ -325,7 +328,7 @@
     foreign,
     ownership,
     isOn,
-    error: () => lastError,
+    error: sonHata,
     deviceHasWork,
     reset,
     adopt,

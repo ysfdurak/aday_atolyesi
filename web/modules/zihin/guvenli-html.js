@@ -38,24 +38,26 @@
     ad === 'class'
       ? deger.split(/\s+/).every(s => !s || SINIFLAR.has(s) || /^[a-zA-Z]?\d*$/.test(s))
       : !!OGELER[el.localName]?.[ad.toLowerCase()]?.test(deger);
-  /** Yalnız izinli öğeler kalır; izinsiz öğe metnine, izinsiz nitelik hiçe iner. Zaten uygun olan metin aynen döner. */
+  /** Yalnız izinli öğeler kalır; izinsiz öğe metnine, izinsiz nitelik hiçe iner. İşaret taşıyan metin her zaman
+   * ayrıştırılmış hâliyle döner: yarım kalan bir parça, ekranda yanındaki metinle birleşip yeni öğe olamaz. */
   function html(metin) {
     if (!/[<&]/.test(metin)) return metin.replace(/"/g, '');
-    const govde = new DOMParser().parseFromString('<!doctype html><body>' + metin, 'text/html').body;
-    let degisti = false;
+    const belge = new DOMParser().parseFromString('<!doctype html><body>' + metin, 'text/html'),
+      govde = belge.body,
+      yorumlar = belge.createNodeIterator(
+        govde,
+        NodeFilter.SHOW_COMMENT | NodeFilter.SHOW_PROCESSING_INSTRUCTION
+      );
+    for (let y; (y = yorumlar.nextNode());) y.remove();
     for (const el of [...govde.querySelectorAll('*')]) {
       if (!Object.hasOwn(OGELER, el.localName)) {
-        el.replaceWith(document.createTextNode(el.textContent));
-        degisti = true;
+        el.replaceWith(belge.createTextNode(el.textContent));
         continue;
       }
-      for (const n of [...el.attributes])
-        if (!izinli(el, n.name, n.value)) {
-          el.removeAttribute(n.name);
-          degisti = true;
-        }
+      for (const n of [...el.attributes]) if (!izinli(el, n.name, n.value)) el.removeAttribute(n.name);
     }
-    return degisti ? govde.innerHTML : metin;
+    // Üreticilerin yazımı korunur (boş şekil öğesi "/>" ile biter): geçerli kayıt harfi harfine aynı kalır.
+    return govde.innerHTML.replace(/><\/(rect|path|circle)>/g, '/>');
   }
   /** Kaydın bütün metinleri. Kullanıcının notları (errorReviews) ekrana kaçırılarak basıldığı için olduğu gibi kalır. */
   function kayit(x) {

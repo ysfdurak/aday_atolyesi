@@ -41,6 +41,62 @@ jobs:
           python tests/ekran/zaman_matrisi.py --adres http://127.0.0.1:5190/ --ayar tests/ekran/ekran.json   # zaman matrisi: 38 an (ay/yıl sonu, gece yarısı, vardiya, boş dönem), aynı sunucu
       - if: failure()
         run: tail -n 40 ekran.log || true
+  senaryo:
+    # Yük senaryosu duman testi ve rol × ekran okuma yetkisi, vitrin ve kurum kipinde (1 Ocak 2027, ysfdurak.com#887 karar 8).
+    # Neden: senaryo (tests/yuk/senaryo.py) yalnız haftalık yük testinde koşuyordu, PR'da hiç; kurum kipi (vitrin kapalı,
+    # kimliği ters vekil verir) PR'da yalnız Docker duman testinde API ile denendi, ekranlarda hiç. Kurumda hesap ekranı
+    # kimliği okuyamazsa öteki ekranlar yine açılır (çalışma kaydı cihazda): senaryo bu yüzden rolü hesap ekranından doğrular.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - name: Playwright kur
+        run: |
+          pip install 'playwright==1.*'
+          python -m playwright install --with-deps chromium
+      - name: Vitrin (demo) kipi
+        # Vitrin aynı IP'den saatte en çok 20 yeni deneme alanı açar (server/vitrin.mjs MAX_SCOPES_IP_HOUR): duman testi
+        # 3 rol × (3 tekrar + 2 zorlamalı tur) = 15 alan, rol × ekran 3 alan açar. Rol ya da tekrar artarsa bu sınıra bak.
+        run: |
+          npm run build
+          (npm start > vitrin.log 2>&1 &)
+          for i in $(seq 60); do curl -sf -o /dev/null http://127.0.0.1:8787/signin-with-chatgpt && break; sleep 2; done
+          python tests/yuk/senaryo_duman.py --adres http://127.0.0.1:8787/ --senaryo tests/yuk/senaryo.py --tekrar 3
+          python tests/yuk/rol_ekran.py --adres http://127.0.0.1:8787/ --senaryo tests/yuk/senaryo.py --ekranlar tests/yuk/ekranlar.json
+          pkill -f "wrangler.js dev" || true
+      - name: Kurum kipi (Yol B ayarları, ters vekil başlığıyla giriş)
+        # Kurum değişkenleri vitrin koşusundan SONRA verilir: senaryo YUK_VEKIL_SIRRI görünce kurum girişine geçer.
+        # Sunucu kurulum/baslat.sh ile aynı biçimde açılır. --env-file yolu mutlak (baslat.sh gibi): yerel denemede göreli
+        # yolla (tmp/kurum/ayar.env) wrangler hata vermeden açıldı ama kimlik ayarlarının hiçbiri yüklenmedi (1 Ocak 2027).
+        env:
+          YUK_VEKIL_SIRRI: duman-testi-vekil-sirri-2026-uzun
+          YUK_ADRES: http://127.0.0.1:8788/
+        run: |
+          CLOUDFLARE_ENV=kurum npm run build
+          node -e "const w=require('./dist/server/wrangler.json');if(w.vars.AA_VITRIN!=='0')throw Error('kurum ayarı değil')"
+          K="$RUNNER_TEMP/kurum"; mkdir -p "$K"
+          printf "%s\n" "PILOT_OWNER_EMAIL='yuk-yonetici@kurum.test'" "AUTH_PROXY_SECRET='$YUK_VEKIL_SIRRI'" \
+            "AUTH_EMAIL_HEADER='x-aday-eposta'" "AUTH_USER_ID_HEADER='x-aday-eposta'" > "$K/ayar.env"
+          WR="node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js"
+          $WR d1 migrations apply DB --local --persist-to "$K/veri" --config dist/server/wrangler.json </dev/null
+          ($WR dev --config dist/server/wrangler.json --local --persist-to "$K/veri" --ip 127.0.0.1 --port 8788 --inspector-port 0 \
+            --env-file "$K/ayar.env" --show-interactive-dev-session=false > kurum.log 2>&1 &)
+          for i in $(seq 60); do curl -sf -o /dev/null http://127.0.0.1:8788/healthz && break; sleep 2; done
+          node tools/yuk-kurum-tohum.mjs
+          python tests/yuk/senaryo_duman.py --adres "$YUK_ADRES" --senaryo tests/yuk/senaryo.py --tekrar 3
+          python tests/yuk/rol_ekran.py --adres "$YUK_ADRES" --senaryo tests/yuk/senaryo.py --ekranlar tests/yuk/ekranlar.json
+      - if: failure()
+        run: tail -n 40 vitrin.log kurum.log || true
   docker:
     # Kurulum kiti Yol B: imaj kaynak koddan derlenir ve AĞSIZ, salt okunur başlatılarak denenir (kurulum/duman-testi.sh).
     runs-on: ubuntu-24.04

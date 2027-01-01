@@ -3,14 +3,29 @@
 Aralık 2026 kararı: Aday'ın yük testi (tools/yuk-testi/senaryo.js, k6) ve kullanıcı gibi gezen ajan kapsamı.
 Vitrinde rol düğmesiyle girilir (/signin-with-chatgpt). Ağırlıklar alan gözüyle: ziyaretçilerin çoğu aday olarak
 dener; İK değerlendiricisi teslimlere bakar; pilot yöneticisi az gelir.
+Kurum kipi (kurulum/KURULUM.md → Yol B: vitrin kapalı, kimliği kurumun ters vekili doğrular): YUK_VEKIL_SIRRI verilirse
+(sunucunun AUTH_PROXY_SECRET'i) rol düğmesi yoktur; tarayıcı ters vekil gibi her isteğe yuk-<rol>@kurum.test e-postasını
+(x-aday-eposta) ve sırrı (x-aday-vekil-anahtari) ekler. Roller tools/yuk-kurum-tohum.mjs ile atanır (1 Ocak 2027, #887).
 """
+import os
+
 ROLLER = {"aday": 6, "degerlendirici": 2, "yonetici": 1}
 ROL_DUGME = {"aday": "Aday", "degerlendirici": "İK değerlendiricisi", "yonetici": "Pilot yöneticisi"}
+# Kurumda hesap ekranı kimliği ve rolü böyle yazar (web/pilot-ui.js): giriş tutmazsa ekranlar yine açılır (çalışma kaydı
+# cihazda), ama hesap ekranı "giriş yap" der; bu yüzden basla() rolü hesap ekranından doğrular.
+KURUM_ROL_YAZISI = {"aday": "Hesap türü: Aday", "degerlendirici": "Değerlendirici çalışma alanı", "yonetici": "Pilot yönetimi"}
 ADRES = {}
+VEKIL_SIRRI = os.environ.get("YUK_VEKIL_SIRRI")
 
 
 def basla(sayfa, adres, rol):
     ADRES[id(sayfa)] = adres
+    if VEKIL_SIRRI:
+        sayfa.set_extra_http_headers({"x-aday-eposta": f"yuk-{rol}@kurum.test", "x-aday-vekil-anahtari": VEKIL_SIRRI})
+        sayfa.goto(adres.rstrip("/") + "/workspace#pilot")
+        sayfa.wait_for_selector(f"#pilot-content :text('yuk-{rol}@kurum.test')")
+        sayfa.wait_for_selector(f"main :text-is('{KURUM_ROL_YAZISI[rol]}')")
+        return
     sayfa.goto(adres.rstrip("/") + "/signin-with-chatgpt")
     sayfa.get_by_role("button", name=ROL_DUGME[rol], exact=True).click()
     sayfa.wait_for_selector("main h1, main h2")

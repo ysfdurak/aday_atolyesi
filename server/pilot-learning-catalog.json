@@ -301,7 +301,7 @@
     },
     "update": {
       "title": "İadeler görünür oldu",
-      "text": "Ücretli reklam siparişlerinin%20’si iade edildi. Basitleştirilmiş varsayım: bu siparişlerin gelir ve ürün brüt katkısı tamamen iptal oluyor; kampanya gideri değişmiyor ve ek iade maliyeti yok. Kanal katkısı ne olur? Gerçek hayatta hangi ek kalemleri isterdin?",
+      "text": "Ücretli reklam siparişlerinin %20’si iade edildi. Basitleştirilmiş varsayım: bu siparişlerin gelir ve ürün brüt katkısı tamamen iptal oluyor; kampanya gideri değişmiyor ve ek iade maliyeti yok. Kanal katkısı ne olur? Gerçek hayatta hangi ek kalemleri isterdin?",
       "reference": "18.000 TL brüt katkı ×0,80−30.000 =−15.600 TL. Gerçekte ürün geri kazanımı, taşıma, işlem gideri ve kohort olgunluğu ayrıca incelenir."
     }
   },
@@ -523,7 +523,7 @@
         {
           "title": "Hesap ve değerlendirme dayanakları",
           "sources": "D01, D02, D03, D04, D05",
-          "text": "Toplam haftalık iş yükü: 36+44+28+40=148. Net kapasite 40+40+32+40=152. Ece’nin haftalık kapasite aşımı: 44−40=4 saat. Deniz 4, Can 4 saat boş; Mert 0. Ekip toplam doluluk oranı: 148/152×100≈%97,37; kişi bazındaki%110 yükü gizler."
+          "text": "Toplam haftalık iş yükü: 36+44+28+40=148. Net kapasite 40+40+32+40=152. Ece’nin haftalık kapasite aşımı: 44−40=4 saat. Deniz 4, Can 4 saat boş; Mert 0. Ekip toplam doluluk oranı: 148/152×100≈%97,37; kişi bazındaki %110 yükü gizler."
         },
         {
           "title": "Ek kayıtlar, yazışmalar ve veri sınırı",
@@ -658,7 +658,7 @@
     },
     "update": {
       "title": "C’de dönüşüm beklentisi düştü",
-      "text": "Saha denemesi C’nin dönüşümünü%12 yerine%9 olarak güncelledi. Diğer tahminler aynı; kayma payı yine yeni şube satışının%5’i. Şirket ek katkısı nasıl değişir? İlk önerini korur musun?",
+      "text": "Saha denemesi C’nin dönüşümünü %12 yerine %9 olarak güncelledi. Diğer tahminler aynı; kayma payı yine yeni şube satışının %5’i. Şirket ek katkısı nasıl değişir? İlk önerini korur musun?",
       "reference": "C satış 1.071.000; şube sonucu 128.400; eski katkı kaybı 21.420; ek katkı 106.980 TL/ay. A 137.600 ve B 162.480 TL/ayla finansal sıralama değişir. İzin, rezerv ve stratejik hedefleri yeniden ele al; C’yi sırf önce onu savundun diye koruma."
     }
   },
@@ -862,7 +862,7 @@
     },
     "update": {
       "title": "Fiyat sonrası hacim kaybı",
-      "text": "Fiyat%2 artınca hacim%3 düştü. Değişken gider hacimle orantılı, sabit gider aynı kaldı. F’nin aylık katkı iyileşmesi artık ne kadar? T/K tahminleri aynı kalsa şirket kâra geçer mi?",
+      "text": "Fiyat %2 artınca hacim %3 düştü. Değişken gider hacimle orantılı, sabit gider aynı kaldı. F’nin aylık katkı iyileşmesi artık ne kadar? T/K tahminleri aynı kalsa şirket kâra geçer mi?",
       "reference": "Satış 10.000.000×1,02×0,97=9.894.000; değişken gider 7.000.000×0,97=6.790.000; katkı 3.104.000 →104.000 iyileşme. T 150.000 ve K 100.000 ile toplam 354.000 iyileşir; şirket−46.000 TL/ayda kalır. F’nin 200.000 varsayımı korunamaz."
     }
   },
@@ -1015,7 +1015,7 @@
     },
     "update": {
       "title": "%30 peşinat teklifi",
-      "text": "Büyük müşteri her ayın satışının%30’unu o ay ödemeyi kabul ediyor; kalan%70 için ilk tahsilat hâlâ 4. ayda. İlk üç ayda başlangıç ve 500.000 rezerv dahil fonlama açığı kapanır mı?",
+      "text": "Büyük müşteri her ayın satışının %30’unu o ay ödemeyi kabul ediyor; kalan %70 için ilk tahsilat hâlâ 4. ayda. İlk üç ayda başlangıç ve 500.000 rezerv dahil fonlama açığı kapanır mı?",
       "reference": "İlk 3 ay peşinat 3×600.000=1.800.000. Önceki 1.840.000 ihtiyaca karşı hâlâ 40.000 TL açık var. Gün içi/hafta içi dip ve finansman giderleri de ayrıca incelenmeli. Aynı basit ufukta asgari peşinat 1.840.000/6.000.000≈%30,67 olur."
     }
   }

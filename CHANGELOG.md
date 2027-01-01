@@ -2,6 +2,7 @@
 
 ## Yayınlanmadı
 
+- **Site verisi kapalı tarayıcıda uygulama nedenini söyler:** tarayıcıda çerez ve site verisi engelliyse sayfa "Hazırlık alanın açılıyor…" yazısında kalıyordu. Artık kayıtlara erişilemediği yazar; atölyeler de açılır.
 - **Kendi yedeğin geri yüklenir:** CV'de, ilanda ya da notlarda "JavaScript: 3 yıl", "Onay = 2 gün", "Online =" veya "<form" geçince uygulama kendi indirdiği yedeği "etkin HTML içeriği" diye reddediyordu. Önceden indirdiğin yedekler de yüklenir.
 - **Otomatik kayıt sessizce durmaz:** aynı sözcükler hesaba otomatik kaydı da durduruyor, ekran "açık" demeyi sürdürüyordu. Bekleyen çalışman güncellemeden sonra kendiliğinden gönderilir. Kayıt yapılamazsa Hesap ekranı ve Çalışma alanım nedenini söyler.
 

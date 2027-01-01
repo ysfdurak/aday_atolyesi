@@ -114,8 +114,11 @@ data.sessions.forEach(x => {
       'Önceki sürüm · ' + (x.mode === 'exam' ? 'Sınav' : x.mode === 'speed' ? 'Hız turu' : 'Antrenman');
 });
 // Kayıt başka sekmede silindiyse (ör. “Sil ve çık”) bu sekme açık oturumu geri yazmaz, kapanırken de.
-let kept = !!localStorage.getItem('zp-data-v1'),
+let kept = false,
   discarded = false;
+try {
+  kept = !!localStorage.getItem('zp-data-v1');
+} catch {}
 function wiped() {
   if (kept && localStorage.getItem('zp-data-v1') === null) discarded = true;
   return discarded;

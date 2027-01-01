@@ -8,6 +8,25 @@
 //   (window.AA_STATIC). Pilot API isteklerine ağ kullanılmadan "kapalı" yanıtı döner.
 (function (root) {
   'use strict';
+  // Site verisi engelliyse "localStorage" yazmak bile hata verir ve betik ilk satırında durur: hazır "depolama
+  // kullanılamıyor" ekranı hiç gelmiyordu. Yerine her çağrısı hata veren bir depo konur; uygulama erişemediğini her
+  // zamanki yerinde (reliability.js, save) yakalar ve söyler.
+  for (const ad of ['localStorage', 'sessionStorage']) {
+    let depo = null;
+    try {
+      depo = root[ad];
+    } catch {
+      /* engelli */
+    }
+    if (depo) continue;
+    const kapali = () => {
+      throw new Error('Tarayıcı depolaması kapalı.');
+    };
+    Object.defineProperty(root, ad, {
+      configurable: true,
+      value: { getItem: kapali, setItem: kapali, removeItem: kapali, clear: kapali, key: kapali },
+    });
+  }
   root.AA_CANONICAL = 'https://aday.ysfdurak.com';
   const script = document.currentScript;
   const base = new URL('.', script ? script.src : location.href).href; // her zaman web köküdür

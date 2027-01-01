@@ -75,6 +75,24 @@ const blank = {
 r = await request('a', 'save', { revision: 0, userId: 'a', payload: blank }, 'PUT');
 assert.equal(r.status, 200);
 assert.equal((await request('a', 'save', { revision: 0, userId: 'a', payload: blank }, 'PUT')).status, 409);
+// Gövde "null" ya da düz değer olunca 500 dönüyordu (hoyrat test, 1 Ocak 2027).
+for (const op of ['save', 'learning', 'pilotfeedback', 'file-workspace', 'settings', 'withdraw', 'assign', 'review', 'role'])
+  for (const body of ['null', '5', '"a"', '']) {
+    const res = await handlePilot(
+      new Request('https://pilot.test/api/pilot?op=' + op, {
+        method: op === 'save' ? 'PUT' : 'POST',
+        headers: {
+          'oai-authenticated-user-id': 'admin',
+          'oai-authenticated-user-email': 'pilot-admin@example.test',
+          origin: 'https://pilot.test',
+          'Content-Type': 'application/json',
+        },
+        body,
+      }),
+      env
+    );
+    assert.equal(res.status, 400, op + ' ' + body);
+  }
 assert.equal((await (await request('b', 'save')).json()).payload, null);
 assert.deepEqual(
   JSON.parse((await (await request('a', 'save')).json()).payload.values['aa-state-v1']).cv,

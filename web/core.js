@@ -604,8 +604,26 @@
       hex.slice(20)
     );
   }
+  // CV'de gereksinim geçiyor mu? Harf büyüklüğü, I/İ ve aksan farkı yok sayılır. Sözcüğün başı tutmalıdır: "R", "Raporlama"nın
+  // içinde aranmaz. Sonuna yalnız Türkçe çekim eki gelebilir ("raporlamada", "Excel'de"); "Java", "JavaScript"i bulmaz.
+  const EK = /^(?:l[ae]r|l[aiue]|[dt][ae]n?|[yns]?[iuae]|[iu]?[mn]|[nd]?[iu]n|c[iu]|ki)+$/;
+  function inText(text, wanted) {
+    const { katla } = root.OrtakMetin,
+      w = katla(wanted);
+    if (!w) return false;
+    const kisa = w.length < 3, // R, C, Go, İK: ek yalnız kesme işaretiyle ("R'da"); "C++" ve "R&D" ayrı sözcüktür
+      ara = new RegExp(
+        (/^[\p{L}\p{N}]/u.test(w) ? '(?<![\\p{L}\\p{N}])' : '') +
+          w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
+          (kisa ? '(?![\\p{L}\\p{N}+#&])' : '([\\p{L}\\p{N}]*)'),
+        'gu'
+      );
+    for (const [, son] of katla(text).matchAll(ara)) if (!son || (son.length <= 12 && EK.test(son))) return true;
+    return false;
+  }
   root.AA = {
     uuid,
+    inText,
     KEY,
     roles,
     names,

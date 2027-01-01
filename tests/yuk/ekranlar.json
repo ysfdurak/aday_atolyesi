@@ -1,0 +1,24 @@
+{
+  "_not": "Rol × ekran okuma testi (tests/yuk/rol_ekran.py, ortak şablon): her rol bu ekranları açar; /api/ okuma istekleri 401/403/404/5xx almamalı. Ekran adı menüdeki bağlantının kendisi (#plan): menüye (web/app.js NAV) yeni başlık eklenip buraya girmezse test kırmızı. Yönlendiricideki menü dışı ekranlar (web/app.js render) da burada. PR'da demo (vitrin) ve kurum kipinde (Yol B: ters vekil başlığı) koşar.",
+  "api": "/api/",
+  "menu_ogeleri": {"secici": "nav[aria-label='Ana gezinme'] a", "oznitelik": "href"},
+  "ekranlar": {
+    "#home": "workspace#home",
+    "#start": "workspace#start",
+    "#plan": "workspace#plan",
+    "#modules": "workspace#modules",
+    "#cases": "workspace#cases",
+    "#examples": "workspace#examples",
+    "#dossier": "workspace#dossier",
+    "#rehearsal": "workspace#rehearsal",
+    "#cv": "workspace#cv",
+    "#growth": "workspace#growth",
+    "#results": "workspace#results",
+    "#pilot": "workspace#pilot",
+    "#settings": "workspace#settings",
+    "#guide": "workspace#guide",
+    "#kalibrasyon": "workspace#kalibrasyon",
+    "#ornek-teslim": "workspace#ornek-teslim",
+    "#file-work": "atla: teslim numarasıyla açılır (#file-work/<id>); kurum verisi boşken teslim yok, vitrinde #pilot'taki bağlantıdan açılır"
+  }
+}

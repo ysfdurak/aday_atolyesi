@@ -604,8 +604,21 @@
       hex.slice(20)
     );
   }
+  // CV'de gereksinim geçiyor mu? Harf büyüklüğü, I/İ ve aksan farkı yok sayılır. Bir iki harfli beceri (R, C, Go, İK) ayrı sözcük
+  // olarak aranır: "Raporlama"nın içindeki r ya da "C++" sayılmaz. Uzunlar metnin her yerinde aranır ki ekli ve bitişik yazım
+  // ("müşterilerimizle", "Python3", "MySQL") kaçmasın.
+  function inText(text, wanted) {
+    const { katla } = root.OrtakMetin,
+      w = katla(wanted),
+      t = katla(text);
+    if (!w) return false;
+    if (w.length > 2) return t.includes(w);
+    const kacis = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(?<![\\p{L}\\p{N}])' + kacis + '(?![\\p{L}\\p{N}+#&])', 'u').test(t);
+  }
   root.AA = {
     uuid,
+    inText,
     KEY,
     roles,
     names,

@@ -62,12 +62,15 @@ async function bounded(request, max) {
   return out;
 }
 async function json(request, max = 500000) {
+  let value;
   try {
-    return JSON.parse(new TextDecoder().decode(await bounded(request, max)));
+    value = JSON.parse(new TextDecoder().decode(await bounded(request, max)));
   } catch (e) {
     if (e.status) throw e;
-    fail('Kayıt okunamadı.');
   }
+  // "null" ya da düz sayı da geçerli JSON'dur; alanlarına bakılınca sunucu hatası veriyordu.
+  if (!value || typeof value !== 'object') fail('Kayıt okunamadı.');
+  return value;
 }
 function text(v, n = 4000) {
   if (typeof v !== 'string' || !v.trim() || v.length > n)
